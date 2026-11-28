@@ -24,14 +24,15 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:var(--
 #ear{flex:none;width:52px;height:52px;border:0;border-radius:16px;background:var(--ma);color:#fff;font-size:24px;box-shadow:0 4px 0 #2f56c4}
 /* le schéma : une ligne du temps à 3 repères, des barres de dix et des cubes au-dessus */
 #sch{background:var(--card);border:3px solid var(--bd);border-radius:20px;padding:8px 6px 6px}
-.tl{display:grid;grid-template-columns:1fr 1fr 1fr}
-.col{display:flex;flex-direction:column;align-items:center;min-width:0}
-.bk{height:74px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
-.bar{width:92px;height:13px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--blk) 0 8px,var(--blkd) 8px 9.2px);border:1.5px solid var(--blkd)}
-.cubes{display:grid;grid-template-columns:repeat(5,13px);gap:3px;justify-content:center}
-.cu{width:13px;height:13px;border-radius:3px;background:var(--blk);border:1.5px solid var(--blkd)}
-.hint .bar,.hint .cu{background:#c9f1d8;border:2px dashed var(--ok)}
-.hint .bar{background:repeating-linear-gradient(90deg,#c9f1d8 0 8px,#8fd8ac 8px 9.2px)}
+/* grille remplie colonne par colonne : les repères restent alignés quelle que soit la hauteur des cubes */
+.tl{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto 20px auto;grid-auto-flow:column}
+.col{display:contents}
+.bk{min-height:60px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding-bottom:4px}
+/* une dizaine = 2 rangées de 5 cubes bien séparés, dans un cadre ; les unités = rangées de 5 (lisible et comptable par un enfant de 6 ans, à la demande de l'utilisateur) */
+.ten{border:2px solid var(--blkd);border-radius:8px;padding:3px;background:rgba(244,178,74,.12)}
+.cubes{display:grid;grid-template-columns:repeat(5,14px);gap:5px;justify-content:start}
+.cu{width:14px;height:14px;border-radius:3px;background:var(--blk);border:1.5px solid var(--blkd)}
+.hint .cu{background:#c9f1d8;border:2px dashed var(--ok)}.hint .ten{border-color:var(--ok);border-style:dashed;background:none}
 .qm{font-size:40px;font-weight:700;color:var(--ma);line-height:1}
 .qm.ans{color:var(--ok)}
 .tk{width:100%;height:20px;position:relative}
@@ -137,8 +138,9 @@ function afterSay(fn,ms){var t0=Date.now(),quiet=0;(function w(){var s=window.sp
 var ac=null;function tone(f,t,d){try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C()}if(ac.state==="suspended")ac.resume();var o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
 function plain(q){return q.replace(/[{}]/g,"")}
 // barres de dix + cubes
-function blocks(n,cls){var h='<div class="'+(cls||"")+'" style="display:flex;flex-direction:column;align-items:center;gap:3px">';for(var i=0;i<Math.floor(n/10);i++)h+='<div class="bar"></div>';
- var u=n%10;if(u){h+='<div class="cubes" style="grid-template-columns:repeat('+Math.min(5,u)+',13px)">';for(i=0;i<u;i++)h+='<span class="cu"></span>';h+="</div>"}return h+"</div>"}
+function cubes(k){var h='<div class="cubes">';for(var i=0;i<k;i++)h+='<span class="cu"></span>';return h+"</div>"}
+function blocks(n,cls){var h='<div class="'+(cls||"")+'" style="display:flex;flex-direction:column;align-items:center;gap:6px">';for(var i=0;i<Math.floor(n/10);i++)h+='<div class="ten">'+cubes(10)+"</div>";
+ var u=n%10;if(u)h+=cubes(u);return h+"</div>"}
 var N=Math.max(1,Math.min(10,window.PATHN||5)),deck,qi,cur,good,entry,miss,busy,tok=0;
 function schema(showAns,hint){var p=cur;$("sch").innerHTML='<div class="tl">'+[0,1,2].map(function(i){var c;
   if(i!==p.u)c=blocks(p.v[i]);else if(showAns)c='<div class="qm ans">'+p.v[i]+"</div>";else if(hint)c=blocks(p.v[i],"hint");else c='<div class="qm">?</div>';
