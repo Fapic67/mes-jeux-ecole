@@ -30,8 +30,9 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:var(--
 .bk{min-height:60px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding-bottom:4px}
 /* une dizaine = 2 rangées de 5 cubes bien séparés, dans un cadre ; les unités = rangées de 5 (lisible et comptable par un enfant de 6 ans, à la demande de l'utilisateur) */
 .ten{border:2px solid var(--blkd);border-radius:8px;padding:3px;background:rgba(244,178,74,.12)}
-.cubes{display:grid;grid-template-columns:repeat(5,14px);gap:5px;justify-content:start}
-.cu{width:14px;height:14px;border-radius:3px;background:var(--blk);border:1.5px solid var(--blkd)}
+.tens{display:grid;gap:4px}
+.cubes{display:grid;grid-template-columns:repeat(5,var(--s,14px));gap:var(--g,5px);justify-content:start}
+.cu{width:var(--s,14px);height:var(--s,14px);border-radius:3px;background:var(--blk);border:1.5px solid var(--blkd)}
 .hint .cu{background:#c9f1d8;border:2px dashed var(--ok)}.hint .ten{border-color:var(--ok);border-style:dashed;background:none}
 .qm{font-size:40px;font-weight:700;color:var(--ma);line-height:1}
 .qm.ans{color:var(--ok)}
@@ -120,17 +121,56 @@ var P=[
  {e:"🖍️",q:"Zoé avait {14} crayons. Elle en prête à ses amis. Maintenant, il lui en reste {9}. Combien de crayons a-t-elle prêtés ?",v:[14,5,9],u:1,s:-1,L:["Avant","Crayons prêtés","Maintenant"],r:"Zoé a prêté # crayons."},
  {e:"🍏",q:"Sur l'arbre, il y avait {17} pommes. Le vent en fait tomber. Il en reste {11} sur l'arbre. Combien de pommes sont tombées ?",v:[17,6,11],u:1,s:-1,L:["Avant le vent","Pommes tombées","Après le vent"],r:"# pommes sont tombées."},
  {e:"🟢",q:"Hugo a gagné {4} billes à la récréation. Maintenant, il en a {12}. Combien de billes avait-il avant la récréation ?",v:[8,4,12],u:0,s:1,L:["Avant la récré","Billes gagnées","Maintenant"],r:"Hugo avait # billes avant la récréation."},
- {e:"🎁",q:"Pour Noël, Nina reçoit {5} livres. Maintenant, elle a {13} livres. Combien de livres avait-elle avant Noël ?",v:[8,5,13],u:0,s:1,L:["Avant Noël","Livres reçus","Après Noël"],r:"Nina avait # livres avant Noël."}
+ {e:"🎁",q:"Pour Noël, Nina reçoit {5} livres. Maintenant, elle a {13} livres. Combien de livres avait-elle avant Noël ?",v:[8,5,13],u:0,s:1,L:["Avant Noël","Livres reçus","Après Noël"],r:"Nina avait # livres avant Noël."},
+ // ajoutés ensuite (à la demande de l'utilisateur : « plus de problèmes, vers du plus difficile ») ; n = niveau
+ // Moyen : passage de la dizaine
+ {n:2,e:"🧸",q:"Paul avait {8} peluches. Pour Noël, il en reçoit. Maintenant, il en a {15}. Combien de peluches a-t-il reçues ?",v:[8,7,15],u:1,s:1,L:["Avant Noël","Peluches reçues","Après Noël"],r:"Paul a reçu # peluches."},
+ {n:2,e:"🐞",q:"Sur la feuille, il y a {9} coccinelles. D'autres coccinelles arrivent. Maintenant, il y en a {16}. Combien de coccinelles sont arrivées ?",v:[9,7,16],u:1,s:1,L:["Avant","Coccinelles arrivées","Maintenant"],r:"# coccinelles sont arrivées."},
+ {n:2,e:"🍪",q:"Maman a fait {7} biscuits. Elle en fait encore {6}. Combien de biscuits a-t-elle faits en tout ?",v:[7,6,13],u:2,s:1,L:["D'abord","Encore","En tout"],r:"Maman a fait # biscuits."},
+ {n:2,e:"🎾",q:"Dans le sac, il y a {8} balles. Le coach en ajoute {9}. Combien de balles y a-t-il dans le sac maintenant ?",v:[8,9,17],u:2,s:1,L:["Avant","Balles ajoutées","Maintenant"],r:"Il y a # balles dans le sac."},
+ {n:2,e:"🦋",q:"Dans le jardin, il y avait {6} papillons. D'autres papillons arrivent. Maintenant, il y en a {14}. Combien de papillons sont arrivés ?",v:[6,8,14],u:1,s:1,L:["Avant","Papillons arrivés","Maintenant"],r:"# papillons sont arrivés."},
+ {n:2,e:"🍄",q:"Le matin, Papa a trouvé {9} champignons dans la forêt. L'après-midi, il en trouve d'autres. Le soir, il en a {18} en tout. Combien de champignons a-t-il trouvés l'après-midi ?",v:[9,9,18],u:1,s:1,L:["Matin","Après-midi","Soir"],r:"Papa a trouvé # champignons l'après-midi."},
+ // Difficile : nombres jusqu'à 30, on perd, on cherche le début
+ {n:3,e:"🐠",q:"Dans l'aquarium du zoo, il y a {23} poissons. On en ajoute {6}. Combien de poissons y a-t-il maintenant ?",v:[23,6,29],u:2,s:1,L:["Avant","Poissons ajoutés","Maintenant"],r:"Il y a # poissons dans l'aquarium."},
+ {n:3,e:"📕",q:"Dans la bibliothèque de la classe, il y a {25} livres. La maîtresse en apporte d'autres. Maintenant, il y en a {30}. Combien de livres a-t-elle apportés ?",v:[25,5,30],u:1,s:1,L:["Avant","Livres apportés","Maintenant"],r:"La maîtresse a apporté # livres."},
+ {n:3,e:"🍒",q:"Lucie avait {20} cerises. Elle en mange {7}. Combien de cerises lui reste-t-il ?",v:[20,7,13],u:2,s:-1,L:["Avant","Cerises mangées","Après"],r:"Il reste # cerises à Lucie."},
+ {n:3,e:"🎈",q:"Pour la fête, il y avait {15} ballons. Quelques ballons éclatent. Il en reste {9}. Combien de ballons ont éclaté ?",v:[15,6,9],u:1,s:-1,L:["Avant","Ballons éclatés","Après"],r:"# ballons ont éclaté."},
+ {n:3,e:"🐑",q:"Le berger achète {7} moutons. Maintenant, il a {19} moutons. Combien de moutons avait-il avant ?",v:[12,7,19],u:0,s:1,L:["Avant","Moutons achetés","Maintenant"],r:"Le berger avait # moutons avant."},
+ {n:3,e:"🍬",q:"Léna donne {5} bonbons à son amie. Il lui en reste {8}. Combien de bonbons avait-elle au début ?",v:[13,5,8],u:0,s:-1,L:["Au début","Bonbons donnés","Après"],r:"Léna avait # bonbons au début."},
+ {n:3,e:"🚲",q:"Dans la cour, il y a {18} vélos. {5} enfants partent avec leur vélo. Combien de vélos reste-t-il dans la cour ?",v:[18,5,13],u:2,s:-1,L:["Avant","Vélos partis","Après"],r:"Il reste # vélos dans la cour."},
+ {n:3,e:"🌰",q:"L'écureuil avait caché {14} noisettes. Il en mange quelques-unes. Il en reste {6}. Combien de noisettes a-t-il mangées ?",v:[14,8,6],u:1,s:-1,L:["Avant","Noisettes mangées","Après"],r:"L'écureuil a mangé # noisettes."},
+ {n:3,e:"🧩",q:"Tom a déjà posé {21} pièces de son puzzle. Il en pose encore {8}. Combien de pièces a-t-il posées en tout ?",v:[21,8,29],u:2,s:1,L:["Déjà posées","Encore posées","En tout"],r:"Tom a posé # pièces."},
+ {n:3,e:"🐜",q:"Sur le chemin, il y a {17} fourmis. Quelques fourmis rentrent dans la fourmilière. Il en reste {10} sur le chemin. Combien de fourmis sont rentrées ?",v:[17,7,10],u:1,s:-1,L:["Avant","Fourmis rentrées","Après"],r:"# fourmis sont rentrées."},
+ {n:3,e:"🎯",q:"Aux fléchettes, Sami marque {6} points de plus. Il a maintenant {22} points. Combien de points avait-il avant ?",v:[16,6,22],u:0,s:1,L:["Avant","Points marqués","Maintenant"],r:"Sami avait # points avant."},
+ {n:3,e:"🪙",q:"Inès dépense {6} pièces à la boulangerie. Il lui en reste {14}. Combien de pièces avait-elle avant ?",v:[20,6,14],u:0,s:-1,L:["Avant","Pièces dépensées","Après"],r:"Inès avait # pièces avant."},
+ // Très difficile : nombres jusqu'à 50, et problèmes en deux étapes
+ {n:4,e:"🚂",q:"Dans le train, il y a {34} voyageurs. À la gare, {8} voyageurs montent. Combien de voyageurs y a-t-il maintenant ?",v:[34,8,42],u:2,s:1,L:["Avant la gare","Voyageurs qui montent","Après la gare"],r:"Il y a # voyageurs dans le train."},
+ {n:4,e:"🍽️",q:"À la cantine, il y a {40} enfants. {12} enfants sortent dans la cour. Combien d'enfants reste-t-il à la cantine ?",v:[40,12,28],u:2,s:-1,L:["Avant","Enfants sortis","Après"],r:"Il reste # enfants à la cantine."},
+ {n:4,e:"🌻",q:"Dans le champ, il y a {26} tournesols. Papi en plante d'autres. Maintenant, il y en a {35}. Combien de tournesols a-t-il plantés ?",v:[26,9,35],u:1,s:1,L:["Avant","Tournesols plantés","Maintenant"],r:"Papi a planté # tournesols."},
+ {n:4,e:"🐝",q:"Devant la ruche, il y a {31} abeilles. Quelques abeilles s'envolent. Il en reste {24}. Combien d'abeilles se sont envolées ?",v:[31,7,24],u:1,s:-1,L:["Avant","Abeilles envolées","Après"],r:"# abeilles se sont envolées."},
+ {n:4,e:"🧱",q:"Hugo ajoute {15} briques à sa tour. Maintenant, sa tour a {42} briques. Combien de briques avait-elle avant ?",v:[27,15,42],u:0,s:1,L:["Avant","Briques ajoutées","Maintenant"],r:"La tour avait # briques avant."},
+ {n:4,e:"🍐",q:"Aujourd'hui, le marchand a vendu {18} poires. Ce soir, il lui en reste {25}. Combien de poires avait-il ce matin ?",v:[43,18,25],u:0,s:-1,L:["Ce matin","Poires vendues","Ce soir"],r:"Le marchand avait # poires ce matin."},
+ {n:4,e:"🔵",q:"Léo avait {12} billes. À la récréation du matin, il en gagne {5}. L'après-midi, il en perd {3}. Combien de billes a-t-il le soir ?",v:[12,5,3,14],u:3,s:[1,-1],L:["Matin","Gagnées","Perdues","Soir"],r:"Léo a # billes le soir."},
+ {n:4,e:"🚌",q:"Dans le bus, il y a {15} enfants. Au premier arrêt, {6} enfants montent. Au deuxième arrêt, {4} enfants descendent. Combien d'enfants y a-t-il dans le bus maintenant ?",v:[15,6,4,17],u:3,s:[1,-1],L:["Départ","Montent","Descendent","À la fin"],r:"Il y a # enfants dans le bus."},
+ {n:4,e:"🍓",q:"Zoé cueille {8} fraises, puis encore {7}. Ensuite, elle en mange {5}. Combien de fraises lui reste-t-il ?",v:[8,7,5,10],u:3,s:[1,-1],L:["D'abord","Encore","Mangées","Il reste"],r:"Il reste # fraises à Zoé."},
+ {n:4,e:"🃏",q:"Noé avait {20} cartes. Il en donne {6} à son frère, puis il en gagne {9}. Combien de cartes a-t-il maintenant ?",v:[20,6,9,23],u:3,s:[-1,1],L:["Avant","Données","Gagnées","Maintenant"],r:"Noé a # cartes maintenant."},
+ {n:4,e:"🐥",q:"À la ferme, il y a {10} poussins. {8} poussins naissent. Puis quelques poussins partent chez le voisin. Il en reste {13}. Combien de poussins sont partis ?",v:[10,8,5,13],u:2,s:[1,-1],L:["Avant","Nés","Partis","Après"],r:"# poussins sont partis chez le voisin."},
+ {n:4,e:"💶",q:"Jade avait {14} euros. Mamie lui donne de l'argent. Puis Jade dépense {5} euros. Il lui reste {19} euros. Combien d'euros Mamie lui a-t-elle donnés ?",v:[14,10,5,19],u:1,s:[1,-1],L:["Avant","Cadeau de Mamie","Dépensés","Après"],r:"Mamie a donné # euros à Jade."}
 ];
 // catégories des résultats
-function cat(p){return (p.s>0?"Ajout":"Retrait")+" · "+["le début","ce qui change","la fin"][p.u]}
+// signe du changement i (1 = premier changement) : s = +1/-1 pour une étape, ou tableau pour deux étapes
+function sg(p,i){return Array.isArray(p.s)?p.s[i-1]:p.s}
+function two(p){return p.v.length>3}
+function cat(p){if(two(p))return "Deux étapes · "+["le début","la 1re étape","la 2e étape","la fin"][p.u];return (p.s>0?"Ajout":"Retrait")+" · "+["le début","ce qui change","la fin"][p.u]}
 // niveaux : Facile = on cherche la fin ; Moyen = + ce qui a changé ; Difficile = + on perd, on cherche le début
-var LV=[null,{t:"Facile",x:1,d:"On cherche combien à la fin"},{t:"Moyen",x:1.25,d:"+ Combien en plus ?"},{t:"Difficile",x:1.5,d:"+ On perd, on cherche le début"}];
-function okLvl(p,l){if(p.s<0||p.u===0)return l>=3;if(p.u===1)return l>=2;return true}
+var LV=[null,{t:"Facile",x:1,d:"On cherche combien à la fin"},{t:"Moyen",x:1.25,d:"Combien en plus ? Passage de la dizaine"},{t:"Difficile",x:1.5,d:"On perd, on cherche le début, jusqu'à 30"},{t:"Très difficile",x:2,d:"Jusqu'à 50, problèmes en deux étapes"}];
+// niveau d'un problème : n s'il est donné, sinon d'après son type ; un niveau propose ses problèmes et ceux du niveau d'avant
+function lvOf(p){return p.n||(p.s<0||p.u===0?3:p.u===1?2:1)}
+function okLvl(p,l){var n=lvOf(p);return n===l||n===l-1}
 var $=function(i){return document.getElementById(i)};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var PK="@"+(window.PROFILE||"p1");function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var level=Math.min(3,Math.max(1,parseInt(ls("problemes_lvl"+PK))||2));
+var level=Math.min(4,Math.max(1,parseInt(ls("problemes_lvl"+PK))||2));
 function voiceFor(l){try{var v=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf(l)===0});return v.filter(function(x){return x.localService})[0]||v[0]||null}catch(e){return null}}
 var stok=0;function say(t){try{var S=window.speechSynthesis;if(!S)return;var k=++stok,busy=S.speaking||S.pending;if(busy)S.cancel();
  setTimeout(function(){if(k!==stok)return;var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";var v=voiceFor("fr");if(v)u.voice=v;u.rate=.9;S.speak(u)},busy?180:0)}catch(e){}}
@@ -139,12 +179,21 @@ var ac=null;function tone(f,t,d){try{if(!ac){var C=window.AudioContext||window.w
 function plain(q){return q.replace(/[{}]/g,"")}
 // barres de dix + cubes
 function cubes(k){var h='<div class="cubes">';for(var i=0;i<k;i++)h+='<span class="cu"></span>';return h+"</div>"}
-function blocks(n,cls){var h='<div class="'+(cls||"")+'" style="display:flex;flex-direction:column;align-items:center;gap:6px">';for(var i=0;i<Math.floor(n/10);i++)h+='<div class="ten">'+cubes(10)+"</div>";
+var TPR=1; // dizaines par rangée (2 quand il y en a plus de 2)
+function blocks(n,cls){var h='<div class="'+(cls||"")+'" style="display:flex;flex-direction:column;align-items:center;gap:var(--g2)">',t=Math.floor(n/10);
+ if(t){h+='<div class="tens" style="grid-template-columns:repeat('+Math.min(TPR,t)+',auto)">';for(var i=0;i<t;i++)h+='<div class="ten">'+cubes(10)+"</div>";h+="</div>"}
  var u=n%10;if(u)h+=cubes(u);return h+"</div>"}
+// taille des cubes : la plus grande possible pour que les dizaines tiennent dans leur colonne (tous les nombres du schéma à la même échelle)
+function sizeCubes(p){var n=p.v.length,w=($("sch").clientWidth||360)/n-8,mx=Math.max.apply(null,p.v),t=Math.floor(mx/10),s,g,best=null;
+ // d'abord une dizaine par rangée (on compte 10, 20, 30… de haut en bas), sinon deux par rangée ; hauteur limitée pour garder la place du pavé
+ [1,2].forEach(function(tpr){if(best&&best.s>=9)return;for(var z=14;z>=6;z--){var gg=Math.max(2,Math.round(z*.36)),fw=5*z+4*gg+10,fh=2*z+gg+10,rows=Math.ceil(t/tpr),
+   h=rows*fh+Math.max(0,rows-1)*4+2*(z+gg);if(tpr*fw+(tpr-1)*4<=w&&h<=150){if(!best||z>best.s)best={s:z,g:gg,tpr:tpr};break}}});
+ if(!best)best={s:6,g:2,tpr:2};s=best.s;g=best.g;TPR=best.tpr;
+ var st=$("sch").style;st.setProperty("--s",s+"px");st.setProperty("--g",g+"px");st.setProperty("--g2",Math.max(3,g)+"px")}
 var N=Math.max(1,Math.min(10,window.PATHN||5)),deck,qi,cur,good,entry,miss,busy,tok=0;
-function schema(showAns,hint){var p=cur;$("sch").innerHTML='<div class="tl">'+[0,1,2].map(function(i){var c;
+function schema(showAns,hint){var p=cur,n=p.v.length;sizeCubes(p);$("sch").innerHTML='<div class="tl" style="grid-template-columns:repeat('+n+',1fr)">'+p.v.map(function(_,i){var c;
   if(i!==p.u)c=blocks(p.v[i]);else if(showAns)c='<div class="qm ans">'+p.v[i]+"</div>";else if(hint)c=blocks(p.v[i],"hint");else c='<div class="qm">?</div>';
-  return '<div class="col"><div class="bk">'+c+'</div><div class="tk">'+(i===2?'<span class="arr"></span>':"")+'</div><div class="lb">'+p.L[i]+"</div></div>"}).join("")+"</div>"}
+  return '<div class="col"><div class="bk">'+c+'</div><div class="tk">'+(i===n-1?'<span class="arr"></span>':"")+'</div><div class="lb">'+p.L[i]+"</div></div>"}).join("")+"</div>"}
 // éviter de reprendre trop vite les mêmes histoires
 function pick(){var rec=[];try{rec=JSON.parse(ls("problemes_rec"+PK)||"[]")}catch(e){}var ok=[];P.forEach(function(p,i){if(okLvl(p,level))ok.push(i)});
  var fresh=shuffle(ok.filter(function(i){return rec.indexOf(i)<0})),old=shuffle(ok.filter(function(i){return rec.indexOf(i)>=0}));
@@ -161,21 +210,25 @@ $("pad").innerHTML=[1,2,3,"⌫",4,5,6,0,7,8,9,"✓"].map(function(k){return '<bu
 $("pad").addEventListener("click",function(e){var b=e.target.closest(".k");if(b)key(b.dataset.k)});
 document.addEventListener("keydown",function(e){if(!$("sheet").hidden||!$("end").hidden)return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==="Backspace")key("⌫");else if(e.key==="Enter")key("✓")});
 function key(k){if(busy||!cur)return;if(k==="⌫"){entry=entry.slice(0,-1);box();return}if(k==="✓"){check();return}if(entry.length<2){entry=(entry+k).replace(/^0(?=\d)/,"");box();tone(700,0,.05)}}
-function answer(ok){try{if(parent!==window)parent.postMessage({type:"answer",game:"problemes",ok:ok,diff:LV[level].x,k:cat(cur),item:cur.v[0]+(cur.s>0?" + ":" − ")+cur.v[1]+" = "+cur.v[2]+" ("+["début","changement","fin"][cur.u]+")"},"*")}catch(e){}}
+function answer(ok){try{if(parent!==window)parent.postMessage({type:"answer",game:"problemes",ok:ok,diff:LV[level].x,k:cat(cur),item:opTxt(cur,false)+" ("+(two(cur)?["début","1re étape","2e étape","fin"]:["début","changement","fin"])[cur.u]+")"},"*")}catch(e){}}
 // l'opération écrite, avec le nombre trouvé en vert
-function calcTxt(){var p=cur,v=p.v.map(function(n,i){return i===p.u?"<em>"+n+"</em>":n});return v[0]+(p.s>0?" + ":" − ")+v[1]+" = "+v[2]}
+function opTxt(p,em){var v=p.v.map(function(n,i){return em&&i===p.u?"<em>"+n+"</em>":n}),t=v[0];for(var i=1;i<v.length-1;i++)t+=(sg(p,i)>0?" + ":" − ")+v[i];return t+" = "+v[v.length-1]}
+function calcTxt(){return opTxt(cur,true)}
 // le conseil pour compter, montré après 2 erreurs
 function tip(){var p=cur,v=p.v;
+ if(two(p)){if(p.u===3)return "Fais une étape après l'autre : d'abord "+v[0]+(sg(p,1)>0?" + ":" − ")+v[1]+", puis "+(sg(p,2)>0?"ajoute ":"enlève ")+v[2]+".";
+  return "Fais une étape après l'autre. Pars de "+v[0]+" et suis le schéma jusqu'à "+v[3]+"."}
  if(p.u===2)return p.s>0?"Pars de "+v[0]+" et avance de "+v[1]+".":"Pars de "+v[0]+" et recule de "+v[1]+".";
  if(p.u===1)return p.s>0?"Compte de "+v[0]+" jusqu'à "+v[2]+".":"Recule de "+v[0]+" jusqu'à "+v[2]+".";
- return "Pars de "+v[2]+" et recule de "+v[1]+"."}
+ return p.s>0?"Pars de "+v[2]+" et recule de "+v[1]+".":"Pars de "+v[2]+" et avance de "+v[1]+"."}
 function check(){if(!entry)return;var n=+entry,p=cur,right=p.v[p.u],t=tok;
  if(n===right){busy=true;if(!miss){good++;answer(true)}$("box").className="ok";tone(660,0,.1);tone(990,.08,.18);schema(true);
   $("calc").innerHTML=calcTxt();$("calc").hidden=false;var r=p.r.replace("#",right);msg("✅ "+r);say("Bravo ! "+r);
   afterSay(function(){if(t!==tok)return;qi++;if(qi<deck.length)show();else end()},2200);return}
  if(!miss)answer(false);miss++;$("box").className="";void $("box").offsetWidth;$("box").className="ko";tone(200,0,.25);
- var known=[0,1,2].filter(function(i){return i!==p.u}).map(function(i){return p.v[i]}),sum=known[0]+known[1],m;
- if(p.u!==2&&p.s>0&&n===sum||p.u===1&&p.s<0&&n===sum)m="Tu as ajouté les deux nombres. Regarde le schéma : "+(p.s>0?p.v[2]+", c'est le nombre à la fin.":p.v[0]+", c'est le nombre du début.");
+ var known=p.v.filter(function(x,i){return i!==p.u}),sum=known.reduce(function(a,b){return a+b},0),m;
+ if(two(p))m=known.indexOf(n)>=0?"Ce nombre est déjà dans l'histoire. Cherche celui qui manque.":n===sum?"Attention : dans cette histoire, on en ajoute et on en enlève !":n>right?"C'est trop. Regarde bien le schéma.":"Ce n'est pas assez. Regarde bien le schéma.";
+ else if(p.u!==2&&p.s>0&&n===sum||p.u===1&&p.s<0&&n===sum)m="Tu as ajouté les deux nombres. Regarde le schéma : "+(p.s>0?p.v[2]+", c'est le nombre à la fin.":p.v[0]+", c'est le nombre du début.");
  else if(p.u===2&&p.s<0&&n===sum)m="Attention : on en enlève ! À la fin, il y en a moins que "+p.v[0]+".";
  else if(known.indexOf(n)>=0)m="Ce nombre est déjà dans l'histoire. Cherche celui qui manque.";
  else m=n>right?"C'est trop. Regarde bien le schéma.":"Ce n'est pas assez. Regarde bien le schéma.";
@@ -188,11 +241,11 @@ function end(){cur=null;["game","sch","ans","pad","calc"].forEach(function(i){$(
  [523,659,784,1047].forEach(function(f,k){tone(f,k*.1,.25)});say(good===deck.length?"Bravo ! Tous les problèmes sont justes du premier coup !":"Bien travaillé !");
  try{if(parent!==window)parent.postMessage({type:"roundEnd"},"*")}catch(e){}}
 $("again").onclick=start;
-$("lvlb").onclick=function(){$("lvls").innerHTML=[1,2,3].map(function(i){return '<button class="opt'+(i===level?" on":"")+'" data-l="'+i+'">'+LV[i].t+"<small>"+LV[i].d+"</small></button>"}).join("");$("sheet").hidden=false};
+$("lvlb").onclick=function(){$("lvls").innerHTML=[1,2,3,4].map(function(i){return '<button class="opt'+(i===level?" on":"")+'" data-l="'+i+'">'+LV[i].t+"<small>"+LV[i].d+"</small></button>"}).join("");$("sheet").hidden=false};
 $("lvls").onclick=function(e){var b=e.target.closest("[data-l]");if(!b)return;level=+b.dataset.l;ls("problemes_lvl"+PK,level);$("sheet").hidden=true;start()};
 $("close").onclick=function(){$("sheet").hidden=true};
 window.hubBack=function(){if(!$("sheet").hidden){$("sheet").hidden=true;return true}return false};
-window.__P={cur:function(){return cur}};
+window.__P={cur:function(){return cur},show:function(i){tok++;deck=[i];qi=0;show()},P:P};
 start();
 })();
 </script>

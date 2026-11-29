@@ -1294,7 +1294,7 @@ function lvKB(k,pid){return k+"_best@"+pid}
 var LVLS=[
  {id:"calcul",g:"addition",ks:["addition","soustraction","complement"],t:"Additions, soustractions, compléments",o:[[10,"Jusqu'à 10"],[20,"Jusqu'à 20"],[50,"Jusqu'à 50"],[100,"Jusqu'à 100"]],set:function(pid,v){var o={};try{o=JSON.parse(localStorage.getItem("calcul")||"{}")||{}}catch(e){}o.max=v;ls("calcul",JSON.stringify(o))}},
  {id:"telephone",o:[[30,"Jusqu'à 30"],[60,"Jusqu'à 60"],[99,"Jusqu'à 99"]],set:function(pid,v){ls("tel_max",String(v))}},
- {id:"heure",o:FDM},{id:"bombe",o:[[1,"10 à 39"],[2,"40 à 69"],[3,"70 à 99"]]},{id:"problemes",o:FDM},
+ {id:"heure",o:FDM},{id:"bombe",o:[[1,"10 à 39"],[2,"40 à 69"],[3,"70 à 99"]]},{id:"problemes",o:FDM.concat([[4,"Très difficile"]])},
  {id:"jours",o:FDM},{id:"femplu",o:FDM},{id:"formes",o:FDM},{id:"position",o:FDM},{id:"corps",o:FDM},{id:"drapeau",o:FDM},
  {id:"code",o:FDM,set:function(pid,v){ls("code_lvl",String(v))}},
  {id:"note",o:[["facile","Facile"],["moyen","Moyen"]],set:function(pid,v){ls("mus_niv",v)}},
