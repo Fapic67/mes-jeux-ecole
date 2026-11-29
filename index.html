@@ -516,6 +516,7 @@ body.rw-shop #purse{display:none!important}
     <button class="game" data-play="tuyaux"><span class="ic">🚰</span><span>Les tuyaux magiques<small>Tourne les tuyaux pour arroser la plante</small></span></button>
     <button class="game" data-play="perroquet"><span class="ic">🦜</span><span>Le perroquet musical<small>Rejoue la musique du perroquet</small></span></button>
     <button class="game" data-play="ocean"><span class="ic">🐬</span><span>L'océan des animaux<small>Memory des animaux de la mer, en allemand</small></span></button>
+    <button class="game" data-play="dents"><span class="ic">🦷</span><span>Brosse tes dents<small>Frotte les taches avant les caries !</small></span></button>
     <button class="game" data-play="quatre"><span class="ic">🔴</span><span>Quatre en ligne<small>Aligne 4 jetons, à deux ou contre le robot</small></span></button>
   </div>
 </section>
@@ -892,6 +893,7 @@ var GAMES={
  tuyaux:{t:"Les tuyaux magiques",app:"tuyaux",subj:"jeux",prize:1},
  perroquet:{t:"Le perroquet musical",app:"perroquet",subj:"jeux",prize:1},
  quatre:{t:"Quatre en ligne",app:"quatre",subj:"jeux",prize:1},
+ dents:{t:"Brosse tes dents",app:"dents",subj:"jeux",prize:1},
  ocean:{t:"L'océan des animaux",app:"ocean",subj:"jeux",prize:1},
  schreib:{t:"Schreib das Wort",app:"deutsch",start:3,subj:"allemand",eco:"sdw"},
  lerne:{t:"Lerne neue Wörter",app:"lerne",subj:"allemand"},
@@ -1168,7 +1170,7 @@ var SHOP_DEF=[{id:"bonbon",ic:"🍬",t:"Un bonbon",price:20,rep:true,on:true},{i
  {id:"g-bulles",ic:"🫧",t:"Attrape les bulles",price:60,game:"bulles",on:true},{id:"g-glissant",ic:"🦔",t:"Le jardin glissant",price:80,game:"glissant",on:true},
  {id:"g-allumettes",ic:"🔥",t:"Le jeu des allumettes",price:60,game:"allumettes",on:true},
  {id:"g-pizzeria",ic:"🍕",t:"La pizzeria",price:80,game:"pizzeria",on:true},{id:"g-tuyaux",ic:"🚰",t:"Les tuyaux magiques",price:80,game:"tuyaux",on:true},
- {id:"g-perroquet",ic:"🦜",t:"Le perroquet musical",price:60,game:"perroquet",on:true},{id:"g-quatre",ic:"🔴",t:"Quatre en ligne",price:70,game:"quatre",on:true},{id:"g-ocean",ic:"🐬",t:"L'océan des animaux",price:70,game:"ocean",on:true}];
+ {id:"g-perroquet",ic:"🦜",t:"Le perroquet musical",price:60,game:"perroquet",on:true},{id:"g-quatre",ic:"🔴",t:"Quatre en ligne",price:70,game:"quatre",on:true},{id:"g-ocean",ic:"🐬",t:"L'océan des animaux",price:70,game:"ocean",on:true},{id:"g-dents",ic:"🦷",t:"Brosse tes dents",price:70,game:"dents",on:true}];
 var SHOP=null;
 function shop(){if(!SHOP){SHOP=lj("shop",null);if(!SHOP||!SHOP.items){SHOP={items:JSON.parse(JSON.stringify(SHOP_DEF))}}
   if(!SHOP.known)SHOP.known=["bulles","glissant","allumettes"].concat(SHOP.items.filter(function(i){return i.game}).map(function(i){return i.game}));
@@ -1276,7 +1278,7 @@ var PART={calcul:[20,"q","opérations"],addition:[20,"q","additions"],soustracti
  quique:[15,"q","phrases"],phrase:[15,"q","phrases"],conj:[12,"q","verbes"],note:[20,"q","notes"],drapeau:[10,"q","drapeaux"],heure:[10,"q","heures"],bombe:[10,"q","nombres"],problemes:[5,"q","problèmes"],pays:[5,"q","pays"],continent:[7,"q","continents"],oceans:[5,"q","océans"],chenille:[15,"q","perles"],courses:[3,"q","listes"],
  code:[1,"round","code"],robot:[3,"round","niveaux"],boucles:[3,"round","niveaux"],reparateur:[3,"round","niveaux"],memory:[1,"round","partie"],
  morpion:[3,"round","manches"],bulles:[1,"round","partie"],glissant:[3,"round","niveaux"],allumettes:[2,"round","manches"],pizzeria:[3,"round","commandes"],
- tuyaux:[2,"round","niveaux"],perroquet:[2,"round","parties"],quatre:[1,"round","partie"],ocean:[1,"round","partie"]};
+ tuyaux:[2,"round","niveaux"],perroquet:[2,"round","parties"],quatre:[1,"round","partie"],ocean:[1,"round","partie"],dents:[1,"round","partie"]};
 function partOf(g){return PART[g]||[1,"round","partie"]}
 // taille d'une partie pour une étape : 5, 10 ou 20 questions au choix quand le jeu compte des questions (st.s), sinon la taille du jeu (à la demande de l'utilisateur)
 // autres découpages possibles d'une partie (st.s="r") : Téléphone = 1 numéro (fin d'appel = roundEnd), à la demande de l'utilisateur
@@ -1320,7 +1322,7 @@ var LVLS=[
  {id:"chenille",prog:1,o:lvlN(8)},
  {id:"courses",prog:1,o:lvlN(8)},{id:"coursesm",g:"courses",t:"Die Einkaufsliste · mode",o:[["facile","Facile"],["moyen","Moyen"]],set:function(pid,v){ls("courses_mode@"+pid,v)}},
  {id:"memory",prog:1,o:lvlN(5)},{id:"memorym",g:"memory",t:"Memory · cartes",o:[["img","Images"],["de","Image ↔ mot allemand"]],set:function(pid,v){ls("memory_mode@"+pid,v)}},
- {id:"glissant",prog:1,o:lvlN(15)},{id:"pizzeria",prog:1,o:lvlN(6),key:"pizza"},{id:"tuyaux",prog:1,o:lvlN(15)},{id:"ocean",prog:1,o:lvlN(6)}];
+ {id:"glissant",prog:1,o:lvlN(15)},{id:"pizzeria",prog:1,o:lvlN(6),key:"pizza"},{id:"tuyaux",prog:1,o:lvlN(15)},{id:"ocean",prog:1,o:lvlN(6)},{id:"dents",prog:1,o:lvlN(5)}];
 var LVRAW=null,LVC={};function lvlCfg(){var r=localStorage.getItem("lvl_cfg")||"{}";if(r!==LVRAW){LVRAW=r;try{LVC=JSON.parse(r)||{}}catch(e){LVC={}}}return LVC}
 function lvlSet(L,pid,v){if(L.set)return L.set(pid,v);var k=L.key||L.id;ls(lvK(k,pid),String(v));if(L.prog){var b=parseInt(localStorage.getItem(lvKB(k,pid)))||1;if(v>b)ls(lvKB(k,pid),String(v))}}
 // avant de charger le jeu k : appliquer les niveaux réglés qui le concernent pour le profil actif

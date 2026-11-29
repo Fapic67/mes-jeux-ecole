@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brosse tes dents</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f6fb;--fg:#1f2740;--mut:#5d6884;--card:#fff;--bd:#cfe3ea;--ma:#2f9fd0;--ok:#22a861;--ko:#e5484d;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#132029;--fg:#eef1fa;--mut:#a7b0c8;--card:#1f2d38;--bd:#2f4452}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:"Fredoka",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:var(--fg)}
+[hidden]{display:none!important}
+#inner{position:fixed;inset:0;max-width:560px;margin:0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+#top{display:flex;align-items:center;gap:10px;min-height:44px}
+#lvlb{font-size:17px;font-weight:700;color:var(--mut)}
+#tbar{flex:1;height:16px;border-radius:8px;background:var(--card);border:2px solid var(--bd);overflow:hidden}
+#tbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd3f5,#2f9fd0);transition:width .5s linear}
+#car{font-size:20px;font-weight:700;white-space:nowrap}
+#car.hit{animation:hit .5s}
+@keyframes hit{30%{transform:scale(1.3);color:var(--ko)}}
+#msg{font-size:20px;font-weight:700;text-align:center;min-height:28px}
+#stage{flex:1;min-height:0;position:relative;touch-action:none}
+#mouth{position:absolute;inset:0;width:100%;height:100%}
+#sw{height:66px;border:0;border-radius:20px;background:var(--ma);color:#fff;font-size:23px;font-weight:700;box-shadow:0 5px 0 #1f7aa3;position:relative}
+#sw:active{transform:translateY(3px);box-shadow:0 2px 0 #1f7aa3}
+#sw .bd{position:absolute;top:-10px;right:-6px;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:#1d1d1d;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+#sw.warn{animation:warn 1s infinite}
+@keyframes warn{50%{background:#f08c28;box-shadow:0 5px 0 #b8611a}}
+.spot{fill:#1c1c1c;opacity:.88}
+.carie{fill:#3a2414}
+.foam{fill:#fff;opacity:.9;animation:foam .7s ease-out forwards}
+@keyframes foam{to{opacity:0;transform:translateY(-6px) scale(1.6)}}
+.pop{animation:pop .4s ease-out forwards;fill:#7fd3f5}
+@keyframes pop{to{opacity:0;transform:scale(2.2)}}
+#intro,#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:var(--bg);z-index:3}
+#intro b,#end b{font-size:28px}
+#intro p,#end p{font-size:20px;margin:0;color:var(--mut)}
+#paste{width:100%;max-width:420px;height:300px;touch-action:none}
+#end .big{font-size:90px;line-height:1}
+#again{min-width:220px;height:72px;border:0;border-radius:22px;background:var(--ma);color:#fff;font-size:24px;font-weight:700;box-shadow:0 5px 0 #1f7aa3}
+</style>
+</head>
+<body>
+<div id="inner">
+  <div id="top"><span id="lvlb"></span><div id="tbar"><i id="tfill"></i></div><span id="car">🦷 0 / 5</span></div>
+  <div id="msg"></div>
+  <div id="stage">
+    <svg id="mouth" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="intro">
+      <b>Brosse tes dents !</b>
+      <p>Mets du dentifrice sur ta brosse à dents</p>
+      <svg id="paste" viewBox="0 0 400 300"></svg>
+    </div>
+    <div id="end" hidden><div class="big" id="eic"></div><b id="et"></b><p id="ep"></p><button id="again">Encore</button></div>
+  </div>
+  <button id="sw"><span id="swt">🔄 Voir dedans</span><span class="bd" id="swb" hidden></span></button>
+</div>
+<script>
+(function(){
+// Brosse tes dents (jeu de la boutique, à la demande de l'utilisateur) : on met le dentifrice sur la brosse (ce qui lance la partie),
+// puis on frotte au doigt les taches noires (bactéries) qui apparaissent sur les dents, dehors et dedans (bouton pour changer de côté).
+// Une tache qui grossit trop devient une carie ; 5 caries = perdu (« il faut aller chez le dentiste ») ; tenir jusqu'au bout = gagné.
+var $=function(i){return document.getElementById(i)},NS="http://www.w3.org/2000/svg";
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+var PK="@"+(window.PROFILE||"p1");function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+// niveaux : taches plus fréquentes et qui grossissent plus vite
+var LV=[null,{sp:3.2,gr:15},{sp:2.7,gr:13},{sp:2.3,gr:11},{sp:2,gr:9.5},{sp:1.7,gr:8.5}],MAXL=5;
+var level=Math.min(MAXL,Math.max(1,parseInt(ls("dents_lvl"+PK))||1));
+var DUR=90,MAXC=5,R0=3,RMAX=16;
+function voiceFor(l){try{var v=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf(l)===0});return v.filter(function(x){return x.localService})[0]||v[0]||null}catch(e){return null}}
+var stok=0;function say(t){try{var S=window.speechSynthesis;if(!S)return;var k=++stok,busy=S.speaking||S.pending;if(busy)S.cancel();
+ setTimeout(function(){if(k!==stok)return;var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";var v=voiceFor("fr");if(v)u.voice=v;u.rate=.95;S.speak(u)},busy?180:0)}catch(e){}}
+var ac=null;function actx(){try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C()}if(ac.state==="suspended")ac.resume();return ac}catch(e){return null}}
+function tone(f,t,d,v,ty){var a=actx();if(!a)return;try{var o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=ty||"triangle";o.frequency.value=f;g.gain.setValueAtTime(v||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d)}catch(e){}}
+// bruit de brossage : bruit blanc filtré en boucle, volume monté quand on frotte
+var nz=null;function scrubSound(on){var a=actx();if(!a)return;try{if(!nz){var n=a.sampleRate,b=a.createBuffer(1,n,n),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
+  var s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;s.loop=true;f.type="bandpass";f.frequency.value=3200;f.Q.value=.8;g.gain.value=0;s.connect(f);f.connect(g);g.connect(a.destination);s.start();nz={g:g}}
+ nz.g.gain.setTargetAtTime(on?.12:0,a.currentTime,.05)}catch(e){}}
+
+/* ---------- les dents : dehors (deux rangées entre les lèvres) et dedans (deux arcades, la langue) ---------- */
+var FACES={ext:[],int:[]};
+(function(){var x=70;[36,38,46,46,38,36].forEach(function(w){FACES.ext.push({cx:x+w/2,cy:105,w:w,h:70,a:0,rx:15,ymin:-17,ymax:28});x+=w+4});
+ x=86;[34,34,36,36,34,34].forEach(function(w){FACES.ext.push({cx:x+w/2,cy:190,w:w,h:60,a:0,rx:13,ymin:-24,ymax:10});x+=w+4});
+ // dedans : l'arcade du haut en ∩ sous le palais, celle du bas en ∪ derrière la langue
+ for(var i=0;i<8;i++){var t=(233+i*(74/7))*Math.PI/180;FACES.int.push({cx:200+230*Math.cos(t),cy:300+230*Math.sin(t),w:30,h:44,a:t*180/Math.PI+90,rx:12,ymin:-15,ymax:15})}
+ for(i=0;i<8;i++){t=(53+i*(74/7))*Math.PI/180;FACES.int.push({cx:200+230*Math.cos(t),cy:0+230*Math.sin(t),w:30,h:44,a:t*180/Math.PI-90,rx:12,ymin:-15,ymax:15})}})();
+var face="ext",spots=[],caries=0,running=false,t0=0,tick=null,nextSp=0,last=0,ended=false;
+function draw(){var s=$("mouth");s.innerHTML="";var d=el("defs",{},s);
+ if(face==="ext"){el("rect",{x:0,y:0,width:400,height:300,fill:"#f6d2b8"},s);
+  el("ellipse",{cx:200,cy:150,rx:170,ry:118,fill:"#5a1a22",stroke:"#d9707a","stroke-width":20},s);
+  el("ellipse",{cx:200,cy:152,rx:110,ry:20,fill:"#a8404d"},s)}
+ else{el("rect",{x:0,y:0,width:400,height:300,fill:"#f6d2b8"},s);el("ellipse",{cx:200,cy:150,rx:185,ry:140,fill:"#6b2230"},s);
+  el("ellipse",{cx:200,cy:62,rx:150,ry:52,fill:"#d98a95"},s);for(var r=0;r<4;r++)el("path",{d:"M"+(150+r*0)+" "+(40+r*9)+" Q200 "+(52+r*9)+" 250 "+(40+r*9),stroke:"#c46f7c","stroke-width":3,fill:"none"},s);
+  el("ellipse",{cx:200,cy:205,rx:120,ry:52,fill:"#ea8b98"},s);el("path",{d:"M200 180 V228",stroke:"#cf6f7d","stroke-width":4,"stroke-linecap":"round"},s)}
+ FACES[face].forEach(function(T,i){var g=el("g",{transform:"translate("+T.cx.toFixed(1)+","+T.cy.toFixed(1)+") rotate("+T.a.toFixed(1)+")"},s),id="c"+face+i;
+  var cp=el("clipPath",{id:id},d);el("rect",{x:-T.w/2,y:-T.h/2,width:T.w,height:T.h,rx:T.rx},cp);
+  el("rect",{x:-T.w/2,y:-T.h/2,width:T.w,height:T.h,rx:T.rx,fill:T.decay?"#efe0b4":"#fffdf6",stroke:"#d6cdb8","stroke-width":2},g);
+  el("rect",{x:-T.w/2+5,y:-T.h/2+6,width:6,height:T.h-16,rx:3,fill:"#fff",opacity:.9},g);
+  T.g=el("g",{"clip-path":"url(#"+id+")"},g)});
+ if(face==="ext"){el("path",{d:"M40 40 H360 V80 Q330 94 300 86 Q270 94 240 86 Q200 96 160 86 Q130 94 100 86 Q70 94 40 80 Z",fill:"#e88d98"},s);
+  el("path",{d:"M50 260 H350 V205 Q320 194 290 202 Q260 194 230 202 Q200 192 170 202 Q140 194 110 202 Q80 194 50 205 Z",fill:"#e88d98"},s)}
+ else{el("ellipse",{cx:200,cy:262,rx:84,ry:40,fill:"#ea8b98",opacity:.0},s)}
+ spots.forEach(function(p){if(p.f===face)mk(p)});
+ BR=el("g",{opacity:0,"pointer-events":"none"},s);
+ el("rect",{x:6,y:-7,width:120,height:14,rx:7,fill:"#2f9fd0"},BR);el("rect",{x:-34,y:-12,width:44,height:24,rx:8,fill:"#e8f0f3",stroke:"#9fb5bf","stroke-width":2},BR);
+ for(var i=0;i<6;i++)el("rect",{x:-31+i*7,y:-24,width:4,height:14,rx:2,fill:"#bfe6f7"},BR);
+ el("path",{d:"M-33 -24 Q-22 -34 -12 -26 Q-2 -34 8 -25",stroke:"#fff","stroke-width":7,fill:"none","stroke-linecap":"round"},BR);
+ el("path",{d:"M-30 -26 Q-22 -31 -14 -27",stroke:"#5bc0eb","stroke-width":2.5,fill:"none","stroke-linecap":"round"},BR);
+ badge()}
+var BR=null;
+function mk(p){var T=FACES[p.f][p.t];if(p.e&&p.e.parentNode)p.e.remove();
+ if(p.c){p.e=el("path",{class:"carie",d:blob(p.x,p.y,11,p.seed)},T.g)}else p.e=el("circle",{class:"spot",cx:p.x,cy:p.y,r:p.r},T.g)}
+function blob(x,y,r,s){var d="",n=9;for(var i=0;i<=n;i++){var a=i/n*Math.PI*2,k=r*(.75+.35*Math.abs(Math.sin(a*3+s)));d+=(i?"L":"M")+(x+k*Math.cos(a)).toFixed(1)+" "+(y+k*Math.sin(a)).toFixed(1)}return d+"Z"}
+function other(){return face==="ext"?"int":"ext"}
+function badge(){var o=spots.filter(function(p){return p.f===other()&&!p.c}),n=o.length;$("swb").hidden=!n||!running;$("swb").textContent=n;
+ $("sw").classList.toggle("warn",running&&o.some(function(p){return p.r>10}));$("swt").textContent=face==="ext"?"🔄 Voir dedans":"🔄 Voir dehors"}
+$("sw").onclick=function(){if(!running)return;face=other();draw();tone(520,0,.08)};
+function spawn(){var f=Math.random()<.5?"ext":"int",L=FACES[f],free=[];L.forEach(function(T,i){if(!T.decay&&spots.filter(function(p){return p.f===f&&p.t===i}).length<2)free.push(i)});
+ if(!free.length)return;var i=free[Math.floor(Math.random()*free.length)],T=L[i],p={f:f,t:i,x:(Math.random()-.5)*(T.w-14),y:T.ymin+Math.random()*(T.ymax-T.ymin),r:R0,c:false,seed:Math.random()*6};
+ spots.push(p);if(f===face)mk(p);badge()}
+function loop(now){if(!running)return;var dt=Math.min(.1,(now-last)/1000);last=now;var el2=(now-t0)/1000;
+ $("tfill").style.width=Math.min(100,el2/DUR*100)+"%";
+ if(el2>=nextSp){spawn();nextSp=el2+LV[level].sp*(.75+Math.random()*.5)*(el2<8?.8:1)}
+ var gr=(RMAX-R0)/LV[level].gr;
+ spots.forEach(function(p){if(p.c)return;p.r+=gr*dt;if(p.r>=RMAX){p.c=true;var T=FACES[p.f][p.t];T.decay=true;caries++;$("car").textContent="🦷 "+caries+" / "+MAXC;
+   var c=$("car");c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");tone(180,0,.35,.18,"sawtooth");
+   if(p.f===face)draw();else say("Attention, une carie de l'autre côté !");if(caries>=MAXC){lose();return}}
+  else if(p.f===face&&p.e)p.e.setAttribute("r",p.r.toFixed(1))});
+ if(!running)return;badge();if(el2>=DUR){win();return}requestAnimationFrame(loop)}
+/* ---------- frotter au doigt ---------- */
+var down=false,lp=null,lastFoam=0,scrubT=null;
+// position du doigt dans le repère du dessin (viewBox 400 × 300 centré, « meet ») ; getScreenCTM se trompait ici
+function pt(e){var r=$("mouth").getBoundingClientRect(),k=Math.min(r.width/400,r.height/300);if(!k)return null;
+ return{x:(e.clientX-r.left-(r.width-400*k)/2)/k,y:(e.clientY-r.top-(r.height-300*k)/2)/k}}
+function loc(T,p){var a=-T.a*Math.PI/180,dx=p.x-T.cx,dy=p.y-T.cy;return{x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)}}
+$("stage").addEventListener("pointerdown",function(e){if(!running)return;actx();down=true;lp=pt(e);moveBrush(lp);try{$("stage").setPointerCapture(e.pointerId)}catch(x){}});
+$("stage").addEventListener("pointermove",function(e){if(!down||!running)return;var p=pt(e);if(!p)return;var dist=lp?Math.hypot(p.x-lp.x,p.y-lp.y):0;lp=p;moveBrush(p);if(dist<.5)return;
+ scrubSound(true);clearTimeout(scrubT);scrubT=setTimeout(function(){scrubSound(false)},140);
+ var now=performance.now();if(now-lastFoam>60){lastFoam=now;var f=el("circle",{class:"foam",cx:(p.x-20+Math.random()*30).toFixed(1),cy:(p.y-22+Math.random()*10).toFixed(1),r:(2+Math.random()*4).toFixed(1)},$("mouth"));setTimeout(function(){f.remove()},700)}
+ spots.forEach(function(s){if(s.c||s.f!==face||s.dead)return;var T=FACES[face][s.t],l=loc(T,p);if(Math.hypot(l.x-s.x,l.y-s.y-0)>s.r+22)return;
+  s.r-=dist*.07;if(s.r<2.2){s.dead=true;var q=el("circle",{class:"pop",cx:s.x,cy:s.y,r:6,"transform-origin":s.x+" "+s.y},T.g);setTimeout(function(){q.remove()},400);if(s.e)s.e.remove();tone(880+Math.random()*300,0,.08,.1)}
+  else if(s.e)s.e.setAttribute("r",s.r.toFixed(1))});
+ spots=spots.filter(function(s){return !s.dead});badge()});
+function up(){down=false;scrubSound(false);if(BR)BR.setAttribute("opacity",0)}
+$("stage").addEventListener("pointerup",up);$("stage").addEventListener("pointercancel",up);
+function moveBrush(p){if(!BR||!p)return;BR.setAttribute("transform","translate("+(p.x+8).toFixed(1)+","+(p.y+14).toFixed(1)+") rotate(-12)");BR.setAttribute("opacity",.95)}
+/* ---------- début : le dentifrice sur la brosse ---------- */
+function intro(){ended=false;running=false;$("intro").hidden=false;$("end").hidden=true;$("msg").textContent="";$("tfill").style.width="0";$("car").textContent="🦷 0 / "+MAXC;
+ var s=$("paste");s.innerHTML="";
+ var br=el("g",{transform:"translate(70,170)"},s);el("rect",{x:60,y:-10,width:200,height:20,rx:10,fill:"#2f9fd0"},br);el("rect",{x:0,y:-16,width:70,height:32,rx:10,fill:"#e8f0f3",stroke:"#9fb5bf","stroke-width":3},br);
+ for(var i=0;i<9;i++)el("rect",{x:4+i*7.2,y:-38,width:5,height:24,rx:2.5,fill:"#bfe6f7"},br);
+ var pa=el("path",{d:"M2 -40 Q14 -54 26 -42 Q38 -54 50 -42 Q60 -52 68 -42",stroke:"#fff","stroke-width":12,fill:"none","stroke-linecap":"round","stroke-dasharray":"120","stroke-dashoffset":"120"},br);
+ var pb=el("path",{d:"M6 -42 Q16 -50 26 -44 Q38 -50 50 -44",stroke:"#5bc0eb","stroke-width":4,fill:"none","stroke-linecap":"round","stroke-dasharray":"80","stroke-dashoffset":"80"},br);
+ var tb=el("g",{transform:"translate(300,60) rotate(-20)",style:"cursor:grab"},s);
+ el("rect",{x:-28,y:0,width:56,height:120,rx:10,fill:"#fff",stroke:"#2f9fd0","stroke-width":4},tb);el("rect",{x:-28,y:36,width:56,height:30,fill:"#5bc0eb"},tb);
+ el("rect",{x:-12,y:-18,width:24,height:20,rx:4,fill:"#2f9fd0"},tb);el("path",{d:"M-28 112 h56 l-6 14 h-44 z",fill:"#d8eef7",stroke:"#2f9fd0","stroke-width":3},tb);
+ var pos={x:300,y:60},drag=false,moved=false,done=false,st=null;
+ function place(){tb.setAttribute("transform","translate("+pos.x.toFixed(1)+","+pos.y.toFixed(1)+") rotate("+(drag?160:-20)+")")}
+ function near(){return Math.hypot(pos.x-110,pos.y-100)<70}
+ function squeeze(){if(done)return;done=true;pos={x:112,y:88};drag=true;tb.style.transition="transform .5s";place();
+  setTimeout(function(){pa.style.transition="stroke-dashoffset .9s ease-out";pb.style.transition="stroke-dashoffset .9s ease-out .2s";pa.setAttribute("stroke-dashoffset","0");pb.setAttribute("stroke-dashoffset","0");tone(300,0,.4,.08,"sine")},450);
+  setTimeout(function(){tb.style.transition="transform .4s,opacity .4s";tb.style.opacity=0},1400);setTimeout(start,2000)}
+ function sp(e){var m=s.getScreenCTM(),q=s.createSVGPoint();q.x=e.clientX;q.y=e.clientY;return q.matrixTransform(m.inverse())}
+ tb.addEventListener("pointerdown",function(e){if(done)return;actx();drag=true;moved=false;st=sp(e);try{s.setPointerCapture(e.pointerId)}catch(x){}place()});
+ s.addEventListener("pointermove",function(e){if(!drag||done)return;var p=sp(e);if(Math.hypot(p.x-st.x,p.y-st.y)>6)moved=true;pos={x:p.x,y:p.y};place();if(near())squeeze()});
+ s.addEventListener("pointerup",function(){if(done)return;if(!moved){squeeze();return}drag=false;pos={x:300,y:60};place()});
+ setTimeout(function(){say("Mets du dentifrice sur ta brosse à dents !")},300)}
+function start(){$("intro").hidden=true;face="ext";spots=[];caries=0;FACES.ext.concat(FACES.int).forEach(function(T){T.decay=false});draw();
+ $("lvlb").textContent="Niv. "+level;$("msg").textContent="Frotte les taches noires !";say("Frotte les taches noires avec ta brosse !");
+ running=true;t0=performance.now();last=t0;nextSp=.6;requestAnimationFrame(loop)}
+function finish(){running=false;ended=true;up();badge();try{if(parent!==window)parent.postMessage({type:"roundEnd"},"*")}catch(e){}}
+function win(){finish();var b=parseInt(ls("dents_best"+PK))||1;if(level<MAXL){level++;ls("dents_lvl"+PK,level);if(level>b)ls("dents_best"+PK,level)}
+ $("eic").textContent="✨";$("et").textContent="Bravo ! Tes dents sont propres !";$("ep").textContent=caries?caries+" carie"+(caries>1?"s":"")+", la prochaine fois zéro !":"Aucune carie, champion·ne du brossage !";
+ $("end").hidden=false;[523,659,784,1047].forEach(function(f,k){tone(f,k*.1,.25)});say("Bravo ! Tes dents sont toutes propres !")}
+function lose(){finish();$("eic").textContent="🧑‍⚕️";$("et").textContent="Oh non, 5 caries !";$("ep").textContent="Il faut aller chez le dentiste…";$("end").hidden=false;
+ tone(330,0,.3,.15);tone(262,.3,.5,.15);say("Oh non, cinq caries ! Il faut aller chez le dentiste. Essaie encore !")}
+$("again").onclick=intro;
+document.addEventListener("visibilitychange",function(){if(document.hidden&&running){var p=performance.now();var h=function(){document.removeEventListener("visibilitychange",h);var d=performance.now()-p;t0+=d;last=performance.now()};document.addEventListener("visibilitychange",h)}});
+window.__D={spots:function(){return spots},caries:function(){return caries},running:function(){return running},start:start,setT:function(s){t0=performance.now()-s*1000}};
+draw();intro();
+})();
+</script>
+</body>
+</html>
