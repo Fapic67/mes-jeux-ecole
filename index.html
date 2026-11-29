@@ -596,6 +596,7 @@ body.rw-shop #purse{display:none!important}
       <div class="pg" id="pa-opts" style="gap:8px">
         <div id="pa-list" class="pg" style="gap:8px"></div>
         <button class="btn" id="pa-add">+ Une étape</button>
+        <label class="row" style="gap:8px"><span class="grow">🎁 Jeu bonus</span><select class="field" id="pa-bonus" style="width:auto;max-width:210px"></select></label>
         <div class="row"><div class="muted grow" id="pa-txt"></div><button class="btn" id="pa-rs">↺ Réinitialiser</button></div>
       </div>
     </div>
@@ -1176,7 +1177,24 @@ function saveShop(){if(window.NOSAVE)return;ls("shop",JSON.stringify(SHOP))}
 function ensureShop(p){if(!p.games)p.games=(p.gifts&&p.gifts.games)?p.gifts.games.slice():[];if(!p.shopBought)p.shopBought={};if(!p.shopPend)p.shopPend=(p.gifts&&p.gifts.pending)?p.gifts.pending.slice():[];if(!p.shopLog)p.shopLog=[];return p}
 // jeux à débloquer : GAMES[x].prize
 function prizeGames(){return Object.keys(GAMES).filter(function(k){return GAMES[k].prize})}
-function isLockedPrize(k,p){p=p||prof();return !p.admin&&!!(GAMES[k]&&GAMES[k].prize)&&ensureShop(p).games.indexOf(k)<0}
+function isLockedPrize(k,p){p=p||prof();return !p.admin&&!!(GAMES[k]&&GAMES[k].prize)&&ensureShop(p).games.indexOf(k)<0&&!bgOn(k,p)}
+/* 🎁 Jeu bonus en fin de parcours (à la demande de l'utilisateur) : une partie d'un jeu à débloquer, offerte quand le parcours du jour est fini.
+   p.path.bonus = "" (aucun) | "rand" (au hasard parmi les jeux pas encore débloqués) | clé d'un jeu de la boutique ;
+   prog.bg = jeu offert aujourd'hui, prog.bs = "play" pendant la partie, "done" ensuite ; prog.bq = questions ou manches jouées */
+function bgOn(k,p){var P=p&&p.path,g=P&&P.prog;return !!(g&&g.d===dkey()&&g.bs==="play"&&g.bg===k)}
+function bgAvail(p){p=p||prof();var P=ensurePath(p),g=pathProg(p);return !p.admin&&!!P.bonus&&P.on&&P.steps.length>0&&pathDone(p)&&g.bs!=="done"}
+function bgPick(p){var g=pathProg(p);if(g.bg&&GAMES[g.bg])return g.bg;var b=p.path.bonus,all=prizeGames();
+ if(b!=="rand"&&GAMES[b])g.bg=b;else{var lk=all.filter(function(k){return ensureShop(p).games.indexOf(k)<0}),pool=lk.length?lk:all;g.bg=pool[Math.floor(Math.random()*pool.length)]}
+ saveP();return g.bg}
+function bgStart(){var p=prof(),k=bgPick(p),g=pathProg(p);g.bs="play";g.bq=0;saveP();
+ if(GAMES[cur]){history.replaceState({d:depth(),r:k},"",url(k));if(k===cur)cur=null;show(k)}else go(k);
+ setTimeout(function(){toast("🎁 Jeu bonus : une partie de "+GAMES[k].t+" !",2600)},300)}
+// une partie du jeu bonus = la partie du jeu (PART : N manches ou N questions)
+function bgEvt(kind){var p=prof();if(!GAMES[cur]||!bgOn(cur,p))return;var P=partOf(cur);if(P[1]!==kind)return;var g=pathProg(p);g.bq=(g.bq||0)+1;saveP();
+ if(g.bq>=P[0])setTimeout(bgEnd,1200)}
+function bgEnd(){var p=prof(),g=pathProg(p);if(g.bs!=="play")return;g.bs="done";saveP();if(PEND.pts>0)awardPend(true);freezeGame();
+ $("pd-ic").textContent="🎁";$("pd-t").textContent="Fin du jeu bonus !";$("pd-h").textContent="Bravo ! À demain pour un nouveau parcours.";$("pd-go").textContent="🏠 Retour à l'accueil";
+ $("pathdone").hidden=false;updPback();hubSay("Fin du jeu bonus ! À demain pour un nouveau parcours !")}
 function shopItems(){return shop().items.filter(function(it){return it.on&&(!it.game||GAMES[it.game])})}
 // état d'un article pour un profil : "own" (déjà acheté / déjà débloqué), "ok" (assez d'étoiles), "need" (pas assez)
 function itState(p,it){ensureShop(p);if(it.game?!isLockedPrize(it.game,p):(!it.rep&&p.shopBought[it.id]))return "own";return p.stars>=it.price?"ok":"need"}
@@ -1246,7 +1264,7 @@ function addStars(n){onAnswer({game:"calcul",ok:true})} // ancien message {type:
 // temps de jeu : un jeu ouvert et une réponse dans les 90 dernières secondes
 /* ---------- Temps de jeu limité par rapport à l'apprentissage ----------
    Compteurs par jour : learn / play (secondes actives). Jeu autorisé = learn × r / (1 − r) + bonus parent. */
-function isPlay(k,p){p=p||prof();ensureEcon(p);return !!(!p.admin&&p.play.on&&p.play.games.indexOf(k)>=0)&&!pathIsCur(k,p)}
+function isPlay(k,p){p=p||prof();ensureEcon(p);return !!(!p.admin&&p.play.on&&p.play.games.indexOf(k)>=0)&&!pathIsCur(k,p)&&!bgOn(k,p)}
 /* ---------- 🧭 Parcours (p.path) : programme du jour défini par un parent ----------
    {on, steps:[{g: clé de GAMES, t: "min" | "ok" (bonnes réponses) | "games" (parties ou manches), n}], prog:{d, i (étape en cours), c (avancement)}}.
    Activé : seul le jeu de l'étape en cours est ouvert ; remise à zéro chaque jour ; parcours fini = accès libre (avec les limites habituelles).
@@ -1364,6 +1382,7 @@ $("pd-go").onclick=function(){$("pathdone").hidden=true;updPback();var nx=pathCu
 function pathWin(p){var o=$("pathwin"),N=pathProg(p).st||0,K=Math.min(N,12),bal=Math.max(0,p.stars-N),left=K,nm=p.name||"";
  $("pw-t").textContent="Bravo"+(nm?" "+nm:"")+" !";$("pw-h").textContent=N?"Tu as gagné "+N+" étoile"+(N>1?"s":"")+" !":"Tu as fini ton parcours !";
  $("pw-bal").hidden=!N;$("pw-bn").textContent=bal;$("pw-tip").hidden=!N;$("pw-go").hidden=!!N;
+ var bk=bgAvail(p)?bgPick(p):null;$("pw-go").textContent=bk?"🎁 Jeu bonus : "+GAMES[bk].t:"🏠 Retour à l'accueil";$("pw-go").classList.toggle("bgo",!!bk);
  var box=$("pw-stars");box.innerHTML="";
  for(var i=0;i<K;i++){var v=Math.floor(N/K)+(i<N%K?1:0),b=document.createElement("button");b.className="pws";b.textContent="⭐";b.dataset.v=v;
   b.style.animationDelay=(.6+i*.12).toFixed(2)+"s,"+(1.4+i*.12).toFixed(2)+"s";box.appendChild(b)}
@@ -1376,10 +1395,10 @@ function pathWin(p){var o=$("pathwin"),N=pathProg(p).st||0,K=Math.min(N,12),bal=
  o.hidden=false;confetti(o);updPback();
  // la voix attend que le jeu ait fini sa dernière phrase (freezeGame réactive « pd-go » quand il se tait)
  var t0=Date.now();(function w(){if(o.hidden)return;if($("pd-go").disabled&&Date.now()-t0<9000){setTimeout(w,150);return}
-  hubSay("Bravo"+(nm?" "+nm:"")+" ! Tu as terminé ton parcours !"+(N?" Tu as gagné "+N+" étoile"+(N>1?"s":"")+". Touche les étoiles pour les ajouter à ton trésor !":""))})()}
+  hubSay("Bravo"+(nm?" "+nm:"")+" ! Tu as terminé ton parcours !"+(N?" Tu as gagné "+N+" étoile"+(N>1?"s":"")+". Touche les étoiles pour les ajouter à ton trésor !":"")+(bk?" Et en bonus, une partie de "+GAMES[bk].t+" !":""))})()}
 function ding(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var a=ding.a||(ding.a=new A()),t=a.currentTime;
  [988,1319].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.08);g.gain.exponentialRampToValueAtTime(.25,t+i*.08+.01);g.gain.exponentialRampToValueAtTime(.0001,t+i*.08+.35);o.connect(g);g.connect(a.destination);o.start(t+i*.08);o.stop(t+i*.08+.4)})}catch(e){}}
-$("pw-go").onclick=function(){$("pathwin").hidden=true;updPback();pathHome()};
+$("pw-go").onclick=function(){$("pathwin").hidden=true;updPback();if(bgAvail())bgStart();else pathHome()};
 function pathNext(nx){var o=$("pathnext"),g=GAMES[nx.g],b=document.querySelector('[data-play="'+nx.g+'"] .ic'),p=prof(),t0=Date.now(),shown=false;
  $("pn-ic").innerHTML=b?b.innerHTML:"🧭";$("pn-h").textContent="Étape "+(pathProg(p).i+1)+" / "+p.path.steps.length;$("pn-t").textContent=g.t;
  o.classList.remove("out");o.hidden=false;
@@ -1388,8 +1407,9 @@ function pathNext(nx){var o=$("pathnext"),g=GAMES[nx.g],b=document.querySelector
  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance("Maintenant : "+g.t);u.lang="fr-FR";u.rate=.95;u.onend=u.onerror=function(){setTimeout(load,Math.max(0,1400-(Date.now()-t0)))};speechSynthesis.speak(u)}catch(e){}
  setTimeout(load,4500)}
 function renderPathbar(){var p=prof(),on=pathActive(p),b=$("pathbar");b.hidden=!on;if(!on)return;var P=p.path,c=pathCur(p);
- $("pb-t").textContent=c?"Parcours "+(P.prog.i+1)+" / "+P.steps.length+" · "+GAMES[c.g].t:"Parcours terminé ✅";$("pb-h").textContent=c?pathLeft(p):"";b.classList.toggle("can",!!c)}
-$("pathbar").onclick=function(){var c=pathCur();if(c)go(c.g)};
+ var bk=!c&&bgAvail(p)?bgPick(p):null;
+ $("pb-t").textContent=c?"Parcours "+(P.prog.i+1)+" / "+P.steps.length+" · "+GAMES[c.g].t:bk?"🎁 Jeu bonus : "+GAMES[bk].t:"Parcours terminé ✅";$("pb-h").textContent=c?pathLeft(p):bk?"une partie offerte":"";b.classList.toggle("can",!!(c||bk))}
+$("pathbar").onclick=function(){var c=pathCur();if(c)go(c.g);else if(bgAvail())bgStart()};
 // écran de départ : au premier passage sur l'accueil de la journée pour ce profil, tant que le parcours n'est pas fini
 var PI_SEEN={};
 function pathIntro(force){var p=prof();if(!pathActive(p)||pathDone(p))return;var k=p.id+"|"+dkey();if(PI_SEEN[k]&&!force)return;PI_SEEN[k]=1;
@@ -1409,7 +1429,7 @@ function lockMsg(p){var d=today(p),r=p.play.ratio,k=Math.round(4*r/(1-r)*10)/10;
 /* ---------- Temps par jour (p.daily = {on, min, bonus:{d,sec}}) : temps actif dans les jeux (today().sec) ----------
    À 0 : le jeu en cours se termine (fin de manche {type:"roundEnd"} ou 5 min de grâce), puis « C'est fini pour aujourd'hui ». */
 // la limite par jour ne s'applique pas pendant un parcours non terminé : elle reprend à la fin du parcours
-function dayOn(p){p=p||prof();ensureEcon(p);return !!(!p.admin&&p.daily.on)&&!(pathActive(p)&&!pathDone(p))}
+function dayOn(p){p=p||prof();ensureEcon(p);return !!(!p.admin&&p.daily.on)&&!(pathActive(p)&&!pathDone(p))&&!(GAMES[cur]&&bgOn(cur,p))}
 // daily.rs = {d, sec} : temps déjà compté au moment d'un « Réinitialiser » par un parent (le compteur du jour repart de 0, le bilan garde le vrai temps)
 function dayRs(p){var r=p.daily.rs;return r&&r.d===dkey()?r.sec:0}
 function dayPs(p){var r=p.daily.rs,d=today(p);return (d.ps||0)-(r&&r.d===dkey()?r.ps||0:0)} // secondes de Parcours depuis le début du jour (ou la remise à 0)
@@ -1762,8 +1782,11 @@ function unitOpts(st){var P=partOf(st.g),o=[["min",PUNIT.min],["ok",PUNIT.ok]];
 function renderPathAdm(p){var P=ensurePath(p),pr=pathProg(p);$("pa-on").checked=P.on;$("pa-opts").hidden=!P.on;
  var opts=Object.keys(GAMES).filter(function(k){return !GAMES[k].old}).map(function(k){return[k,GAMES[k].t]}).sort(function(a,b){return a[1].localeCompare(b[1],"fr")});
  $("pa-list").innerHTML=P.steps.map(function(st,i){return '<div class="pa-row'+(i<pr.i?" done":"")+'" data-i="'+i+'"><select class="field" data-f="g">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===st.g?" selected":"")+">"+(GICON[o[0]]||"")+" "+esc(o[1])+"</option>"}).join("")+'</select><input class="field num" data-f="n" type="number" inputmode="numeric" min="1" max="999" value="'+st.n+'"><select class="field" data-f="t">'+unitOpts(st).map(function(u){return '<option value="'+u[0]+'"'+(u[0]===unitVal(st)?" selected":"")+">"+u[1]+"</option>"}).join("")+'</select><button class="btn" data-a="up"'+(i?"":" disabled")+'>↑</button><button class="btn" data-a="del">✕</button></div>'}).join("");
+ var bo=[["","—"],["rand","🎲 Au hasard"]].concat(prizeGames().map(function(k){return[k,(GICON[k]||"")+" "+GAMES[k].t]}));
+ $("pa-bonus").innerHTML=bo.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(P.bonus||"")?" selected":"")+">"+esc(o[1])+"</option>"}).join("");
  $("pa-txt").textContent=P.steps.length?"Aujourd'hui : "+Math.min(pr.i,P.steps.length)+" / "+P.steps.length+(pr.i>=P.steps.length?" ✅":""):"";$("pa-rs").hidden=!P.steps.length}
 $("pa-on").onchange=function(){var v=this.checked;upd(function(p){ensurePath(p).on=v})};
+$("pa-bonus").onchange=function(){var v=this.value;upd(function(p){var P=ensurePath(p);P.bonus=v;if(P.prog&&P.prog.bs!=="play"&&P.prog.bs!=="done")delete P.prog.bg})};
 $("pa-add").onclick=function(){upd(function(p){var P=ensurePath(p),l=P.steps[P.steps.length-1];P.steps.push({g:l?l.g:"addition",t:l?l.t:"min",n:l?l.n:5})})};
 $("pa-rs").onclick=function(){upd(function(p){ensurePath(p).prog={d:dkey(),i:0,c:0,q:0}});toast("🧭 Parcours du jour remis à 0",1500)};
 $("pa-list").addEventListener("change",function(e){var r=e.target.closest("[data-i]"),f=e.target.dataset.f;if(!r||!f)return;var i=+r.dataset.i,v=e.target.value;
@@ -1885,7 +1908,8 @@ function parentOf(h){return GAMES[h]?GAMES[h].subj:h===""||h==="profil"?"profil"
 function depth(){return(history.state&&history.state.d)||0}
 function url(h){return h?"#"+h:location.pathname+location.search}
 function show(h){
- if(h===cur)return;if(GAMES[cur]&&PEND.pts>0)setTimeout(function(){awardPend()},350); // la partie quittée en cours : ses étoiles sont versées sur le menu
+ if(h===cur)return;if(GAMES[cur]&&PEND.pts>0)setTimeout(function(){awardPend()},350);
+ if(GAMES[cur]&&bgOn(cur,prof())){pathProg(prof()).bs="done";saveP()} // la partie quittée en cours : ses étoiles sont versées sur le menu
  if(GAMES[cur])try{saveP();stSave(prof().id)}catch(e){}cur=h;window.hubListenStop&&window.hubListenStop();
  if(pendingReload&&!GAMES[h]){location.reload();return}
  document.querySelectorAll(".view").forEach(function(v){v.classList.remove("on")});
@@ -1922,8 +1946,8 @@ window.addEventListener("message",function(e){
  if(e.source!==$("frame").contentWindow)return;
  if(e.data==="hub-back")back();
  else if(e.data&&e.data.type==="eco"){ecoOff=!e.data.on;renderEco()}
- else if(e.data&&e.data.type==="roundEnd"){var rg=pathActive()&&pathIsCur(cur);onRound(rg);pathEvt("round");pendCheck("round");if(dayUp){clearTimeout(dayT);dayT=setTimeout(endDay,2500)}else if(timeUp){clearTimeout(graceT);graceT=setTimeout(endPlay,2500)}}
- else if(e.data&&e.data.type==="answer"){if(GAMES[cur]&&GAMES[cur].luck)return;recordStat(e.data);if(e.data.ok)pathAdd("ok",1);PGAIN=pathActive()&&pathIsCur(cur);onAnswer(e.data);PGAIN=false;pathEvt("q");pendCheck("q")}
+ else if(e.data&&e.data.type==="roundEnd"){var rg=pathActive()&&pathIsCur(cur);onRound(rg);pathEvt("round");pendCheck("round");bgEvt("round");if(dayUp){clearTimeout(dayT);dayT=setTimeout(endDay,2500)}else if(timeUp){clearTimeout(graceT);graceT=setTimeout(endPlay,2500)}}
+ else if(e.data&&e.data.type==="answer"){if(GAMES[cur]&&GAMES[cur].luck)return;recordStat(e.data);if(e.data.ok)pathAdd("ok",1);PGAIN=pathActive()&&pathIsCur(cur);onAnswer(e.data);PGAIN=false;pathEvt("q");pendCheck("q");bgEvt("q")}
  else if(e.data&&e.data.type==="finish"){recordStat({ok:true,k:e.data.k});onFinish(e.data)}
  else if(e.data&&e.data.type==="stars")addStars(e.data.n)});
 if(ls("bk_restored")){localStorage.removeItem("bk_restored");setTimeout(function(){var t=document.createElement("div");t.className="toast";t.style.animationDuration="4s";t.textContent="💾 Profils restaurés depuis config.json";document.body.appendChild(t);setTimeout(function(){t.remove()},4200)},400)}
