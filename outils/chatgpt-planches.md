@@ -247,34 +247,45 @@ I19. Une main qui tient un crayon.
 I20. Une chenille faite de perles de couleurs.
 ```
 
-### Icônes 2 (I21-I40)
+### Icônes 2 (I21-I49, grille 6 × 5, dernière case vide) : toutes les entrées des menus encore en émoji
+
+Mots : I21 geom · I22 bio · I23 jours · I24 femplu · I25 bombe · I26 problemes · I27 code · I28 robot · I29 boucles · I30 reparateur · I31 memory · I32 courses · I33 drapeau · I34 pays · I35 continent · I36 oceans · I37 position · I38 formes · I39 corps · I40 note · I41 morpion · I42 bulles · I43 glissant · I44 allumettes · I45 pizzeria · I46 tuyaux · I47 perroquet · I48 ocean · I49 quatre
 
 ```
-Génère UNE image PNG avec un vrai fond transparent (canal alpha) : 20 illustrations détourées, sans aucun fond, ni blanc, ni couleur, ni damier dessiné. Dispose-les en grille régulière de 5 colonnes et 4 lignes, toutes les cases de la même taille, dans l'ordre de la liste (de gauche à droite, puis ligne suivante). Exactement 20 sujets, pas de doublon, pas de cadre ni de bordure autour des cases, et un espace vide entre les sujets pour qu'ils ne se touchent jamais. Ce sont des icônes de menu pour une appli éducative destinée à une enfant de 6 ans : chaque dessin doit être simple, très lisible même en petit, avec une forme bien nette.
+Génère UNE image PNG carrée avec un vrai fond transparent (canal alpha) : 29 illustrations détourées, sans aucun fond, ni blanc, ni couleur, ni damier dessiné. Dispose-les en grille régulière de 6 colonnes et 5 lignes, toutes les cases de la même taille, dans l'ordre de la liste (de gauche à droite, puis ligne suivante), la dernière case reste vide. Exactement 29 sujets, pas de doublon, pas de cadre ni de bordure autour des cases, et un espace vide entre les sujets pour qu'ils ne se touchent jamais. Ce sont des icônes de menu pour une appli éducative destinée à une enfant de 6 ans : chaque dessin doit être simple, très lisible même en petit, avec une forme bien nette.
 
 Style identique pour toutes : illustration douce aux crayons de couleur, couleurs vives mais douces, contours fins, un seul sujet bien centré dans chaque case, découpé proprement sur son contour comme un autocollant, sans ombre portée au sol, aucun texte, aucune lettre, aucun chiffre écrit.
 
 Sujets :
-I21. Un cadenas avec des molettes.
-I22. Un petit robot gentil.
-I23. Un petit robot avec une flèche qui tourne en boucle autour de lui.
-I24. Un petit robot qui tient une clé à molette.
-I25. Deux cartes à jouer retournées, l'une montrant un cœur.
-I26. Un panier de courses rempli de fruits.
-I27. Trois petits drapeaux de couleurs différentes plantés sur des piques.
-I28. Une carte routière à moitié dépliée.
-I29. Une boussole.
-I30. Une grande vague.
-I31. Une clé de sol.
-I32. Une grille de morpion avec des croix rouges et des ronds bleus.
-I33. Des bulles de savon irisées.
-I34. Un hérisson sur la glace à côté d'une fraise.
-I35. Trois allumettes.
-I36. Une pizza.
-I37. Des tuyaux qui se croisent avec une goutte d'eau bleue.
-I38. Un perroquet coloré.
-I39. Un dauphin qui saute hors de l'eau.
-I40. Une grille verte de quatre en ligne avec des jetons rouges et jaunes.
+I21. Une équerre et un crayon de papier.
+I22. Une petite plante verte qui pousse dans un peu de terre.
+I23. Un calendrier à feuilles détachables, pages vierges.
+I24. Un garçon et une fille qui se tiennent la main.
+I25. Une bombe ronde et noire de dessin animé, avec une mèche qui brûle.
+I26. Un gros point d'interrogation bleu à côté de quelques cubes orange empilés.
+I27. Un cadenas avec des molettes.
+I28. Un petit robot gentil.
+I29. Un petit robot avec une flèche qui tourne en boucle autour de lui.
+I30. Un petit robot qui tient une clé à molette.
+I31. Deux cartes à jouer retournées, l'une montrant un cœur.
+I32. Un panier de courses rempli de fruits.
+I33. Trois petits drapeaux de couleurs différentes plantés sur des piques.
+I34. Une carte routière à moitié dépliée.
+I35. La Terre vue de l'espace, avec des continents verts sur l'océan bleu.
+I36. Une grande vague.
+I37. Un chat assis à côté d'une boîte en carton, avec une flèche vers la gauche et une flèche vers la droite.
+I38. Un triangle, un carré et un rond en bois de couleurs différentes.
+I39. Un enfant debout, souriant, les bras écartés.
+I40. Une clé de sol.
+I41. Une grille de morpion avec des croix rouges et des ronds bleus.
+I42. Des bulles de savon irisées.
+I43. Un hérisson sur la glace à côté d'une fraise.
+I44. Trois allumettes.
+I45. Une pizza.
+I46. Des tuyaux qui se croisent avec une goutte d'eau bleue.
+I47. Un perroquet coloré.
+I48. Un dauphin qui saute hors de l'eau.
+I49. Une grille verte de quatre en ligne avec des jetons rouges et jaunes.
 ```
 
 ## Refonte des images sur fond blanc (W1-W124, 5 planches de 25) : même style crayon, détourées
