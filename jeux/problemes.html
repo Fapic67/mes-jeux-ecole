@@ -29,11 +29,13 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:var(--
 .col{display:contents}
 .bk{min-height:60px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding-bottom:4px}
 /* une dizaine = 2 rangées de 5 cubes bien séparés, dans un cadre ; les unités = rangées de 5 (lisible et comptable par un enfant de 6 ans, à la demande de l'utilisateur) */
-.ten{border:2px solid var(--blkd);border-radius:8px;padding:3px;background:rgba(244,178,74,.12)}
+/* une dizaine = 10 cubes collés en barre (à la demande de l'utilisateur, qui est revenu sur les 2 rangées de 5 séparées) ; les unités restent des cubes séparés */
+.ten{display:flex;padding-left:1.5px}
+.ten .cu{margin-left:-1.5px;border-radius:2px}
 .tens{display:grid;gap:4px}
 .cubes{display:grid;grid-template-columns:repeat(5,var(--s,14px));gap:var(--g,5px);justify-content:start}
 .cu{width:var(--s,14px);height:var(--s,14px);border-radius:3px;background:var(--blk);border:1.5px solid var(--blkd)}
-.hint .cu{background:#c9f1d8;border:2px dashed var(--ok)}.hint .ten{border-color:var(--ok);border-style:dashed;background:none}
+.hint .cu{background:#c9f1d8;border:2px dashed var(--ok)}
 .qm{font-size:40px;font-weight:700;color:var(--ma);line-height:1}
 .qm.ans{color:var(--ok)}
 .tk{width:100%;height:20px;position:relative}
@@ -181,12 +183,12 @@ function plain(q){return q.replace(/[{}]/g,"")}
 function cubes(k){var h='<div class="cubes">';for(var i=0;i<k;i++)h+='<span class="cu"></span>';return h+"</div>"}
 var TPR=1; // dizaines par rangée (2 quand il y en a plus de 2)
 function blocks(n,cls){var h='<div class="'+(cls||"")+'" style="display:flex;flex-direction:column;align-items:center;gap:var(--g2)">',t=Math.floor(n/10);
- if(t){h+='<div class="tens" style="grid-template-columns:repeat('+Math.min(TPR,t)+',auto)">';for(var i=0;i<t;i++)h+='<div class="ten">'+cubes(10)+"</div>";h+="</div>"}
+ if(t){h+='<div class="tens" style="grid-template-columns:repeat('+Math.min(TPR,t)+',auto)">';for(var i=0;i<t;i++){h+='<div class="ten">';for(var j=0;j<10;j++)h+='<span class="cu"></span>';h+="</div>"}h+="</div>"}
  var u=n%10;if(u)h+=cubes(u);return h+"</div>"}
 // taille des cubes : la plus grande possible pour que les dizaines tiennent dans leur colonne (tous les nombres du schéma à la même échelle)
 function sizeCubes(p){var n=p.v.length,w=($("sch").clientWidth||360)/n-8,mx=Math.max.apply(null,p.v),t=Math.floor(mx/10),s,g,best=null;
  // d'abord une dizaine par rangée (on compte 10, 20, 30… de haut en bas), sinon deux par rangée ; hauteur limitée pour garder la place du pavé
- [1,2].forEach(function(tpr){if(best&&best.s>=9)return;for(var z=14;z>=6;z--){var gg=Math.max(2,Math.round(z*.36)),fw=5*z+4*gg+10,fh=2*z+gg+10,rows=Math.ceil(t/tpr),
+ [1,2].forEach(function(tpr){if(best&&best.s>=9)return;for(var z=14;z>=6;z--){var gg=Math.max(2,Math.round(z*.36)),fw=10*z+2,fh=z+gg,rows=Math.ceil(t/tpr),
    h=rows*fh+Math.max(0,rows-1)*4+2*(z+gg);if(tpr*fw+(tpr-1)*4<=w&&h<=150){if(!best||z>best.s)best={s:z,g:gg,tpr:tpr};break}}});
  if(!best)best={s:6,g:2,tpr:2};s=best.s;g=best.g;TPR=best.tpr;
  var st=$("sch").style;st.setProperty("--s",s+"px");st.setProperty("--g",g+"px");st.setProperty("--g2",Math.max(3,g)+"px")}
