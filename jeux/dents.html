@@ -24,11 +24,15 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:var(--
 #msg{font-size:20px;font-weight:700;text-align:center;min-height:28px}
 #stage{flex:1;min-height:0;position:relative;touch-action:none}
 #mouth{position:absolute;inset:0;width:100%;height:100%}
-#sw{height:66px;border:0;border-radius:20px;background:var(--ma);color:#fff;font-size:23px;font-weight:700;box-shadow:0 5px 0 #1f7aa3;position:relative}
-#sw:active{transform:translateY(3px);box-shadow:0 2px 0 #1f7aa3}
-#sw .bd{position:absolute;top:-10px;right:-6px;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:#1d1d1d;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
-#sw.warn{animation:warn 1s infinite}
-@keyframes warn{50%{background:#f08c28;box-shadow:0 5px 0 #b8611a}}
+/* deux boutons dessinés : la bouche vue de dehors, la bouche vue de dedans (à la demande de l'utilisateur) */
+#sw{display:flex;gap:12px;height:86px}
+.fb{flex:1;border:4px solid var(--bd);border-radius:20px;background:var(--card);padding:4px;position:relative;box-shadow:0 4px 0 var(--bd)}
+.fb svg{width:100%;height:100%;display:block}
+.fb.on{border-color:var(--ma);box-shadow:0 0 0 3px var(--ma);background:#d8f0fa}
+.fb:active{transform:translateY(3px)}
+.fb .bd{position:absolute;top:-10px;right:-6px;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:#1d1d1d;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.fb.warn{animation:warn 1s infinite}
+@keyframes warn{50%{background:#ffd8a8;border-color:#f08c28}}
 .spot{fill:#1c1c1c;opacity:.88}
 .carie{fill:#3a2414}
 .foam{fill:#fff;opacity:.9;animation:foam .7s ease-out forwards}
@@ -56,7 +60,7 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:var(--
     </div>
     <div id="end" hidden><div class="big" id="eic"></div><b id="et"></b><p id="ep"></p><button id="again">Encore</button></div>
   </div>
-  <button id="sw"><span id="swt">🔄 Voir dedans</span><span class="bd" id="swb" hidden></span></button>
+  <div id="sw" hidden><button class="fb on" data-f="ext" aria-label="Dehors"><svg viewBox="0 0 120 70"><ellipse cx="60" cy="35" rx="54" ry="30" fill="#5a1a22" stroke="#d9707a" stroke-width="7"/><rect x="22" y="14" width="76" height="11" fill="#e88d98"/><g fill="#fffdf6" stroke="#d6cdb8" stroke-width="1.5"><rect x="26" y="20" width="12" height="15" rx="4"/><rect x="40" y="20" width="12" height="15" rx="4"/><rect x="54" y="20" width="13" height="15" rx="4"/><rect x="69" y="20" width="12" height="15" rx="4"/><rect x="83" y="20" width="11" height="15" rx="4"/><rect x="32" y="38" width="11" height="12" rx="4"/><rect x="45" y="38" width="10" height="12" rx="4"/><rect x="57" y="38" width="10" height="12" rx="4"/><rect x="69" y="38" width="10" height="12" rx="4"/><rect x="81" y="38" width="9" height="12" rx="4"/></g><rect x="26" y="47" width="68" height="9" fill="#e88d98"/></svg><span class="bd" hidden></span></button><button class="fb" data-f="int" aria-label="Dedans"><svg viewBox="0 0 120 70"><ellipse cx="60" cy="35" rx="56" ry="32" fill="#6b2230"/><ellipse cx="60" cy="14" rx="44" ry="13" fill="#d98a95"/><ellipse cx="60" cy="49" rx="34" ry="13" fill="#ea8b98"/><g fill="#fffdf6" stroke="#d6cdb8" stroke-width="1.5"><rect x="18" y="20" width="9" height="11" rx="3" transform="rotate(-30 22 25)"/><rect x="31" y="15" width="9" height="11" rx="3" transform="rotate(-15 35 20)"/><rect x="45" y="13" width="9" height="11" rx="3"/><rect x="58" y="13" width="9" height="11" rx="3"/><rect x="71" y="15" width="9" height="11" rx="3" transform="rotate(15 75 20)"/><rect x="85" y="20" width="9" height="11" rx="3" transform="rotate(30 89 25)"/><rect x="18" y="40" width="9" height="11" rx="3" transform="rotate(30 22 45)"/><rect x="31" y="45" width="9" height="11" rx="3" transform="rotate(15 35 50)"/><rect x="45" y="47" width="9" height="11" rx="3"/><rect x="58" y="47" width="9" height="11" rx="3"/><rect x="71" y="45" width="9" height="11" rx="3" transform="rotate(-15 75 50)"/><rect x="85" y="40" width="9" height="11" rx="3" transform="rotate(-30 89 45)"/></g></svg><span class="bd" hidden></span></button></div>
 </div>
 <script>
 (function(){
@@ -67,7 +71,8 @@ var $=function(i){return document.getElementById(i)},NS="http://www.w3.org/2000/
 function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 var PK="@"+(window.PROFILE||"p1");function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 // niveaux : taches plus fréquentes et qui grossissent plus vite
-var LV=[null,{sp:3.2,gr:15},{sp:2.7,gr:13},{sp:2.3,gr:11},{sp:2,gr:9.5},{sp:1.7,gr:8.5}],MAXL=5;
+// plus difficile (à la demande de l'utilisateur) : taches plus fréquentes, qui grossissent plus vite, parfois deux à la fois, et plus dures à frotter
+var LV=[null,{sp:2.2,gr:10,dbl:.15},{sp:1.9,gr:9,dbl:.25},{sp:1.6,gr:8,dbl:.35},{sp:1.4,gr:7,dbl:.45},{sp:1.2,gr:6,dbl:.55}],MAXL=5;
 var level=Math.min(MAXL,Math.max(1,parseInt(ls("dents_lvl"+PK))||1));
 var DUR=90,MAXC=5,R0=3,RMAX=16;
 function voiceFor(l){try{var v=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf(l)===0});return v.filter(function(x){return x.localService})[0]||v[0]||null}catch(e){return null}}
@@ -115,15 +120,16 @@ function mk(p){var T=FACES[p.f][p.t];if(p.e&&p.e.parentNode)p.e.remove();
  if(p.c){p.e=el("path",{class:"carie",d:blob(p.x,p.y,11,p.seed)},T.g)}else p.e=el("circle",{class:"spot",cx:p.x,cy:p.y,r:p.r},T.g)}
 function blob(x,y,r,s){var d="",n=9;for(var i=0;i<=n;i++){var a=i/n*Math.PI*2,k=r*(.75+.35*Math.abs(Math.sin(a*3+s)));d+=(i?"L":"M")+(x+k*Math.cos(a)).toFixed(1)+" "+(y+k*Math.sin(a)).toFixed(1)}return d+"Z"}
 function other(){return face==="ext"?"int":"ext"}
-function badge(){var o=spots.filter(function(p){return p.f===other()&&!p.c}),n=o.length;$("swb").hidden=!n||!running;$("swb").textContent=n;
- $("sw").classList.toggle("warn",running&&o.some(function(p){return p.r>10}));$("swt").textContent=face==="ext"?"🔄 Voir dedans":"🔄 Voir dehors"}
-$("sw").onclick=function(){if(!running)return;face=other();draw();tone(520,0,.08)};
+// boutons des deux côtés : celui qu'on regarde est entouré ; l'autre montre ses taches (pastille, orange si l'une devient grosse)
+function badge(){[].forEach.call(document.querySelectorAll(".fb"),function(b){var f=b.dataset.f,o=spots.filter(function(p){return p.f===f&&!p.c}),n=o.length,bd=b.querySelector(".bd");
+  b.classList.toggle("on",f===face);bd.hidden=!n||!running||f===face;bd.textContent=n;b.classList.toggle("warn",running&&f!==face&&o.some(function(p){return p.r>10}))})}
+$("sw").addEventListener("click",function(e){var b=e.target.closest(".fb");if(!b||!running||b.dataset.f===face)return;face=b.dataset.f;draw();tone(520,0,.08)});
 function spawn(){var f=Math.random()<.5?"ext":"int",L=FACES[f],free=[];L.forEach(function(T,i){if(!T.decay&&spots.filter(function(p){return p.f===f&&p.t===i}).length<2)free.push(i)});
  if(!free.length)return;var i=free[Math.floor(Math.random()*free.length)],T=L[i],p={f:f,t:i,x:(Math.random()-.5)*(T.w-14),y:T.ymin+Math.random()*(T.ymax-T.ymin),r:R0,c:false,seed:Math.random()*6};
  spots.push(p);if(f===face)mk(p);badge()}
 function loop(now){if(!running)return;var dt=Math.min(.1,(now-last)/1000);last=now;var el2=(now-t0)/1000;
  $("tfill").style.width=Math.min(100,el2/DUR*100)+"%";
- if(el2>=nextSp){spawn();nextSp=el2+LV[level].sp*(.75+Math.random()*.5)*(el2<8?.8:1)}
+ if(el2>=nextSp){spawn();if(Math.random()<LV[level].dbl)spawn();nextSp=el2+LV[level].sp*(.75+Math.random()*.5)*(el2<8?.8:1)}
  var gr=(RMAX-R0)/LV[level].gr;
  spots.forEach(function(p){if(p.c)return;p.r+=gr*dt;if(p.r>=RMAX){p.c=true;var T=FACES[p.f][p.t];T.decay=true;caries++;$("car").textContent="🦷 "+caries+" / "+MAXC;
    var c=$("car");c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");tone(180,0,.35,.18,"sawtooth");
@@ -141,14 +147,14 @@ $("stage").addEventListener("pointermove",function(e){if(!down||!running)return;
  scrubSound(true);clearTimeout(scrubT);scrubT=setTimeout(function(){scrubSound(false)},140);
  var now=performance.now();if(now-lastFoam>60){lastFoam=now;var f=el("circle",{class:"foam",cx:(p.x-20+Math.random()*30).toFixed(1),cy:(p.y-22+Math.random()*10).toFixed(1),r:(2+Math.random()*4).toFixed(1)},$("mouth"));setTimeout(function(){f.remove()},700)}
  spots.forEach(function(s){if(s.c||s.f!==face||s.dead)return;var T=FACES[face][s.t],l=loc(T,p);if(Math.hypot(l.x-s.x,l.y-s.y-0)>s.r+22)return;
-  s.r-=dist*.07;if(s.r<2.2){s.dead=true;var q=el("circle",{class:"pop",cx:s.x,cy:s.y,r:6,"transform-origin":s.x+" "+s.y},T.g);setTimeout(function(){q.remove()},400);if(s.e)s.e.remove();tone(880+Math.random()*300,0,.08,.1)}
+  s.r-=dist*.045;if(s.r<2.2){s.dead=true;var q=el("circle",{class:"pop",cx:s.x,cy:s.y,r:6,"transform-origin":s.x+" "+s.y},T.g);setTimeout(function(){q.remove()},400);if(s.e)s.e.remove();tone(880+Math.random()*300,0,.08,.1)}
   else if(s.e)s.e.setAttribute("r",s.r.toFixed(1))});
  spots=spots.filter(function(s){return !s.dead});badge()});
 function up(){down=false;scrubSound(false);if(BR)BR.setAttribute("opacity",0)}
 $("stage").addEventListener("pointerup",up);$("stage").addEventListener("pointercancel",up);
 function moveBrush(p){if(!BR||!p)return;BR.setAttribute("transform","translate("+(p.x+8).toFixed(1)+","+(p.y+14).toFixed(1)+") rotate(-12)");BR.setAttribute("opacity",.95)}
 /* ---------- début : le dentifrice sur la brosse ---------- */
-function intro(){ended=false;running=false;$("intro").hidden=false;$("end").hidden=true;$("msg").textContent="";$("tfill").style.width="0";$("car").textContent="🦷 0 / "+MAXC;
+function intro(){ended=false;running=false;$("intro").hidden=false;$("sw").hidden=true;$("end").hidden=true;$("msg").textContent="";$("tfill").style.width="0";$("car").textContent="🦷 0 / "+MAXC;
  var s=$("paste");s.innerHTML="";
  var br=el("g",{transform:"translate(70,170)"},s);el("rect",{x:60,y:-10,width:200,height:20,rx:10,fill:"#2f9fd0"},br);el("rect",{x:0,y:-16,width:70,height:32,rx:10,fill:"#e8f0f3",stroke:"#9fb5bf","stroke-width":3},br);
  for(var i=0;i<9;i++)el("rect",{x:4+i*7.2,y:-38,width:5,height:24,rx:2.5,fill:"#bfe6f7"},br);
@@ -168,10 +174,10 @@ function intro(){ended=false;running=false;$("intro").hidden=false;$("end").hidd
  s.addEventListener("pointermove",function(e){if(!drag||done)return;var p=sp(e);if(Math.hypot(p.x-st.x,p.y-st.y)>6)moved=true;pos={x:p.x,y:p.y};place();if(near())squeeze()});
  s.addEventListener("pointerup",function(){if(done)return;if(!moved){squeeze();return}drag=false;pos={x:300,y:60};place()});
  setTimeout(function(){say("Mets du dentifrice sur ta brosse à dents !")},300)}
-function start(){$("intro").hidden=true;face="ext";spots=[];caries=0;FACES.ext.concat(FACES.int).forEach(function(T){T.decay=false});draw();
+function start(){$("intro").hidden=true;$("sw").hidden=false;face="ext";spots=[];caries=0;FACES.ext.concat(FACES.int).forEach(function(T){T.decay=false});draw();
  $("lvlb").textContent="Niv. "+level;$("msg").textContent="Frotte les taches noires !";say("Frotte les taches noires avec ta brosse !");
  running=true;t0=performance.now();last=t0;nextSp=.6;requestAnimationFrame(loop)}
-function finish(){running=false;ended=true;up();badge();try{if(parent!==window)parent.postMessage({type:"roundEnd"},"*")}catch(e){}}
+function finish(){running=false;ended=true;up();badge();$("sw").hidden=true;try{if(parent!==window)parent.postMessage({type:"roundEnd"},"*")}catch(e){}}
 function win(){finish();var b=parseInt(ls("dents_best"+PK))||1;if(level<MAXL){level++;ls("dents_lvl"+PK,level);if(level>b)ls("dents_best"+PK,level)}
  $("eic").textContent="✨";$("et").textContent="Bravo ! Tes dents sont propres !";$("ep").textContent=caries?caries+" carie"+(caries>1?"s":"")+", la prochaine fois zéro !":"Aucune carie, champion·ne du brossage !";
  $("end").hidden=false;[523,659,784,1047].forEach(function(f,k){tone(f,k*.1,.25)});say("Bravo ! Tes dents sont toutes propres !")}
