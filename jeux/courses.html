@@ -25,6 +25,8 @@ header{display:flex;align-items:center;gap:8px}
 #basket{display:flex;align-items:center;gap:6px;min-height:76px;background:var(--card);border:3px dashed var(--me);border-radius:20px;padding:8px 12px;flex-wrap:wrap}
 #basket .ic{font-size:34px}
 #basket .it{width:54px;height:54px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:34px;position:relative}
+#basket button.it{border:0;padding:0;font-family:inherit;font-size:34px;cursor:pointer}#basket button.it:active{transform:scale(.9)}
+#okb{align-self:center;min-width:220px;height:64px;border:0;border-radius:20px;background:#22a861;color:#fff;font-size:24px;font-weight:700;box-shadow:0 5px 0 #178a4d}
 #basket .it.ok{background:#d6f5e1}#basket .it.ko{background:#fde0e1}
 #basket .it small{position:absolute;top:-6px;left:-6px;background:var(--me);color:#fff;font-size:13px;font-weight:700;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center}
 #shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -58,6 +60,7 @@ header{display:flex;align-items:center;gap:8px}
 <header><div id="hint">Écoute la liste et remplis le panier</div><button class="hb" id="lvlb">Niveau 1</button></header>
 <button id="ear" aria-label="Écouter la liste">🔊</button>
 <div id="basket"><span class="ic">🧺</span></div>
+<button id="okb" hidden>✓ Fertig!</button>
 <div id="msg"></div>
 <div id="sol"></div>
 <div id="shelf"></div>
@@ -114,14 +117,20 @@ function round(){var L=LV[level],p=shuffle(pool());list=p.slice(0,L.n);shelf=shu
  $("shelf").innerHTML=shelf.map(function(w,i){return '<button data-i="'+i+'" aria-label="'+w.w+'" disabled>'+w.e+"</button>"}).join("");
  $("hint").textContent=mode==="moyen"?(L.o?"Écoute bien : les objets sont cachés ! Remplis le panier dans l'ordre.":"Écoute bien : les objets sont cachés pendant la liste !"):L.o?"Écoute et remplis le panier dans l'ordre !":"Écoute la liste et remplis le panier";
  $("after").hidden=true;$("msg").textContent="";$("sol").textContent="";drawBasket();drawScore();setTimeout(listen,500)}
-function drawBasket(marks){$("basket").innerHTML='<span class="ic">🧺</span>'+picked.map(function(w,i){return '<span class="it'+(marks?" "+marks[i]:"")+'">'+(LV[level].o?"<small>"+(i+1)+"</small>":"")+w.e+"</span>"}).join("")}
+function drawBasket(marks){var t=marks?"span":"button";$("basket").innerHTML='<span class="ic">🧺</span>'+picked.map(function(w,i){return "<"+t+' class="it'+(marks?" "+marks[i]:"")+'" data-k="'+i+'">'+(LV[level].o?"<small>"+(i+1)+"</small>":"")+w.e+"</"+t+">"}).join("");
+ $("okb").hidden=!!marks||lock||picked.length!==list.length}
+// un objet mis par erreur : on le touche dans le panier pour le reposer sur l'étagère (à la demande de l'utilisateur)
+$("basket").addEventListener("click",function(e){var b=e.target.closest("button.it");if(!b||lock)return;var w=picked[+b.dataset.k];if(!w)return;picked.splice(+b.dataset.k,1);
+ var sb=document.querySelector('#shelf button[data-i="'+shelf.indexOf(w)+'"]');if(sb)sb.classList.remove("in");tone(380,0,.08,.1);drawBasket()});
+// le panier plein ne se vérifie plus tout seul : on peut encore corriger, puis « Fertig! »
+$("okb").onclick=function(){if(lock||picked.length!==list.length)return;$("okb").hidden=true;check()};
 function drawScore(){var h="";for(var i=0;i<GOAL;i++)h+='<i class="'+(i<okCount?"on":"")+'">⭐</i>';$("score").innerHTML=h;$("lvlb").textContent="Niv. "+level+" · "+(mode==="moyen"?"Moyen":"Facile")}
 $("ear").onclick=function(){if(lock)return;replays++;
  if(mode==="moyen"){picked=[];document.querySelectorAll("#shelf button.in").forEach(function(b){b.classList.remove("in")});drawBasket()}
  listen()};
 $("shelf").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled||lock)return;var w=shelf[+b.dataset.i],k=picked.indexOf(w);
- if(k>=0){picked.splice(k,1);b.classList.remove("in")}else{picked.push(w);b.classList.add("in");tone(600+picked.length*60,0,.08,.12)}
- drawBasket();if(picked.length===list.length)check()});
+ if(k>=0){picked.splice(k,1);b.classList.remove("in")}else{if(picked.length>=list.length)return;picked.push(w);b.classList.add("in");tone(600+picked.length*60,0,.08,.12)}
+ drawBasket()});
 function check(){try{if(parent!==window)parent.postMessage({type:"roundEnd"},"*")}catch(e){}lock=true;enableShelf(false);$("ear").disabled=true;var L=LV[level],marks,all;
  if(L.o)marks=picked.map(function(w,i){return w===list[i]?"ok":"ko"});
  else marks=picked.map(function(w){return list.indexOf(w)>=0?"ok":"ko"});
