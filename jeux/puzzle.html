@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le puzzle des formes</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f9;--fg:#22304a;--mut:#5c6a80;--card:#fff;--bd:#d6dee9;--gm:#56708a;--ok:#22a861;--slot:#c9d3df;--line:#8a98ab;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#161c26;--fg:#eef2f8;--mut:#a8b4c6;--card:#222b39;--bd:#36435a;--slot:#3a4658;--line:#7d8aa0}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:"Fredoka",system-ui,sans-serif;user-select:none}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer;color:var(--fg)}
+[hidden]{display:none!important}
+#inner{position:fixed;inset:0;max-width:560px;margin:0 auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+#top{display:flex;align-items:center;gap:10px}
+#ear{flex:none;width:58px;height:58px;border:0;border-radius:18px;background:var(--gm);color:#fff;font-size:28px;box-shadow:0 4px 0 #3a4f63}
+#name{flex:1;font-size:min(7vw,28px);font-weight:700;line-height:1.15}
+#cnt{color:var(--mut);font-size:18px;font-weight:600;white-space:nowrap}
+#lvlb{flex:none;min-height:52px;padding:0 14px;border:3px solid var(--bd);background:var(--card);border-radius:16px;font-size:17px;font-weight:700}
+#zone{flex:1;min-height:0;position:relative}
+#svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#msg{min-height:30px;text-align:center;font-size:20px;font-weight:700;line-height:1.3}
+.pc{cursor:grab}
+.pc polygon{stroke:rgba(0,0,0,.38);stroke-width:2.5;stroke-linejoin:round}
+.pc.drag polygon{filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+.pc.set{pointer-events:none}
+.pc.turn{transition:transform .18s}
+#pcs.pop{animation:pop .7s;transform-origin:200px 152px}
+@keyframes pop{40%{transform:scale(1.06)}}
+#end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#end b{font-size:34px}#end p{font-size:22px;margin:0}
+#again{min-width:220px;height:72px;border:0;border-radius:22px;background:var(--gm);color:#fff;font-size:24px;font-weight:700;box-shadow:0 5px 0 #3a4f63}
+.sheet{position:fixed;inset:0;background:rgba(10,15,30,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.panel{background:var(--bg);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+.panel h2{margin:0 0 4px;font-size:26px}
+.opt{min-height:64px;border:3px solid var(--bd);background:var(--card);border-radius:18px;font-size:21px;font-weight:700;text-align:left;padding:8px 14px}
+.opt small{display:block;font-size:16px;color:var(--mut);font-weight:600}.opt.on{border-color:var(--gm);box-shadow:0 0 0 3px var(--gm)}
+#close{height:60px;border:0;border-radius:18px;background:var(--gm);color:#fff;font-size:21px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="inner">
+  <div id="top"><button id="ear" aria-label="Réécouter">🔊</button><span id="name"></span><span id="cnt"></span><button id="lvlb"></button></div>
+  <div id="zone"><svg id="svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet"><g id="board"></g><g id="pcs"></g></svg></div>
+  <div id="msg"></div>
+  <div id="end" hidden><b>🎉 Bravo !</b><p id="score"></p><button id="again">Encore</button></div>
+</div>
+<div class="sheet" id="sheet" hidden><div class="panel"><h2>Niveau</h2><div id="lvls" style="display:flex;flex-direction:column;gap:10px"></div><button id="close">Fermer</button></div></div>
+<script>
+(function(){
+// Le puzzle des formes (Géométrie, à la demande de l'utilisateur) : on assemble des formes (triangles, carrés, rectangles…)
+// pour remplir la silhouette d'un objet (maison, bateau, sapin, fusée…). Glisser une pièce sur sa place ; la toucher la fait tourner d'un quart de tour.
+// Facile : traits des pièces dessinés, pièces déjà dans le bon sens. Moyen : il faut tourner les pièces. Difficile : seulement la silhouette, à tourner.
+var $=function(i){return document.getElementById(i)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function voiceFor(l){try{var v=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf(l)===0});return v.filter(function(x){return x.localService})[0]||v[0]||null}catch(e){return null}}
+var stok=0;function say(t){var k=++stok;try{if(!window.speechSynthesis)return;var s=speechSynthesis;if(s.speaking||s.pending)s.cancel();setTimeout(function(){if(k!==stok)return;var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";var v=voiceFor("fr");if(v)u.voice=v;u.rate=.9;s.speak(u)},180)}catch(e){}}
+function afterSay(fn,ms){var t0=Date.now(),quiet=0;(function w(){var s=window.speechSynthesis,busy=s&&(s.speaking||s.pending),now=Date.now();if(busy)quiet=0;else if(!quiet)quiet=now;if((now-t0>=ms&&quiet&&now-quiet>=250)||now-t0>15000)fn();else setTimeout(w,120)})()}
+var ac=null;function tone(f,t,d,ty){try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C()}if(ac.state==="suspended")ac.resume();var o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=ty||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
+// couleurs des pièces : pas de rouge (le rouge évoque l'erreur, à la demande de l'utilisateur)
+var COL=["#4a90e2","#f5b82e","#4cbf7a","#a97be0","#f08a3c","#3fb8c4","#e86fb0","#7a8fd6","#9bc53d"];
+function R(x,y,w,h){return[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]}
+// figures en unités (y vers le bas) ; l = niveaux où la figure est proposée ; chaque pièce = un polygone (sa place)
+var F=[
+ {n:"la maison",l:[1,2],p:[[[0,3],[6,3],[3,0]],R(1,3,2,3),R(3,3,2,3)]},
+ {n:"le bateau",l:[1,2],p:[[[3,0],[3,4],[0.5,4]],[[3,1],[3,4],[5,4]],[[0,4],[6,4],[5,5.5],[1,5.5]]]},
+ {n:"le sapin",l:[1,2,3],p:[[[3,0],[5,2],[1,2]],[[1,2],[5,2],[6,4],[0,4]],R(2,4,2,2)]},
+ {n:"la flèche",l:[1],p:[R(0,2,4,2),[[4,0],[7,3],[4,6]]]},
+ {n:"le poisson",l:[1,2,3],p:[[[0,3],[3,0],[6,3]],[[0,3],[6,3],[3,6]],[[6,3],[8,1],[8,5]]]},
+ {n:"le chat",l:[2,3],p:[[[1,2],[1,0],[3,2]],[[5,2],[5,0],[3,2]],R(1,2,4,3),[[1,5],[5,5],[6,8],[0,8]],R(6,7,2,1)]},
+ {n:"le château",l:[2,3],p:[R(0,2,2,5),R(4,2,2,5),R(2,4,2,3),[[0,2],[2,2],[1,0]],[[4,2],[6,2],[5,0]]]},
+ {n:"la fusée",l:[2,3],p:[[[2,2],[3,0],[4,2]],R(2,2,2,4),[[2,4],[2,6],[0,6]],[[4,4],[4,6],[6,6]],[[2,6],[4,6],[3,7]]]},
+ {n:"le robot",l:[3],p:[R(2,0,2,2),R(1,2,4,3),R(0,2,1,3),R(5,2,1,3),R(1,5,1,2),R(4,5,1,2)]},
+ {n:"la voiture",l:[3],p:[R(0,2,7,2),[[1,2],[2,0],[3.5,0],[3.5,2]],[[3.5,0],[5,0],[6,2],[3.5,2]],[[2,4],[3,5],[2,6],[1,5]],[[5,4],[6,5],[5,6],[4,5]]]}
+];
+var LV=[null,{t:"Facile",d:"Les traits sont dessinés, les pièces sont dans le bon sens",turn:false,lines:true,x:1},
+ {t:"Moyen",d:"Il faut tourner les pièces",turn:true,lines:true,x:1.25},
+ {t:"Difficile",d:"Seulement l'ombre de la figure",turn:true,lines:false,x:1.5}];
+var PK="@"+(window.PROFILE||"p1");function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var level=Math.min(3,Math.max(1,parseInt(ls("puzzle_lvl"+PK))||1));
+var N=window.PATHN||3,deck,fi,good,fig,U,OX,OY,slots,pcs,miss,busy,drag=null;
+function cen(P){var a=0,x=0,y=0;for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length],c=p[0]*q[1]-q[0]*p[1];a+=c;x+=(p[0]+q[0])*c;y+=(p[1]+q[1])*c}a/=2;return[x/(6*a),y/(6*a)]}
+function rel(P){var c=cen(P);return P.map(function(p){return[p[0]-c[0],p[1]-c[1]]})}
+function rot(P,k){for(var i=0;i<(k%4);i++)P=P.map(function(p){return[-p[1],p[0]]});return P}
+function same(A,B){if(A.length!==B.length)return false;return A.every(function(a){return B.some(function(b){return Math.abs(a[0]-b[0])<.01&&Math.abs(a[1]-b[1])<.01})})}
+function pts(P,k,dx,dy){return P.map(function(p){return(p[0]*k+dx).toFixed(1)+","+(p[1]*k+dy).toFixed(1)}).join(" ")}
+function bb(P){var x=P.map(function(p){return p[0]}),y=P.map(function(p){return p[1]});return{x0:Math.min.apply(0,x),x1:Math.max.apply(0,x),y0:Math.min.apply(0,y),y1:Math.max.apply(0,y)}}
+// zone du haut = la figure (0-300), zone du bas = les pièces (320-600)
+function start(){var L=LV[level],f=shuffle(F.filter(function(x){return x.l.indexOf(level)>=0})),d=[];while(d.length<N)d=d.concat(f);deck=d.slice(0,N);fi=0;good=0;
+ $("lvlb").textContent=L.t;$("end").hidden=true;$("zone").hidden=$("msg").hidden=$("top").hidden=false;show()}
+function show(){var L=LV[level];fig=deck[fi];miss=0;busy=false;drag=null;$("msg").textContent="";
+ var all=[];fig.p.forEach(function(P){all=all.concat(P)});var b=bb(all);U=Math.min(360/(b.x1-b.x0),280/(b.y1-b.y0),62);
+ OX=200-U*(b.x0+b.x1)/2;OY=152-U*(b.y0+b.y1)/2;
+ slots=fig.p.map(function(P){var c=cen(P);return{P:P,rel:rel(P),cx:OX+U*c[0],cy:OY+U*c[1],full:false}});
+ var h='<rect x="4" y="4" width="392" height="296" rx="22" fill="var(--card)" stroke="var(--bd)" stroke-width="3"/>';
+ if(!L.lines)h+=slots.map(function(s){return'<polygon points="'+pts(s.P,U,OX,OY)+'" fill="var(--line)" stroke="var(--line)" stroke-width="7" stroke-linejoin="round"/>'}).join("");
+ h+=slots.map(function(s){return'<polygon points="'+pts(s.P,U,OX,OY)+'" fill="var(--slot)" stroke="'+(L.lines?"var(--line)":"var(--slot)")+'" stroke-width="'+(L.lines?3:2)+'" stroke-linejoin="round"'+(L.lines?' stroke-dasharray="7 5"':"")+'/>'}).join("");
+ $("board").innerHTML=h;
+ var cols=shuffle(COL),order=shuffle(slots.map(function(s,i){return i}));
+ pcs=order.map(function(si,j){var s=slots[si];return{rel:s.rel,r:L.turn?1+Math.floor(Math.random()*3):0,c:cols[j%cols.length],set:false,x:0,y:0,k:1}});
+ // en Moyen et Difficile, une pièce symétrique peut tomber dans le bon sens : on la tourne encore jusqu'à ce qu'il faille au moins la tourner une fois (sauf carré, cercle…)
+ pcs.forEach(function(p){var n=0;while(L.turn&&n<3&&slots.some(function(s){return same(rot(p.rel,p.r),s.rel)})){p.r=(p.r+1)%4;n++}});
+ trayLayout();draw();
+ $("name").textContent=cap(fig.n);$("cnt").textContent=(fi+1)+" / "+deck.length;
+ setTimeout(function(){if(!busy)say("Construis "+fig.n+" !")},300)}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function trayLayout(){var t=pcs.filter(function(p){return!p.set}),n=t.length;if(!n)return;var cols=n<=3?n:3,rows=Math.ceil(n/cols),cw=392/cols,ch=270/rows;
+ t.forEach(function(p,i){var r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols),x0=200-inRow*cw/2;var b=bb(rot(p.rel,p.r));
+  p.k=Math.min(1,(cw-18)/((b.x1-b.x0)*U),(ch-18)/((b.y1-b.y0)*U));p.x=x0+cw*(c+.5)-U*p.k*(b.x0+b.x1)/2;p.y=318+ch*(r+.5)-U*p.k*(b.y0+b.y1)/2})}
+function draw(){$("pcs").innerHTML=pcs.map(function(p,i){return'<g class="pc'+(p.set?" set":"")+'" data-i="'+i+'" transform="translate('+p.x.toFixed(1)+","+p.y.toFixed(1)+')"><polygon points="'+pts(rot(p.rel,p.r),U*p.k,0,0)+'" fill="'+p.c+'"/></g>'}).join("")}
+function el(i){return $("pcs").querySelector('[data-i="'+i+'"]')}
+function place(i){var p=pcs[i],g=el(i);g.setAttribute("transform","translate("+p.x.toFixed(1)+","+p.y.toFixed(1)+")");g.firstChild.setAttribute("points",pts(rot(p.rel,p.r),U*p.k,0,0))}
+function pt(e){var r=$("svg").getBoundingClientRect(),k=Math.min(r.width/400,r.height/600);return{x:(e.clientX-r.left-(r.width-400*k)/2)/k,y:(e.clientY-r.top-(r.height-600*k)/2)/k}}
+$("svg").addEventListener("pointerdown",function(e){var g=e.target.closest&&e.target.closest(".pc");if(!g||busy||drag)return;var i=+g.dataset.i,p=pcs[i];if(p.set)return;
+ var q=pt(e);drag={i:i,id:e.pointerId,sx:q.x,sy:q.y,dx:p.x-q.x,dy:p.y-q.y,moved:false};try{$("svg").setPointerCapture(e.pointerId)}catch(x){}
+ $("pcs").appendChild(g);e.preventDefault()});
+$("svg").addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.id)return;var q=pt(e),p=pcs[drag.i];
+ if(!drag.moved&&Math.hypot(q.x-drag.sx,q.y-drag.sy)<9)return;
+ if(!drag.moved){drag.moved=true;el(drag.i).classList.add("drag");// la pièce reprend sa vraie taille sous le doigt
+  var ok=p.k;p.k=1;drag.dx*=1/ok;drag.dy*=1/ok}
+ p.x=q.x+drag.dx;p.y=q.y+drag.dy;place(drag.i)});
+function up(e){if(!drag||e.pointerId!==drag.id)return;var d=drag,p=pcs[d.i];drag=null;var g=el(d.i);if(g)g.classList.remove("drag");
+ if(!d.moved){if(LV[level].turn){p.r=(p.r+1)%4;tone(520,0,.06);var t=pcs.filter(function(x){return!x.set});trayLayout();t.forEach(function(x){place(pcs.indexOf(x))})}return}
+ drop(d.i)}
+$("svg").addEventListener("pointerup",up);$("svg").addEventListener("pointercancel",up);
+function drop(i){var p=pcs[i],shape=rot(p.rel,p.r),best=null,bd=1e9,near=null,nd=1e9;
+ slots.forEach(function(s){if(s.full)return;var d=Math.hypot(s.cx-p.x,s.cy-p.y)/U;if(same(shape,s.rel)&&d<bd){bd=d;best=s}if(d<nd){nd=d;near=s}});
+ if(best&&bd<1.1){best.full=true;p.set=true;p.x=best.cx;p.y=best.cy;p.k=1;draw();tone(660,0,.1);tone(880,.08,.16);
+  if(slots.every(function(s){return s.full}))win();return}
+ if(near&&nd<.8){if(!miss)answer(false);miss++;tone(220,0,.25,"sine");
+  var turnOk=LV[level].turn&&[1,2,3].some(function(k){return same(rot(p.rel,p.r+k),near.rel)}),t=turnOk?"Tourne la pièce : touche-la !":"Cette pièce ne va pas là.";$("msg").textContent=t;say(t)}
+ trayLayout();pcs.forEach(function(x,j){if(!x.set)place(j)})}
+function answer(ok){try{if(parent!==window)parent.postMessage({type:"answer",game:"puzzle",ok:ok,diff:LV[level].x,k:LV[level].t,item:cap(fig.n)},"*")}catch(e){}}
+function win(){busy=true;if(!miss){good++;answer(true)}
+ var g=$("pcs");g.classList.remove("pop");void g.getBBox();g.classList.add("pop");
+ [523,659,784,1047].forEach(function(f,k){tone(f,.1+k*.1,.25)});var t="Bravo ! C'est "+fig.n.replace(/^(le|la|l') ?/,function(m,a){return a==="la"?"une ":a==="l'"?"un ":"un "})+" !";
+ $("msg").textContent="✅ "+t;say(t);afterSay(function(){fi++;if(fi<deck.length)show();else end()},2800)}
+function end(){$("zone").hidden=$("msg").hidden=$("top").hidden=true;$("end").hidden=false;$("score").textContent=good+" / "+deck.length+" sans erreur";fig=null;
+ try{if(parent!==window)parent.postMessage({type:"roundEnd"},"*")}catch(e){}}
+$("again").onclick=start;
+$("ear").onclick=function(){if(fig)say("Construis "+fig.n+" !")};
+$("lvlb").onclick=function(){$("lvls").innerHTML=[1,2,3].map(function(i){return'<button class="opt'+(i===level?" on":"")+'" data-l="'+i+'">'+LV[i].t+"<small>"+LV[i].d+"</small></button>"}).join("");$("sheet").hidden=false};
+$("lvls").onclick=function(e){var b=e.target.closest("[data-l]");if(!b)return;level=+b.dataset.l;ls("puzzle_lvl"+PK,level);$("sheet").hidden=true;start()};
+$("close").onclick=function(){$("sheet").hidden=true};
+window.hubBack=function(){if(!$("sheet").hidden){$("sheet").hidden=true;return true}return false};
+window.__Z={pcs:function(){return pcs},slots:function(){return slots},drop:function(i,s){var p=pcs[i];p.x=slots[s].cx;p.y=slots[s].cy;p.k=1;drop(i)},U:function(){return U}};
+start();
+})();
+</script>
+</body>
+</html>

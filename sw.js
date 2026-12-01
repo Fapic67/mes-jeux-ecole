@@ -1,6 +1,6 @@
 // Service worker : fonctionnement hors ligne.
 // Pensez à changer VERSION à chaque mise à jour des fichiers pour que les téléphones la récupèrent.
-var VERSION = "v240";
+var VERSION = "v241";
 var CACHE = "jeux-ecole-" + VERSION;
 var FILES = [
   "./",
@@ -508,6 +508,7 @@ var FILES = [
   "jeux/lerne.html",
   "jeux/ecrire.html",
   "jeux/formes.html",
+  "jeux/puzzle.html",
   "jeux/position.html",
   "jeux/corps.html",
   "jeux/img/corps.webp",
