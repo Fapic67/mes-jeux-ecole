@@ -247,14 +247,14 @@ I19. Une main qui tient un crayon.
 I20. Une chenille faite de perles de couleurs.
 ```
 
-### Icônes 2 (I21-I49, grille 6 × 5, dernière case vide) : toutes les entrées des menus encore en émoji
+### Icônes 2 (I21-I50, grille 6 × 5) : toutes les entrées des menus encore en émoji
 
-Mots : I21 geom · I22 bio · I23 jours · I24 femplu · I25 bombe · I26 problemes · I27 code · I28 robot · I29 boucles · I30 reparateur · I31 memory · I32 courses · I33 drapeau · I34 pays · I35 continent · I36 oceans · I37 position · I38 formes · I39 corps · I40 note · I41 morpion · I42 bulles · I43 glissant · I44 allumettes · I45 pizzeria · I46 tuyaux · I47 perroquet · I48 ocean · I49 quatre
+Mots : I21 geom · I22 bio · I23 jours · I24 femplu · I25 bombe · I26 problemes · I27 code · I28 robot · I29 boucles · I30 reparateur · I31 memory · I32 courses · I33 drapeau · I34 pays · I35 continent · I36 oceans · I37 position · I38 formes · I39 corps · I40 note · I41 morpion · I42 bulles · I43 glissant · I44 allumettes · I45 pizzeria · I46 tuyaux · I47 perroquet · I48 ocean · I49 quatre · I50 dents
 
 ```
-Génère UNE image PNG carrée avec un vrai fond transparent (canal alpha) : 29 illustrations détourées, sans aucun fond, ni blanc, ni couleur, ni damier dessiné. Dispose-les en grille régulière de 6 colonnes et 5 lignes, toutes les cases de la même taille, dans l'ordre de la liste (de gauche à droite, puis ligne suivante), la dernière case reste vide. Exactement 29 sujets, pas de doublon, pas de cadre ni de bordure autour des cases, et un espace vide entre les sujets pour qu'ils ne se touchent jamais. Ce sont des icônes de menu pour une appli éducative destinée à une enfant de 6 ans : chaque dessin doit être simple, très lisible même en petit, avec une forme bien nette.
+Génère UNE image PNG carrée avec un vrai fond transparent (canal alpha) : 30 illustrations détourées, sans aucun fond, ni blanc, ni couleur, ni damier dessiné. Dispose-les en grille régulière de 6 colonnes et 5 lignes, toutes les cases de la même taille, dans l'ordre de la liste (de gauche à droite, puis ligne suivante). Exactement 30 sujets, pas de doublon, pas de cadre ni de bordure autour des cases, et un espace vide entre les sujets pour qu'ils ne se touchent jamais. Ce sont des icônes de menu pour une appli éducative destinée à une enfant de 6 ans : chaque dessin doit être simple, très lisible même en petit, avec une forme bien nette.
 
-Style identique pour toutes : illustration douce aux crayons de couleur, couleurs vives mais douces, contours fins, un seul sujet bien centré dans chaque case, découpé proprement sur son contour comme un autocollant, sans ombre portée au sol, aucun texte, aucune lettre, aucun chiffre écrit.
+Style identique pour toutes : illustration douce aux crayons de couleur, couleurs vives mais douces, contours fins, peu de rouge vif (le rouge évoque l'erreur pour l'enfant), un seul sujet bien centré dans chaque case, découpé proprement sur son contour comme un autocollant, sans ombre portée au sol, aucun texte, aucune lettre, aucun chiffre écrit.
 
 Sujets :
 I21. Une équerre et un crayon de papier.
@@ -286,6 +286,7 @@ I46. Des tuyaux qui se croisent avec une goutte d'eau bleue.
 I47. Un perroquet coloré.
 I48. Un dauphin qui saute hors de l'eau.
 I49. Une grille verte de quatre en ligne avec des jetons rouges et jaunes.
+I50. Une dent blanche souriante avec une brosse à dents bleue et de la mousse.
 ```
 
 ## Refonte des images sur fond blanc (W1-W124, 5 planches de 25) : même style crayon, détourées
