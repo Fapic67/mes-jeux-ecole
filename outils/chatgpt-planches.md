@@ -318,6 +318,35 @@ B14. Une lune endormie avec des petites étoiles et un bonnet de nuit.
 B15. Un cadenas fermé doré.
 ```
 
+## Personnages et objets des jeux (P1-P15, grille 5 × 3)
+
+Remplacer les émojis encore dessinés dans les jeux : les 10 clients de la pizzeria (P1-P10, portraits tête et épaules), les olives (pizzeria), les myrtilles et l'orange (perroquet), la goutte d'eau (tuyaux), le pizzaïolo. Les autres objets des jeux (robot, étoile, rocher, hérisson, fraise, champignon, fromage, tomate, maïs, ananas, raisin, citron, pomme, fleur, perroquet…) reprennent les dessins des mots d'allemand déjà faits.
+
+Mots : P1 client-garcon · P2 client-fille · P3 client-garcon2 · P4 client-mamie · P5 client-papi · P6 client-barbu · P7 client-dame · P8 client-roux · P9 client-boucles · P10 client-blonde · P11 olives · P12 myrtilles · P13 orange · P14 goutte · P15 pizzaiolo
+
+```
+Génère UNE image PNG avec un vrai fond transparent (canal alpha) : 15 illustrations détourées, sans aucun fond, ni blanc, ni couleur, ni damier dessiné. Dispose-les en grille régulière de 5 colonnes et 3 lignes, toutes les cases de la même taille, dans l'ordre de la liste (de gauche à droite, puis ligne suivante). Exactement 15 sujets, pas de doublon, pas de cadre ni de bordure autour des cases, et un espace vide entre les sujets pour qu'ils ne se touchent jamais. Ce sont des illustrations pour une appli éducative destinée à une enfant de 6 ans : chaque dessin doit être simple, très lisible même en petit, avec une forme bien nette.
+
+Style identique pour toutes : illustration douce aux crayons de couleur, couleurs vives mais douces, contours fins, peu de rouge vif, un seul sujet bien centré dans chaque case, découpé proprement sur son contour comme un autocollant, sans ombre portée au sol, aucun texte, aucune lettre, aucun chiffre écrit. Les personnages P1 à P10 sont des portraits (tête et épaules), de face, tous différents et bien reconnaissables.
+
+Sujets :
+P1. Un garçon souriant aux cheveux bruns courts, en tee-shirt vert.
+P2. Une fille souriante avec des couettes brunes, en pull jaune.
+P3. Un garçon souriant aux cheveux noirs frisés, en sweat bleu.
+P4. Une mamie souriante aux cheveux gris en chignon, avec des lunettes.
+P5. Un papi souriant chauve avec une moustache blanche.
+P6. Un monsieur souriant avec une barbe brune et une casquette bleue.
+P7. Une dame souriante aux cheveux châtains longs, en chemisier violet.
+P8. Un monsieur souriant aux cheveux roux, en pull orange.
+P9. Une jeune femme souriante aux cheveux noirs bouclés, avec un foulard turquoise.
+P10. Une petite fille souriante aux cheveux blonds avec un serre-tête.
+P11. Trois olives noires.
+P12. Une petite poignée de myrtilles bleues.
+P13. Une orange entière avec une feuille.
+P14. Une goutte d'eau bleue brillante.
+P15. Un pizzaïolo souriant avec sa toque blanche et une pelle à pizza.
+```
+
 ## Refonte des images sur fond blanc (W1-W124, 5 planches de 25) : même style crayon, détourées
 
 Images Gemini des débuts (fond blanc opaque) à refaire dans le style des planches ChatGPT. Intégration : `decoupe.py planche.png dossier 5 5` puis `images.py <case> <Mot>` (l'image du mot est remplacée).
