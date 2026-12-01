@@ -289,6 +289,35 @@ I49. Une grille verte de quatre en ligne avec des jetons rouges et jaunes.
 I50. Une dent blanche souriante avec une brosse à dents bleue et de la mousse.
 ```
 
+## Boutique et écrans de récompense (B1-B15, grille 5 × 3)
+
+Remplacer les émojis de la boutique par défaut (B1-B5) et des écrans de récompense (B6-B15 : 🏆 victoire, 🧭 parcours, 🎁 jeu bonus, 🛍️ boutique, 🧑‍⚕️ dentiste, trésor d'étoiles, 🚀 C'est parti, ⏳ temps de jeu, fini pour aujourd'hui, 🔒 jeu à débloquer).
+
+Mots : B1 bonbon · B2 coussins · B3 ecran · B4 dessert · B5 tirelire · B6 trophee · B7 boussole · B8 cadeau · B9 boutique · B10 dentiste · B11 tresor · B12 fusee · B13 sablier · B14 dodo · B15 cadenas
+
+```
+Génère UNE image PNG avec un vrai fond transparent (canal alpha) : 15 illustrations détourées, sans aucun fond, ni blanc, ni couleur, ni damier dessiné. Dispose-les en grille régulière de 5 colonnes et 3 lignes, toutes les cases de la même taille, dans l'ordre de la liste (de gauche à droite, puis ligne suivante). Exactement 15 sujets, pas de doublon, pas de cadre ni de bordure autour des cases, et un espace vide entre les sujets pour qu'ils ne se touchent jamais. Ce sont des icônes pour une appli éducative destinée à une enfant de 6 ans : chaque dessin doit être simple, très lisible même en petit, avec une forme bien nette.
+
+Style identique pour toutes : illustration douce aux crayons de couleur, couleurs vives mais douces, contours fins, peu de rouge vif, un seul sujet bien centré dans chaque case, découpé proprement sur son contour comme un autocollant, sans ombre portée au sol, aucun texte, aucune lettre, aucun chiffre écrit.
+
+Sujets :
+B1. Un bonbon emballé dans un papier qui tourne aux deux bouts.
+B2. Un papa et un enfant qui rient en se lançant des coussins.
+B3. Une tablette qui montre un dessin animé, avec un petit sablier à côté.
+B4. Une coupe de glace avec de la chantilly et une cerise.
+B5. Une tirelire cochon rose avec une pièce dorée qui tombe dedans.
+B6. Une coupe trophée dorée.
+B7. Une boussole ronde dorée.
+B8. Un gros cadeau emballé avec un ruban et un nœud.
+B9. Un sac de courses en papier avec des étoiles dorées qui en sortent.
+B10. Une dentiste souriante en blouse blanche qui tient un petit miroir.
+B11. Un coffre au trésor ouvert rempli d'étoiles dorées.
+B12. Une fusée qui décolle avec un nuage de fumée.
+B13. Un sablier en bois avec du sable bleu.
+B14. Une lune endormie avec des petites étoiles et un bonnet de nuit.
+B15. Un cadenas fermé doré.
+```
+
 ## Refonte des images sur fond blanc (W1-W124, 5 planches de 25) : même style crayon, détourées
 
 Images Gemini des débuts (fond blanc opaque) à refaire dans le style des planches ChatGPT. Intégration : `decoupe.py planche.png dossier 5 5` puis `images.py <case> <Mot>` (l'image du mot est remplacée).
