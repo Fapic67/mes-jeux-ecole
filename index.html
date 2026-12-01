@@ -294,6 +294,9 @@ body.rw-shop #purse{display:none!important}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row>.grow{flex:1;min-width:0}
 .big{font-size:30px;font-weight:700}
+/* icônes dessinées au crayon (planche « Boutique et récompenses ») à la place des émojis */
+.uimg{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;display:inline-block}
+.sheet .big .uimg{width:96px;height:96px}
 .muted{color:var(--soft);font-size:17px}
 .num{width:96px;text-align:center}
 .bal{display:flex;gap:12px}
@@ -399,7 +402,7 @@ body.rw-shop #purse{display:none!important}
   </div>
     <div class="purse" id="purse" style="flex:none"><span class="lines grow"><span class="l1"><span class="st">⭐ <span id="h-day">0</span></span> / <span id="h-goal">20</span> aujourd'hui</span><span class="minibar"><i id="h-bar"></i></span><span class="hint" id="hint"></span></span></div>
 
-  <button class="shopbar" id="shopbar" aria-label="La boutique"><span class="sb-t sb-shop"><b>🛍️ Boutique</b></span><span class="sb-st">⭐ <b id="sb-n">0</b></span></button>
+  <button class="shopbar" id="shopbar" aria-label="La boutique"><span class="sb-t sb-shop"><b><img class="uimg" src="icons/ui/boutique.webp" alt=""> Boutique</b></span><span class="sb-st">⭐ <b id="sb-n">0</b></span></button>
 
   <button class="shopbar pathbar" id="pathbar" hidden><span class="sb-st">🧭</span><span class="sb-t"><b id="pb-t"></b><small id="pb-h"></small></span><span class="sb-go">›</span></button>
 
@@ -771,20 +774,20 @@ body.rw-shop #purse{display:none!important}
 
 <!-- Parcours : écran de départ (plein écran, animé) -->
 <div id="pathintro" hidden><div class="pi-in">
-  <div class="pi-ic">🧭</div>
+  <div class="pi-ic"><img class="uimg" src="icons/ui/boussole.webp" alt=""></div>
   <h2 id="pi-t">Aujourd'hui, ton parcours !</h2>
   <div id="pi-pot" hidden></div>
   <div id="pi-steps"></div>
-  <button class="btn okb" id="pi-go">🚀 C'est parti !</button>
+  <button class="btn okb" id="pi-go"><img class="uimg" src="icons/ui/fusee.webp" alt=""> C'est parti !</button>
 </div></div>
 <!-- Parcours : passage à l'étape suivante -->
 <div id="pathnext" hidden><div class="pn-in"><div class="pn-ic" id="pn-ic"></div><div class="pn-h" id="pn-h"></div><h2 id="pn-t"></h2></div></div>
 <!-- Versement des étoiles en fin de partie -->
-<div id="award" hidden><div id="aw-card"><div class="aw-s">⭐</div><div id="aw-n">+0</div><div id="aw-c"></div></div></div>
+<div id="award" hidden><div id="aw-card"><div class="aw-s"><img class="uimg" src="icons/ui/tresor.webp" alt=""></div><div id="aw-n">+0</div><div id="aw-c"></div></div></div>
 <!-- Parcours : fin du parcours, étoiles à ranger dans le solde -->
 <div id="pathwin" hidden><div class="pi-in">
   <div id="pw-bal" class="pw-bal">⭐ <span id="pw-bn">0</span></div>
-  <div class="pi-ic">🏆</div>
+  <div class="pi-ic"><img class="uimg" src="icons/ui/trophee.webp" alt=""></div>
   <h2 id="pw-t"></h2>
   <div id="pw-h" class="pw-h"></div>
   <div id="pw-stars"></div>
@@ -799,14 +802,14 @@ body.rw-shop #purse{display:none!important}
 </div></div>
 <!-- Jeu grisé : explication -->
 <div class="sheet" id="lockinfo" hidden><div class="panel" style="text-align:center;align-items:center">
-  <div class="big">🔒</div><h2 style="justify-content:center">C'est l'heure d'apprendre !</h2>
+  <div class="big"><img class="uimg" src="icons/ui/cadenas.webp" alt=""></div><h2 style="justify-content:center">C'est l'heure d'apprendre !</h2>
   <div class="muted" id="li-txt" style="font-size:19px"></div>
   <button class="btn okb" id="li-ok" style="width:100%">D'accord</button>
   <button class="btn" id="li-parent" style="width:100%">🔑 Un parent peut débloquer 15 min</button>
 </div></div>
 <!-- Temps de jeu écoulé -->
 <div class="sheet" id="timeup" hidden><div class="panel" style="text-align:center;align-items:center">
-  <div class="big">⏰</div><h2 style="justify-content:center">C'est l'heure d'apprendre !</h2>
+  <div class="big"><img class="uimg" src="icons/ui/sablier.webp" alt=""></div><h2 style="justify-content:center">C'est l'heure d'apprendre !</h2>
   <div class="muted" id="tu-txt" style="font-size:19px"></div>
   <button class="btn okb" id="tu-ok" style="width:100%">Retour au menu</button>
 </div></div>
@@ -822,7 +825,7 @@ body.rw-shop #purse{display:none!important}
 
 <!-- La boutique (enfant) -->
 <div class="sheet" id="shop" hidden><div class="panel">
-  <h2 style="gap:10px"><button class="btn icon-btn" id="sh-back" aria-label="Retour" style="flex:none"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8.5 12l7 7.5"/></svg></button><span style="flex:1">🛍️ La boutique</span><span class="sb-st" id="sh-n"></span></h2>
+  <h2 style="gap:10px"><button class="btn icon-btn" id="sh-back" aria-label="Retour" style="flex:none"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8.5 12l7 7.5"/></svg></button><span style="flex:1"><img class="uimg" src="icons/ui/boutique.webp" alt=""> La boutique</span><span class="sb-st" id="sh-n"></span></h2>
   <div id="sh-pend" style="margin-bottom:10px"></div>
   <div class="shgrid" id="sh-grid"></div>
   <button class="btn" id="sh-close" style="width:100%">Fermer</button>
@@ -838,7 +841,7 @@ body.rw-shop #purse{display:none!important}
 
 <!-- Temps du jour écoulé -->
 <div class="sheet" id="dayover" hidden><div class="panel" style="text-align:center;align-items:center">
-  <div class="big">⏱️</div><h2 style="justify-content:center">C'est fini pour aujourd'hui !</h2>
+  <div class="big"><img class="uimg" src="icons/ui/dodo.webp" alt=""></div><h2 style="justify-content:center">C'est fini pour aujourd'hui !</h2>
   <div class="muted" style="font-size:19px">Tu as bien travaillé. À demain !</div>
   <button class="btn okb" id="do-ok" style="width:100%">D'accord</button>
   <button class="btn" id="do-parent" style="width:100%">🔑 Un parent peut ajouter 15 min</button>
@@ -1164,6 +1167,11 @@ function onFinish(m){if(noStars())return;var p=prof(),E=ensureEcon(p),P=ECON.P[m
 /* ---------- Type de récompense par profil : p.rmode = "none" (rien), "stars" (compteur d'étoiles), "shop" (boutique) ----------
    Boutique commune (clé « shop ») gérée dans les Paramètres : articles {id, ic, t, price, rep (répétable), game (clé d'un jeu à débloquer), on}.
    Par profil : p.stars = étoiles à dépenser ; p.games = jeux débloqués ; p.shopBought {id: nombre} ; p.shopPend [{id, ic, t, d}] = à remettre ; p.shopLog. */
+var EIMG={"🍬":"bonbon","🛋️":"coussins","📺":"ecran","🍰":"dessert","💶":"tirelire","🎁":"cadeau","🏆":"trophee","🧭":"boussole"};
+function uimg(k){return '<img class="uimg" src="icons/ui/'+k+'.webp" alt="" draggable="false">'}
+function icH(e){return EIMG[e]?uimg(EIMG[e]):e}
+// un jeu de la boutique prend le dessin de son icône de menu
+function icI(it){return it.game&&GAMES[it.game]?'<img class="uimg" src="icons/menu/'+it.game+'.webp" alt="" draggable="false">':icH(it.ic)}
 var SHOP_DEF=[{id:"bonbon",ic:"🍬",t:"Un bonbon",price:20,rep:true,on:true},{id:"coussins",ic:"🛋️",t:"Bataille de coussins avec Papa",price:30,rep:true,on:true},
  {id:"ecran",ic:"📺",t:"15 min d'écran",price:40,rep:true,on:true},{id:"dessert",ic:"🍰",t:"Tu choisis le dessert",price:50,rep:true,on:true},
  {id:"euro",ic:"💶",t:"1 € dans la tirelire",price:60,rep:true,on:true},
@@ -1195,7 +1203,7 @@ function bgStart(){var p=prof(),k=bgPick(p),g=pathProg(p);g.bs="play";g.bq=0;sav
 function bgEvt(kind){var p=prof();if(!GAMES[cur]||!bgOn(cur,p))return;var P=partOf(cur);if(P[1]!==kind)return;var g=pathProg(p);g.bq=(g.bq||0)+1;saveP();
  if(g.bq>=P[0])setTimeout(bgEnd,1200)}
 function bgEnd(){var p=prof(),g=pathProg(p);if(g.bs!=="play")return;g.bs="done";saveP();if(PEND.pts>0)awardPend(true);freezeGame();
- $("pd-ic").textContent="🎁";$("pd-t").textContent="Fin du jeu bonus !";$("pd-h").textContent="Bravo ! À demain pour un nouveau parcours.";$("pd-go").textContent="🏠 Retour à l'accueil";
+ $("pd-ic").innerHTML=uimg("cadeau");$("pd-t").textContent="Fin du jeu bonus !";$("pd-h").textContent="Bravo ! À demain pour un nouveau parcours.";$("pd-go").textContent="🏠 Retour à l'accueil";
  $("pathdone").hidden=false;updPback();hubSay("Fin du jeu bonus ! À demain pour un nouveau parcours !")}
 function shopItems(){return shop().items.filter(function(it){return it.on&&(!it.game||GAMES[it.game])})}
 // état d'un article pour un profil : "own" (déjà acheté / déjà débloqué), "ok" (assez d'étoiles), "need" (pas assez)
@@ -1216,17 +1224,17 @@ function renderShopbar(){var p=prof();if(p.rmode!=="shop")return;ensureShop(p);$
 function openShop(){var p=prof();ensureShop(p);$("sh-n").textContent="⭐ "+p.stars;
  var RK={ok:0,need:1,own:2},L=shopItems().map(function(it,i){return{it:it,i:i,st:itState(p,it)}}).sort(function(a,b){return RK[a.st]-RK[b.st]||a.i-b.i}); // achetables d'abord, puis trop chers, puis déjà à toi
  $("sh-grid").innerHTML=L.map(function(o){var it=o.it,st=o.st;
-  return '<button class="shit '+st+'" data-it="'+it.id+'"'+(st==="own"?" disabled":"")+'><span class="ic">'+it.ic+"</span><b>"+esc(it.t)+"</b>"+(it.game?'<small>🎮 jeu</small>':it.rep?"":'<small>une seule fois</small>')+
+  return '<button class="shit '+st+'" data-it="'+it.id+'"'+(st==="own"?" disabled":"")+'><span class="ic">'+icI(it)+"</span><b>"+esc(it.t)+"</b>"+(it.game?'<small>🎮 jeu</small>':it.rep?"":'<small>une seule fois</small>')+
    '<span class="pr">'+(st==="own"?"✅ À toi":st==="ok"?"⭐ "+it.price:"⭐ "+it.price+" · encore "+(it.price-p.stars))+"</span></button>"}).join("")||'<div class="muted">La boutique est vide pour l\'instant.</div>';
- $("sh-pend").innerHTML=p.shopPend.length?'<h3>À demander à un parent</h3><div class="glist">'+p.shopPend.map(function(x){return"<div><span>"+x.ic+"</span>"+esc(x.t)+"</div>"}).join("")+"</div>":"";
+ $("sh-pend").innerHTML=p.shopPend.length?'<h3>À demander à un parent</h3><div class="glist">'+p.shopPend.map(function(x){return"<div><span>"+icH(x.ic)+"</span>"+esc(x.t)+"</div>"}).join("")+"</div>":"";
  if($("shop").hidden)openOv("shop")} // fenêtre : le retour (← ou bouton du téléphone) la ferme
 var BUY=null;
-function askBuy(it){var p=prof(),st=itState(p,it);BUY=it;$("by-stage").innerHTML='<div class="prize"><div class="pic">'+it.ic+"</div></div>";$("by-ok").hidden=true;
+function askBuy(it){var p=prof(),st=itState(p,it);BUY=it;$("by-stage").innerHTML='<div class="prize"><div class="pic">'+icI(it)+"</div></div>";$("by-ok").hidden=true;
  if(st==="need"){$("by-t").textContent=it.t;$("by-txt").textContent="Il te faut encore "+(it.price-p.stars)+" ⭐. Continue à jouer pour en gagner !";$("by-btns").hidden=true;$("by-ok").hidden=false;$("by-ok").textContent="D'accord";}
  else{$("by-t").textContent="Acheter « "+it.t+" » ?";$("by-txt").textContent="Ça coûte "+it.price+" ⭐. Il te restera "+(p.stars-it.price)+" ⭐.";$("by-btns").hidden=false;$("by-ok").textContent="Super !"}
  $("buy").hidden=false}
 $("by-yes").onclick=function(){var p=prof(),it=BUY;if(!it||!buyItem(p,it))return;$("by-btns").hidden=true;
- $("by-t").textContent="🎉 C'est à toi !";$("by-stage").innerHTML='<div class="prize"><div class="pic">'+it.ic+"</div><b>"+esc(it.t)+"</b></div>";
+ $("by-t").textContent="🎉 C'est à toi !";$("by-stage").innerHTML='<div class="prize"><div class="pic">'+icI(it)+"</div><b>"+esc(it.t)+"</b></div>";
  $("by-txt").textContent=it.game?"Le jeu est débloqué dans 🎲 Jeux !":"Demande-le à un parent !";$("by-ok").hidden=false;
  confetti($("buy").firstChild);[523,659,784,1047].forEach(function(f,k){gTone(f,k*.1,.25)});hubSay("Bravo ! "+it.t+" !");renderPurse();openShop()};
 $("by-no").onclick=$("by-ok").onclick=function(){$("buy").hidden=true;BUY=null};
@@ -1237,7 +1245,7 @@ $("shopbar").onclick=openShop;
 var EMO=["🍬","🍭","🍫","🍦","🍰","🍕","🍟","🧃","🛋️","🤸","⚽","🚲","🛝","🏊","🎨","🧩","📖","📺","🎬","🎮","🎲","🎤","🎵","🧸","🪀","🎈","🎁","💶","🪙","⭐","🌙","🛁","🐶","🌳","🏖️","🎢","🍿","🥞","🤗","❤️"];
 var SA={id:null,ic:"🎁",game:false};
 function renderShopAdmin(){var S=shop();$("sa-form").hidden=true;
- $("sa-list").innerHTML=S.items.map(function(it,i){return '<div class="row sa-row'+(it.on?"":" off")+'"><span class="sa-ic">'+it.ic+'</span><span class="grow"><b>'+esc(it.t)+'</b><small class="muted" style="display:block">⭐ '+it.price+" · "+(it.game?"jeu à débloquer":it.rep?"répétable":"une seule fois")+(it.on?"":" · masqué")+'</small></span>'+
+ $("sa-list").innerHTML=S.items.map(function(it,i){return '<div class="row sa-row'+(it.on?"":" off")+'"><span class="sa-ic">'+icI(it)+'</span><span class="grow"><b>'+esc(it.t)+'</b><small class="muted" style="display:block">⭐ '+it.price+" · "+(it.game?"jeu à débloquer":it.rep?"répétable":"une seule fois")+(it.on?"":" · masqué")+'</small></span>'+
   '<span class="ctl"><label class="switch" style="min-height:44px"><span class="muted" style="font-size:15px">en vente</span><input type="checkbox" data-on="'+i+'"'+(it.on?" checked":"")+'></label><button class="btn" data-ed="'+i+'" aria-label="Modifier">✏️ Modifier</button><button class="btn danger" data-del="'+i+'" aria-label="Supprimer">🗑️</button></span></div>'}).join("")||'<div class="muted">Aucun article.</div>';
  $("sa-emo").innerHTML=EMO.map(function(e){return'<button data-emo="'+e+'">'+e+"</button>"}).join("")}
 function saForm(it,game){SA={id:it?it.id:null,ic:it?it.ic:(game?"🎮":"🎁"),game:!!game};$("sa-form").hidden=false;
@@ -1770,7 +1778,7 @@ $("p-prz").addEventListener("click",function(e){var b=e.target.closest("[data-pr
  upd(function(p){ensureShop(p);var i=p.games.indexOf(k);if(i>=0)p.games.splice(i,1);else unlockGame(p,k)})});
 function renderRmode(p){renderPrize(p);ensureShop(p);$("p-rmode").innerHTML=RMODES.map(function(m){return '<button data-rm="'+m[0]+'" class="'+(p.rmode===m[0]?"on":"")+'">'+m[1]+"<small>"+m[2]+"</small></button>"}).join("");
  $("p-goalrow").hidden=p.rmode==="none";$("p-flamerow").hidden=p.rmode==="none";$("p-flame").checked=!p.noFlame;$("p-gopts").hidden=p.rmode!=="shop";$("p-stc").hidden=p.rmode==="none";$("p-gpendc").hidden=p.rmode!=="shop";
- $("p-gpend").innerHTML=p.shopPend.length?p.shopPend.map(function(x){return '<div class="row"><span style="font-size:26px">'+x.ic+'</span><span class="grow">'+esc(x.t)+'<small class="muted" style="display:block">'+new Date(x.d+"T12:00:00").toLocaleDateString("fr-FR")+'</small></span><button class="btn okb" data-give="'+x.id+'">✅ Donné</button></div>'}).join(""):'<div class="muted">Rien à remettre pour l\'instant.</div>'}
+ $("p-gpend").innerHTML=p.shopPend.length?p.shopPend.map(function(x){return '<div class="row"><span style="font-size:26px">'+icH(x.ic)+'</span><span class="grow">'+esc(x.t)+'<small class="muted" style="display:block">'+new Date(x.d+"T12:00:00").toLocaleDateString("fr-FR")+'</small></span><button class="btn okb" data-give="'+x.id+'">✅ Donné</button></div>'}).join(""):'<div class="muted">Rien à remettre pour l\'instant.</div>'}
 $("p-rmode").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(!b)return;upd(function(p){p.rmode=b.dataset.rm;p.reward=p.rmode==="shop"})});
 $("p-gpend").addEventListener("click",function(e){var b=e.target.closest("[data-give]");if(!b)return;upd(function(p){ensureShop(p);p.shopPend=p.shopPend.filter(function(x){return x.id!==b.dataset.give});(p.shopGiven||(p.shopGiven=[])).push(b.dataset.give);p.shopGiven=p.shopGiven.slice(-300)});toast("✅ Donné",1500)});
 function unitVal(st){if(st.t!=="games")return st.t;if(st.s==="r"&&PALT[st.g])return"games:r";var P=partOf(st.g);if(P[1]!=="q")return"games";

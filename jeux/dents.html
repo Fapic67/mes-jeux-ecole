@@ -181,7 +181,7 @@ function finish(){running=false;ended=true;up();badge();$("sw").hidden=true;try{
 function win(){finish();var b=parseInt(ls("dents_best"+PK))||1;if(level<MAXL){level++;ls("dents_lvl"+PK,level);if(level>b)ls("dents_best"+PK,level)}
  $("eic").textContent="✨";$("et").textContent="Bravo ! Tes dents sont propres !";$("ep").textContent=caries?caries+" carie"+(caries>1?"s":"")+", la prochaine fois zéro !":"Aucune carie, champion·ne du brossage !";
  $("end").hidden=false;[523,659,784,1047].forEach(function(f,k){tone(f,k*.1,.25)});say("Bravo ! Tes dents sont toutes propres !")}
-function lose(){finish();$("eic").textContent="🧑‍⚕️";$("et").textContent="Oh non, 5 caries !";$("ep").textContent="Il faut aller chez le dentiste…";$("end").hidden=false;
+function lose(){finish();$("eic").innerHTML='<img src="icons/ui/dentiste.webp" alt="" style="width:110px;height:110px">';$("et").textContent="Oh non, 5 caries !";$("ep").textContent="Il faut aller chez le dentiste…";$("end").hidden=false;
  tone(330,0,.3,.15);tone(262,.3,.5,.15);say("Oh non, cinq caries ! Il faut aller chez le dentiste. Essaie encore !")}
 $("again").onclick=intro;
 document.addEventListener("visibilitychange",function(){if(document.hidden&&running){var p=performance.now();var h=function(){document.removeEventListener("visibilitychange",h);var d=performance.now()-p;t0+=d;last=performance.now()};document.addEventListener("visibilitychange",h)}});

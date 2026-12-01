@@ -1,6 +1,6 @@
 // Service worker : fonctionnement hors ligne.
 // Pensez à changer VERSION à chaque mise à jour des fichiers pour que les téléphones la récupèrent.
-var VERSION = "v237";
+var VERSION = "v238";
 var CACHE = "jeux-ecole-" + VERSION;
 var FILES = [
   "./",
@@ -541,6 +541,21 @@ var FILES = [
   "icons/menu/ocean.webp",
   "icons/menu/quatre.webp",
   "icons/menu/dents.webp",
+  "icons/ui/bonbon.webp",
+  "icons/ui/coussins.webp",
+  "icons/ui/ecran.webp",
+  "icons/ui/dessert.webp",
+  "icons/ui/tirelire.webp",
+  "icons/ui/trophee.webp",
+  "icons/ui/boussole.webp",
+  "icons/ui/cadeau.webp",
+  "icons/ui/boutique.webp",
+  "icons/ui/dentiste.webp",
+  "icons/ui/tresor.webp",
+  "icons/ui/fusee.webp",
+  "icons/ui/sablier.webp",
+  "icons/ui/dodo.webp",
+  "icons/ui/cadenas.webp",
   "icons/menu/francais.webp",
   "icons/menu/maths.webp",
   "icons/menu/allemand.webp",
