@@ -72,7 +72,8 @@ function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttr
 var PK="@"+(window.PROFILE||"p1");function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 // niveaux : taches plus fréquentes et qui grossissent plus vite
 // plus difficile (à la demande de l'utilisateur) : taches plus fréquentes, qui grossissent plus vite, parfois deux à la fois, et plus dures à frotter
-var LV=[null,{sp:2.2,gr:10,dbl:.15},{sp:1.9,gr:9,dbl:.25},{sp:1.6,gr:8,dbl:.35},{sp:1.4,gr:7,dbl:.45},{sp:1.2,gr:6,dbl:.55}],MAXL=5;
+// puis un quart plus facile (à la demande de l'utilisateur) : taches 25 % moins fréquentes, qui grossissent 25 % moins vite, doublons 25 % plus rares
+var LV=[null,{sp:2.93,gr:13.3,dbl:.11},{sp:2.53,gr:12,dbl:.19},{sp:2.13,gr:10.7,dbl:.26},{sp:1.87,gr:9.3,dbl:.34},{sp:1.6,gr:8,dbl:.41}],MAXL=5;
 var level=Math.min(MAXL,Math.max(1,parseInt(ls("dents_lvl"+PK))||1));
 var DUR=90,MAXC=5,R0=3,RMAX=16;
 function voiceFor(l){try{var v=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf(l)===0});return v.filter(function(x){return x.localService})[0]||v[0]||null}catch(e){return null}}
