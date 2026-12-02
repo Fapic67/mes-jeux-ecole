@@ -1,0 +1,38 @@
+# Haïku — jeu de mots zen pour Edwina
+
+Ce dossier contient la version actuelle du jeu, publiée comme page sur claude.ai.
+
+## Contenu
+- `index.html` : tout le jeu (HTML, CSS et JavaScript dans un seul fichier).
+- `bg/` : images de fond des contrées (zen, éléments, saisons).
+- `icon.svg`, `icon-180.png` : icône du lotus.
+
+## Ce que fait le jeu
+- 12 contrées de 30 étapes, soit 360 étapes, sur une carte appelée « La Voie ». Les mots vont de 5 à 10 lettres et sont tirés d'un dictionnaire français intégré.
+- Types de jeux : mot mystère (façon Wordle, validation automatique, lettres vertes reportées sur la ligne suivante), anagramme, pétales (pendu), mots cachés, mots croisés. Épreuves spéciales : Vitesse, Brume, Sommet.
+- Points de chakra (1 à 3 par mot), 7 chakras à éveiller avec des récompenses, mot du jour, flamme de constance, cadeau du jour, mode test.
+- Interface « liquid glass », pensée d'abord pour mobile.
+
+## Application mobile (PWA)
+- Installable : `manifest.webmanifest`, `sw.js` (hors-ligne ; **changer `VERSION` à chaque mise à jour**), icônes du lotus dans `icons/` (192, 512, maskable).
+- Plus de dépendance à claude.ai (`claude.use` retiré).
+- **Joueurs** : écran « Qui joue ? » au démarrage (Edwina et Fabrice créés d'office, « + Nouveau joueur »). Toucher sa photo sur l'accueil : changer de joueur, de photo, de nom, groupe, supprimer. Le dernier joueur choisi est repris au lancement.
+- Données sur le téléphone : `hk_pl` = `{id: état du joueur}` (même état qu'avant, plus `name` et `photo`), `hk_act` = joueur actif, `hk_del` = joueurs supprimés.
+- **Groupe (progression partagée entre téléphones)** : « Jouer à plusieurs téléphones » → « Créer un groupe » (code de 12 caractères `HKxx-xxxx-xxxx`, à partager) ou saisir le code → « Rejoindre ». Firebase (projet `mes-jeux-ecole`, déjà utilisé par Ludea : auth anonyme + Firestore REST, mêmes règles) : chaque téléphone publie tous ses joueurs dans `families/<code>/devices/<uid>` et lit ceux des autres (au lancement, toutes les 45 s, au retour dans l'appli, après chaque mot). Fusion par joueur avec `mergeP` (records : maximum, le reste : le plus récent). En rejoignant, un joueur local du même prénom est fusionné avec celui du groupe. La course sur La Voie montre tous les joueurs du groupe.
+- Test sans Firebase : `localStorage.hk_test_base` = adresse d'un faux serveur.
+
+## (Historique) Dépendance à claude.ai, remplacée
+Le jeu utilise le runtime des artefacts claude.ai via `claude.use("user")` et `claude.use("db")` :
+- **Comptes** : identité et photo de profil Claude de chaque joueur.
+- **Sauvegarde** : état privé de chaque joueur dans `data/users/<id>/state`.
+- **Course** : progression publique de chaque joueur dans `players/<id>`, avec les champs `cur`, `pts`, `fl` et `ph` (photo personnalisée).
+
+Hors de claude.ai, `claude` n'existe pas. Le jeu fonctionne alors en local, avec `localStorage`, mais sans comptes ni course.
+
+## Objectif suivant
+En faire une vraie application mobile installable (PWA, ou APK Android via Capacitor) avec l'icône du lotus, tout en gardant :
+1. un compte par joueur (Fabrice et Edwina) ;
+2. une sauvegarde partagée pour la course sur La Voie ;
+3. les photos de profil.
+
+Une piste possible : un petit backend (Firebase ou Supabase par exemple) qui remplace `claude.use("user")` et `claude.use("db")`, avec le même modèle de données.

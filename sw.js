@@ -1,6 +1,6 @@
 // Service worker : fonctionnement hors ligne.
 // Pensez à changer VERSION à chaque mise à jour des fichiers pour que les téléphones la récupèrent.
-var VERSION = "v241";
+var VERSION = "v242";
 var CACHE = "jeux-ecole-" + VERSION;
 var FILES = [
   "./",
@@ -659,7 +659,7 @@ self.addEventListener("install", function (e) {
 
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k !== CACHE && k.indexOf("jeux-ecole-") === 0; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -678,6 +678,8 @@ self.addEventListener("fetch", function (e) {
     return;
   }
   if (url.origin !== location.origin) return;
+  // Haïku (/haiku/) a son propre service worker et son propre cache
+  if (url.pathname.indexOf("/haiku/") >= 0) return;
   // sw.js n'est jamais servi depuis le cache (sert à vérifier la connexion et la version en ligne)
   if (url.pathname.endsWith("/sw.js")) return;
   // Fichiers de l'appli : cache d'abord (ignore le #hash et les ?paramètres).

@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Haïku</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7d86e6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Haïku">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, épuré, un carnet de mots qu'on ouvre chaque jour
+   IDEA: verre liquide posé sur des paysages ; chaque mot trouvé pose une pierre sur le chemin
+   PICTURE: la carte sinueuse des étapes ; en jeu, la grille de verre sur le paysage de la contrée
+   COLOUR/TYPE: halos pastel, verre translucide flouté, une couleur par contrée ; Fraunces + Outfit
+   LAYOUT: carte verticale de panneaux de verre ; jeu plein écran, grille au centre, clavier en bas */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#0e1114);--ink:light-dark(#15191b,#f2f2ef);--ink2:light-dark(#47505a,#b8bdc2);
+--gl:light-dark(rgba(255,255,255,.34),rgba(255,255,255,.07));--gl2:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.13));
+--gb:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.18));--dim:light-dark(rgba(25,35,45,.16),rgba(0,0,0,.38));
+--gsh:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.12),0 10px 30px rgba(10,20,35,.14);
+--blur:blur(22px) saturate(170%);--a:#5d7f84}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+body::before{content:'';position:fixed;inset:-15%;z-index:-1;filter:blur(40px);opacity:light-dark(.9,.55);
+background:radial-gradient(38% 28% at 15% 12%,#9fc3d6,transparent 70%),radial-gradient(42% 30% at 88% 32%,#eab3c9,transparent 70%),radial-gradient(48% 36% at 25% 70%,#b5d8b0,transparent 70%),radial-gradient(40% 30% at 85% 90%,#c5b4ec,transparent 70%)}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.top,.chap,.node,.gh,.tile,.k,.card,.btn,#timer,.key-legend,#msg:not(:empty),#info:not(:empty){background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb);box-shadow:var(--gsh)}
+/* Carte */
+.top{margin:18px 14px 8px;padding:24px 20px 18px;border-radius:28px;max-width:560px}
+@media(min-width:590px){.top,.chap{margin-inline:auto}}
+.top h1{font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0 0 10px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink2);font-size:15px}
+.stats b{color:var(--ink);font-weight:600}
+.bar{height:7px;border-radius:7px;background:var(--dim);margin:14px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:7px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend svg{width:18px;height:18px}
+.chap{max-width:560px;margin:18px 14px;padding:14px 14px 4px;border-radius:30px}
+.chap header{padding:6px 6px 0}
+.chap h2{font-size:30px;line-height:1.05;margin:0;color:var(--a)}
+.chap p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.chap.locked{opacity:.5}
+.ban{height:190px;border-radius:22px;background:var(--dim) center 45%/cover;display:flex;align-items:flex-end;padding:18px 20px;margin:-6px -6px 8px;box-shadow:inset 0 -90px 70px -40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.35)}
+.ban h2{color:#fff;font-size:34px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.trail{position:relative;margin-top:14px}
+.trail>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trail path{fill:none;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.trail .pd{stroke:var(--a)}.trail .pt{stroke:var(--ink2);opacity:.35;stroke-dasharray:2 9}
+.node{position:absolute;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:17px;color:var(--ink2);padding:0}
+.node.sp{border-radius:18px;width:58px;height:58px}
+.node svg{width:26px;height:26px}
+.node.done{background:color-mix(in srgb,var(--a) 78%,transparent);color:#fff}
+.node.cur{color:var(--a);background:var(--gl2);border:2.5px solid var(--a);box-shadow:var(--gsh),0 0 0 8px color-mix(in srgb,var(--a) 18%,transparent);animation:pulse 2.2s ease-in-out infinite}
+.node.lock{cursor:default;opacity:.55}
+.node .st{position:absolute;top:100%;margin-top:3px;font-size:11px;letter-spacing:1px;color:var(--a);white-space:nowrap}
+@keyframes pulse{50%{box-shadow:var(--gsh),0 0 0 14px color-mix(in srgb,var(--a) 6%,transparent)}}
+.foot{text-align:center;color:var(--ink2);font-size:14px;padding:20px 20px 60px}
+/* Jeu */
+#game{position:fixed;inset:0;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));
+background:radial-gradient(60% 40% at 15% 8%,color-mix(in srgb,var(--a) 50%,transparent),transparent 70%),radial-gradient(60% 45% at 90% 85%,color-mix(in srgb,var(--a) 40%,transparent),transparent 70%),radial-gradient(50% 35% at 80% 30%,#eab3c955,transparent 70%),var(--bg)}
+#game.img{background:linear-gradient(to bottom,var(--v1),var(--v2) 35%,var(--v2)),var(--im) center/cover;--v1:light-dark(rgba(240,242,245,.05),rgba(10,12,14,.15));--v2:light-dark(rgba(240,242,245,.28),rgba(10,12,14,.42))}
+#game[hidden]{display:none}
+.gw{width:100%;max-width:540px;margin:auto;display:flex;flex-direction:column;flex:1;min-height:0}
+.gh{display:flex;align-items:center;gap:10px;min-height:54px;border-radius:24px;padding:0 6px}
+.gh .ghost{border:0;background:none;min-height:44px;width:84px;text-align:left;padding:0 10px;color:var(--ink);font-size:16px}
+.gh .bal{width:84px}
+.gt{flex:1;text-align:center;line-height:1.2}
+.gt b{display:block;font-family:Fraunces,Georgia,serif;font-size:21px;color:var(--a)}
+.gt span{font-size:13px;color:var(--ink2)}
+#timer{height:8px;border-radius:8px;margin:8px 10px 0;overflow:hidden;padding:1px}
+#timer i{display:block;height:100%;border-radius:8px;background:var(--a);transition:width .1s linear}
+#timer.low i{background:#d44}
+#info{display:table;margin:8px auto 0;font-size:14px;color:var(--ink);padding:4px 14px;border-radius:14px}
+#info:empty{display:none}
+#board{flex:1;display:grid;place-items:center;padding:8px 0}
+.grid{display:grid;gap:6px}
+.row{display:flex;gap:6px}
+.row.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.tile{width:var(--t);height:var(--t);border-radius:calc(var(--t)*.24);display:grid;place-items:center;font:600 calc(var(--t)*.46)/1 Outfit,sans-serif;text-transform:uppercase;background:var(--gl)}
+.tile.f{background:var(--gl2);animation:pop .12s}
+.tile.c{background:color-mix(in srgb,var(--a) 80%,transparent);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.2)}
+.tile.p{background:var(--gl2);border:2px solid var(--a);color:var(--a);box-shadow:var(--gsh),0 0 16px color-mix(in srgb,var(--a) 50%,transparent)}
+.tile.a{background:var(--dim);border-color:rgba(255,255,255,.15);color:color-mix(in srgb,var(--ink) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.tile.n{background:var(--dim);border-color:rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.tile.rv{animation:flip .5s both}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes pop{50%{transform:scale(1.08)}}
+.key-legend{display:flex;justify-content:center;gap:14px;font-size:12.5px;color:var(--ink);margin:2px auto 8px;flex-wrap:wrap;padding:5px 14px;border-radius:16px;width:fit-content;max-width:100%}
+.key-legend span{display:flex;align-items:center;gap:5px}
+.key-legend i{width:13px;height:13px;border-radius:4px;display:inline-block}
+#msg{display:table;margin:0 auto 8px;font-weight:500;padding:5px 14px;border-radius:14px;min-height:0}
+#msg:empty{display:none}
+#kb{display:grid;gap:7px}
+.kr{display:flex;gap:5px;justify-content:center}
+.k{flex:1;max-width:44px;height:54px;border-radius:12px;font-size:18px;font-weight:500;padding:0}
+.k:active{background:var(--gl2);transform:scale(.96)}
+.k.w{max-width:66px;flex:1.5;font-size:15px}
+.k.c{background:color-mix(in srgb,var(--a) 80%,transparent);color:#fff}
+.k.p{background:var(--gl2);color:var(--a);box-shadow:var(--gsh),inset 0 0 0 2px var(--a)}
+.k.a{opacity:.32}
+/* Fenêtres */
+.veil{position:fixed;inset:0;background:var(--dim);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;z-index:5}
+.veil[hidden]{display:none}
+.card{background:var(--gl2);border-radius:30px;padding:28px 24px;width:min(380px,100%);text-align:center}
+.card svg.ic{width:44px;height:44px;color:var(--a)}
+.card h3{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1;margin:8px 0 6px}
+.card p{color:var(--ink2);margin:0 0 6px}
+.card .word{font-family:Fraunces,Georgia,serif;font-size:30px;color:var(--a);margin:6px 0}
+.card .stars{font-size:28px;letter-spacing:6px;color:var(--a);margin:4px 0 8px}
+.btns{display:grid;gap:10px;margin-top:18px}
+.btn{min-height:50px;border-radius:18px;background:color-mix(in srgb,var(--a) 82%,transparent);color:#fff;font-size:17px;font-weight:500}
+.btn.alt{background:var(--gl);color:var(--ink)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:20px 24px}
+.top h1{margin:0}.sc{font-size:22px;font-weight:600;color:var(--ink)}
+.chap h2{font-size:34px}.chap header{padding:10px 8px 0}
+.node{width:64px;height:64px;font-size:21px}.node.sp{width:68px;height:68px;border-radius:22px}.node svg{width:30px;height:30px}
+.foot{height:40px}
+.gh{min-height:58px}.gh .ghost{width:56px;display:grid;place-items:center;padding:0}.gt b{font-size:24px}.gh::after{content:'';width:56px}
+.grid,.row{gap:8px}
+.tile{font-size:calc(var(--t)*.52);background:var(--gl2);color:var(--ink)}
+.tile.c{background:color-mix(in srgb,var(--a) 88%,transparent)}
+.tile.a{background:light-dark(rgba(25,35,45,.28),rgba(0,0,0,.5));color:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.55))}
+#kb{gap:9px;margin-top:6px}.kr{gap:6px}
+.k{height:60px;max-width:48px;font-size:21px;font-weight:600;background:var(--gl2)}
+.k.w{max-width:74px;font-size:18px}
+.k.a{opacity:.28}
+.card h3{font-size:30px;margin:0}
+.card .word{font-size:40px;margin:0 0 4px;text-transform:capitalize}
+.card .stars{font-size:34px}
+.lnk{border:0;background:none;min-height:48px;color:var(--ink2);font-size:17px}
+#timer{height:10px;margin:10px 12px 0}
+:root{--ok:#2f9e62;--mid:#e3a22b;--no:light-dark(rgba(60,66,72,.62),rgba(0,0,0,.6))}
+.tile.c,.tile.c.rv{background:color-mix(in srgb,var(--ok) 90%,transparent);border-color:rgba(255,255,255,.45);color:#fff;box-shadow:var(--gsh)}
+.tile.p,.tile.p.rv{background:color-mix(in srgb,var(--mid) 90%,transparent);border:1px solid rgba(255,255,255,.45);color:#fff;box-shadow:var(--gsh)}
+.tile.a{background:var(--no);border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.75)}
+.tile.n{background:var(--no);color:#fff}
+.k.c{background:color-mix(in srgb,var(--ok) 90%,transparent);color:#fff}
+.k.p{background:color-mix(in srgb,var(--mid) 90%,transparent);color:#fff;box-shadow:var(--gsh)}
+.k.a{opacity:1;background:var(--no);color:rgba(255,255,255,.45)}
+.ck{display:inline-flex;gap:4px}.ck i{width:9px;height:9px;border-radius:50%;background:var(--no);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.ck i.on{background:radial-gradient(circle at 35% 30%,#fff 0,#d7c8ff 25%,#8f6cf2 70%);box-shadow:0 0 8px #9b7bff,0 0 2px #fff}
+.node .st{position:absolute;top:100%;margin-top:6px;line-height:0}
+.cks{margin:6px 0 4px}.cks .ck{gap:12px}.cks .ck i{width:22px;height:22px}.cks .ck i.on{box-shadow:0 0 16px #9b7bff,0 0 3px #fff}
+.sc{display:flex;align-items:center;gap:8px}.orb{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#d7c8ff 25%,#8f6cf2 70%);box-shadow:0 0 10px #9b7bff}
+#home{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:24px 20px max(36px,env(safe-area-inset-bottom));
+background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(10,20,40,.35)),url(bg/zen.jpg) center/cover}
+#home[hidden]{display:none}
+.hw{width:min(420px,100%);text-align:center}
+#home h1{color:#fff;font-size:clamp(44px,13vw,64px);line-height:1;margin:0 0 14px;text-shadow:0 4px 24px rgba(30,40,80,.35)}
+.hs{display:flex;justify-content:center;align-items:center;gap:8px;color:#fff;font-size:20px;font-weight:600;margin-bottom:28px;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.hb{display:grid;gap:12px}
+.btn.big{min-height:60px;font-size:20px;border-radius:22px}
+#home .btn{--a:#6a5bd0}#home .btn.alt{color:#fff;background:rgba(255,255,255,.2)}
+.top h1{flex:1}.mb{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;padding:0;margin-left:-10px;color:var(--ink);align-self:center}
+.top{align-items:center}
+#home{background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(10,20,40,.35)),var(--hb,url(bg/zen.jpg)) center/cover}
+.hbar{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;z-index:1}
+.pill{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:24px;color:#fff;font-size:20px;font-weight:600;background:rgba(255,255,255,.18);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.45);box-shadow:var(--gsh);text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.fl{display:inline-block;width:20px;height:27px;transform:scale(var(--s));transform-origin:50% 90%;filter:drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 14px rgba(255,255,255,.6))}
+.fl svg{width:100%;height:100%;animation:flick 2.4s ease-in-out infinite}
+.fl.off{filter:grayscale(.8) opacity(.6)}.fl.off svg{animation:none}
+@keyframes flick{50%{transform:scaleY(1.06) skewX(-2deg)}}
+.cd{display:flex;align-items:center;gap:2px;font-size:15px;opacity:.9;margin-left:4px}.cd svg{width:18px;height:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#daily .ok{display:inline-flex;vertical-align:middle;margin-left:6px}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+#chk .top{margin-bottom:10px}
+.glass2,.chr{background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb);box-shadow:var(--gsh)}
+.next{max-width:560px;margin:0 14px 14px;padding:16px 20px;border-radius:24px;font-size:17px}
+@media(min-width:590px){.next,.chs{margin-inline:auto}}
+.next small{color:var(--ink2);font-size:14px}.next .bar{margin:10px 0 6px}
+.chs{max-width:560px;margin:0 14px;display:grid;gap:10px}
+.chr{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:14px 16px;border-radius:24px}
+.chr .cx{flex:1;display:grid;line-height:1.3}.chr b{font-size:18px}.chr span{color:var(--ink2);font-size:15px}.chr small{color:var(--ink2);font-size:14px;margin-top:2px}
+.chr.on span{color:var(--c);font-weight:600}
+.corb{width:40px;height:40px;border-radius:50%;flex:none;background:color-mix(in srgb,var(--c) 28%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.corb.on{background:radial-gradient(circle at 35% 30%,#fff 0,color-mix(in srgb,var(--c) 45%,#fff) 22%,var(--c) 70%);box-shadow:0 0 18px var(--c),0 0 3px #fff}
+.sw{width:56px;height:34px;border-radius:17px;border:0;background:var(--dim);position:relative;flex:none;padding:0}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .2s}
+.sw.on{background:var(--ok)}.sw.on::after{left:25px}
+.fonds{display:flex;gap:10px;width:100%;padding-left:54px;flex-wrap:wrap}
+.fd{width:56px;height:84px;border-radius:14px;border:2px solid transparent;background:center/cover;padding:0}
+.fd.sel{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 35%,transparent)}
+.awk{display:flex;align-items:center;gap:12px;text-align:left;margin:12px 0 0;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.awk .corb{width:34px;height:34px}.awk b{display:block;font-size:16px}.awk span{display:block;font-size:14px;color:var(--ink2);flex:1}
+.awk{flex-wrap:wrap}.awk>b,.awk>span{flex:1 1 60%}
+.days{display:flex;justify-content:center;gap:8px;margin:10px 0 12px}
+.days i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600;background:var(--dim);color:var(--ink2)}
+.days i.past{background:color-mix(in srgb,#9b7bff 45%,transparent);color:#fff}
+.days i.now{background:#8f6cf2;color:#fff;box-shadow:0 0 12px #9b7bff;transform:scale(1.15)}
+.gl{font-size:19px;font-weight:600;color:var(--ink)!important}
+.th{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:18px;color:var(--ink)!important;margin-top:8px!important}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+#fx i{position:absolute;top:-20px;width:13px;height:9px;border-radius:70% 0 70% 0;animation:fall linear forwards;opacity:.95}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(600deg)}}
+body.aura{--gb:rgba(255,214,140,.9)}
+body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-shadow:var(--gsh),0 0 16px rgba(255,200,110,.45)}
+.tile.live{cursor:pointer}
+.tile.sel{border:2.5px solid var(--a);background:var(--gl2);box-shadow:var(--gsh),0 0 0 4px color-mix(in srgb,var(--a) 22%,transparent)}
+.grid{gap:var(--g,8px)}.row{gap:var(--g,8px)}
+.grid.m-ana,.grid.m-pet,.grid.m-cache,.grid.m-croise{display:flex;flex-direction:column;align-items:center;gap:22px}
+.tile.chip{padding:0;cursor:pointer;color:var(--ink)}.tile.chip.used{opacity:.25;box-shadow:none}
+.lotus{width:240px;height:132px;overflow:visible;filter:drop-shadow(0 6px 18px rgba(240,120,160,.35))}
+.lotus .pt{fill:url(#pg);stroke:rgba(255,255,255,.8);stroke-width:1;transition:opacity .6s,transform .8s}
+.lotus .pt.gone{opacity:.08}
+.panel{padding:10px;border-radius:22px;background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb);box-shadow:var(--gsh)}
+.wsg,.cwg{display:grid;gap:var(--g)}
+.ws,.cw{width:var(--t);height:var(--t);display:grid;place-items:center;border-radius:calc(var(--t)*.28);font:600 calc(var(--t)*.52)/1 Outfit,sans-serif;user-select:none;-webkit-user-select:none}
+.ws{color:var(--ink);touch-action:none}
+.ws.on{background:color-mix(in srgb,var(--a) 70%,transparent);color:#fff}
+.ws.fd{background:color-mix(in srgb,var(--w) 75%,transparent);color:#fff}
+.m-cache{touch-action:none}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:100%}
+.chips span{padding:6px 14px;border-radius:16px;font-size:16px;font-weight:600;background:var(--gl2);border:1px solid var(--gb);text-transform:capitalize}
+.chips span.got{background:color-mix(in srgb,var(--w) 80%,transparent);color:#fff;text-decoration:line-through;text-decoration-thickness:2px}
+.void{width:var(--t);height:var(--t)}
+.cw{background:var(--gl2);border:1px solid var(--gb);cursor:pointer;color:var(--ink)}
+.cw.hl{background:color-mix(in srgb,var(--a) 35%,var(--gl2))}
+.cw.sel{border:2.5px solid var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 25%,transparent)}
+.cw.c{background:color-mix(in srgb,var(--ok) 88%,transparent);color:#fff;border-color:rgba(255,255,255,.4)}
+.cw.bad{background:color-mix(in srgb,#d44 70%,transparent);color:#fff;animation:shake .4s}
+.clue{max-width:520px;width:100%;text-align:center;font-size:19px;font-weight:500;padding:12px 18px;border-radius:20px;background:var(--gl2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb);box-shadow:var(--gsh);min-height:52px}
+#kb[hidden]{display:none}
+.gt b{color:var(--ink)}
+.tile.live.kn{background:color-mix(in srgb,var(--ok) 90%,transparent);color:#fff;border-color:rgba(255,255,255,.45)}
+.tile.live.kn.sel{border:2.5px solid #fff;box-shadow:var(--gsh),0 0 0 4px color-mix(in srgb,var(--ok) 35%,transparent)}
+.lnk.tl{color:rgba(255,255,255,.85);font-size:15px;min-height:40px;margin-top:-2px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.tchips{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 12px;max-width:588px;margin:auto;scrollbar-width:none}
+.tc{flex:none;min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--gb);background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);font-size:15px;font-weight:500}
+.tc.on{background:color-mix(in srgb,var(--a) 82%,transparent);color:#fff}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-width:560px;margin:0 auto;padding:0 14px}
+.tgb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;border-radius:24px;border:1px solid var(--gb);background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--gsh);font-size:17px;font-weight:500}
+.tgb span{color:var(--a);display:grid;place-items:center}.tgb svg{width:32px;height:32px}
+.tnote{text-align:center;color:var(--ink2);font-size:14px;padding:16px 20px 40px;margin:0}
+#tst .top{margin-bottom:10px}
+.logo{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 30px rgba(40,30,90,.3);margin-bottom:10px}
+#home h1{margin-bottom:2px}.hi{color:#fff;font-size:19px;margin:0 0 22px;min-height:24px;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.meb{position:absolute;left:50%;transform:translateX(-50%);border:0;background:none;padding:0;width:52px;height:52px}
+.meav{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:var(--gsh);object-fit:cover;display:block;background:rgba(255,255,255,.2)}
+.cam{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#fff;color:#6a5bd0;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.cam svg{width:15px;height:15px}.meb:not(.nop) .cam{opacity:.85;transform:scale(.85)}
+.race{max-width:560px;margin:0 14px 6px;padding:8px 14px;border-radius:24px;background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb);box-shadow:var(--gsh)}
+@media(min-width:590px){.race{margin-inline:auto}}
+.rrow{display:flex;align-items:center;gap:12px;padding:8px 0}.rrow+.rrow{border-top:1px solid var(--gb)}
+.rav{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--dim);flex:none}
+.rx{flex:1;display:grid;line-height:1.25}.rx b{font-size:17px}.rx span{font-size:14px;color:var(--ink2)}
+.pav{position:absolute;width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.2);object-fit:cover;background:var(--dim);z-index:2;pointer-events:none}
+#timer{height:16px;margin:14px 16px 4px;padding:3px;border-radius:12px;overflow:visible;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.7);box-shadow:0 0 14px rgba(255,255,255,.55),inset 0 1px 2px rgba(0,0,0,.12)}
+#timer i{position:relative;height:100%;border-radius:8px;background:linear-gradient(90deg,#ffb020,#ff7a3d 55%,#ff4f8b);box-shadow:0 0 12px rgba(255,255,255,.9),0 0 22px rgba(255,140,60,.7);transition:width .1s linear}
+#timer i::after{content:'';position:absolute;right:-11px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,rgba(255,255,255,.85) 45%,rgba(255,230,180,0) 72%);box-shadow:0 0 16px 6px rgba(255,255,255,.85),0 0 30px 10px rgba(255,190,90,.55);animation:orbp 1.1s ease-in-out infinite}
+#timer.low i{background:linear-gradient(90deg,#ff5a5a,#ff2e63);box-shadow:0 0 12px rgba(255,255,255,.9),0 0 24px rgba(255,60,90,.8)}
+#timer.low i::after{animation-duration:.5s}
+@keyframes orbp{50%{transform:scale(1.25)}}
+.rom{font-weight:400;opacity:.75;font-size:.8em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Qui joue ? */
+#who{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 18px 30px}
+.ww{width:min(440px,100%);text-align:center}.ww .logo{width:76px;height:76px}.ww h1{font-size:40px;margin:8px 0 18px}
+.wl{display:grid;gap:12px}
+.wt{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 16px;border-radius:24px;border:1px solid var(--gb);background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--gsh);text-align:left}
+.wt img,.wt .plus{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:var(--dim)}
+.wt .plus{display:grid;place-items:center;font-size:30px;color:var(--a);background:var(--gl2)}
+.wx{flex:1;display:grid}.wx b{font-size:19px;font-weight:600}.wx span{color:var(--ink2);font-size:15px}
+.wt .sc{font-size:19px}
+#grpb{margin-top:14px}
+.inp{width:100%;min-height:52px;margin-top:14px;border-radius:16px;border:1px solid var(--gb);background:var(--gl);color:var(--ink);font:inherit;font-size:18px;text-align:center;padding:0 14px}
+.inp:focus{outline:2px solid var(--a)}
+.bigav{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:var(--gsh)}
+.card .word.gc{text-transform:none;font-size:24px;letter-spacing:.02em;white-space:nowrap}
+</style>
+</head>
+<body>
+<section id="who" hidden><div class="ww">
+  <img class="logo" src="icon.svg" alt=""><h1>Qui joue ?</h1>
+  <div class="wl" id="wl"></div>
+  <button class="lnk" id="grpb"></button>
+</div></section>
+<section id="home">
+  <div class="sky" id="sky"></div>
+  <div class="hbar">
+    <div class="pill" id="flame" aria-label="Flamme de constance"></div>
+    <button class="meb" id="meb" aria-label="Mon profil"><img class="meav" id="meav" alt=""><span class="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button><input type="file" id="phin" accept="image/*" hidden>
+    <div class="pill" aria-label="Points de chakra"><i class="orb"></i><span id="hpts">0</span></div>
+  </div>
+  <div class="hw">
+    <img class="logo" src="icon.svg" alt=""><h1>Haïku</h1><p class="hi" id="hi"></p>
+    <div class="hb">
+      <button class="btn big" id="cont">Continuer</button>
+      <button class="btn alt big" id="daily">Mot du jour</button>
+      <div class="two"><button class="btn alt big" id="voie">La Voie</button><button class="btn alt big" id="chakra">Chakras</button></div>
+      <button class="lnk tl" id="tstb">Mode test</button>
+    </div>
+  </div>
+</section>
+<main id="map" hidden></main>
+<main id="chk" hidden></main>
+<main id="tst" hidden></main>
+
+<section id="game" hidden><div class="gw">
+  <div class="gh">
+    <button class="ghost" id="back" aria-label="Retour"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="gt"><b id="gname"></b></div>
+    <span class="bal"></span>
+  </div>
+  <div id="timer" hidden><i></i></div>
+  <div id="board"><div class="grid" id="grid"></div></div>
+  <div id="kb"></div>
+</div></section>
+
+<div class="veil" id="pop" hidden><div class="card" id="popc"></div></div>
+<div id="fx" aria-hidden="true"></div>
+
+<script>
+{
+const CH=[
+['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
+['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
+['Saisons','#c08a1c','hiver avril frimas cerise muguet lilas soleil pomme gelée verger saison glaçon pollen flocon plage gland courge paille bonnet gants patins dégel sieste météo melon seigle avoine averse gerbe flaque','saisons'],
+['Jardin','#4c8a58','rosier jasmin tulipe lierre menthe graine racine pétale persil sillon dahlia bassin cactus mimosa oignon tomate céleri crocus azalée limace frelon râteau tuteur greffe zinnia réséda origan cassis sureau arceau'],
+['Sentiments','#c2507a','espoir colère fierté regret bonheur passion amitié chagrin courage douceur gaieté ferveur pudeur rancune extase audace trouble candeur ardeur fougue dégoût estime respect stupeur effroi terreur rêverie liesse entrain soupçon'],
+['Océan','#23799a','requin dauphin baleine corail lagune méduse tortue voilier horizon rivage embrun mouette homard poulpe abysse calmar seiche hareng marlin narval phoque otarie manchot pélican huître anémone pirate frégate matelot sextant'],
+['Saveurs','#b5612f','vanille caramel poivron abricot praline muscade brioche fromage compote oseille piquant acidulé girofle tartine bouquet biscuit agrumes galette curcuma badiane anchois romarin kumquat griotte sucette velouté risotto lasagne ravioli chutney'],
+['Voyage','#3a6aa8','bagages aventure boussole caravane voyageur aéroport sentier gondole auberge escapade panorama pèlerin tropique montagne souvenir pirogue chameau glacier cascade toundra archipel camping jumelles château remparts scooter tramway navette escalade trekking'],
+['Musique','#7656a8','mélodie harmonie guitare refrain tambour cantate concerto ballade chanson berceuse cadence nocturne soprano fanfare choriste flûtiste harpiste batterie cymbale timbale triangle ukulélé trombone prélude opérette oratorio madrigal scherzo allegro andante'],
+['Cosmos','#3d4a94','galaxie univers gravité éclipse météore planète zodiaque solstice mercure saturne neptune astronef équinoxe cratère lumière capsule station périgée antarès polaire callisto ganymède encelade lunette coupole antenne neutron électron éternité sidéral'],
+['Arts','#b23a3a','peinture sculpture aquarelle chevalet portrait mosaïque esquisse céramique sanguine broderie joaillier comédien ébéniste danseuse vernissage enluminure ferronnier cinéaste scénariste violoniste romancier dramaturge poétesse architecte maquette nuancier vermillon outremer symétrie silhouette'],
+['Sagesse','#97793a','gratitude tolérance méditation indulgence conscience équilibre modération tempérance compassion simplicité confiance plénitude constance espérance mansuétude résilience attention intégrité élévation ouverture curiosité solidarité politesse courtoisie jovialité optimisme apaisement intuition expérience vigilance']
+];
+const POOL='abeille ancre arbre ardoise argent atelier aurore automne avenir bambou barque bougie cabane cahier canard carnet castor chaleur chambre chapeau chemin citron colline comète corbeau coton couleur cristal cygne désert écharpe écorce encre épice étoile falaise farine fenêtre ficelle figue flûte forêt fougère fraise frisson gâteau girafe grenier grotte hamac hibou jardin lavande licorne livre loutre lucarne marron merle miroir moulin navire nuance olive orange ortie palmier panier parfum pastel pêche perle phare piano pinceau plume poème prairie prune puits radeau raisin renard rivière rocher ruban saphir saule sirop source tapis théière tilleul tresse truite vallée velours violon voile volcan zèbre écume dune ombre cigale osier sapin bruyère héron pivert ruche nuit'.split(' ');
+const ALT=[
+'hymne trêve matin éveil bonze cèdre grâce temps fleur laque paume abîme nonne',
+'silex craie acier grêle tison houle étain ondée fumée argon',
+'chaud froid tiède semis foins bûche grappe neiger rameau',
+'salade érable trèfle massif bêcher semoir laitue pensée cyprès',
+'mépris frayeur ivresse panique malaise orgueil remords plaisir émotion humeur délice fièvre attente',
+'écueil goéland espadon galion plongée ressac sardine turbot oursin amarre chalut typhon tempête',
+'fenouil crumble beignet fondant glaçage épinard potiron basilic paprika',
+'valises escales vacances touriste nomades bivouac monument paquebot lointain odyssée',
+'accords chorale musicien pianiste requiem silence baryton triolet clavier hautbois maestro solfège vibrato',
+'étoiles comètes orbites jupiter boréale cosmique spatial lunaire céleste',
+'sculpteur tapisserie orfèvrerie pinceaux gravures fresques esthétique modelage galeries théâtral costumier',
+'générosité sincérité fraternité abnégation révérence bienséance honnêteté assurance réflexion tendresse'].map(x=>x.split(' '));
+const CW=[
+[['lotus','Fleur sacrée qui flotte sur l\'eau'],['souffle','On le prend, on le retient, on le relâche'],['gong','On le frappe pour ouvrir la méditation'],['paix','Calme profond, sans conflit'],['silence','Absence de tout bruit']],
+[['feu','Il brûle et réchauffe'],['terre','Notre planète, ou ce qu\'on cultive'],['eau','Elle coule de la source'],['air','On le respire'],['foudre','Éclair qui frappe le sol'],['volcan','Montagne qui crache du feu']],
+[['hiver','Saison de la neige'],['été','Saison des grandes vacances'],['automne','Les feuilles tombent'],['printemps','Les bourgeons éclosent'],['neige','Flocons blancs']],
+[['rose','Reine des fleurs'],['bêche','Outil pour retourner la terre'],['graine','On la sème'],['arrosoir','Il donne à boire aux plantes'],['potager','Jardin de légumes']],
+[['joie','Contraire de la tristesse'],['peur','On la ressent face au danger'],['amour','Il fait battre le cœur'],['tristesse','Elle fait couler des larmes'],['colère','On la pique parfois']],
+[['vague','Elle se brise sur la plage'],['sel','L\'eau de mer en contient'],['phare','Il guide les bateaux la nuit'],['ancre','Elle retient le navire'],['marée','Haute ou basse']],
+[['sucre','Doux à la langue'],['poivre','Il pique, noir ou blanc'],['miel','Fabriqué par les abeilles'],['citron','Fruit jaune et acide'],['amer','Goût du café noir']],
+[['train','Il roule sur des rails'],['avion','Il vole avec des passagers'],['valise','On y range ses affaires'],['carte','Elle indique le chemin'],['plage','Sable et soleil']],
+[['note','Do, ré ou mi'],['piano','Touches noires et blanches'],['violon','Il se joue avec un archet'],['chant','Musique de la voix'],['rythme','Il fait taper du pied']],
+[['lune','Elle éclaire la nuit'],['soleil','Notre étoile'],['mars','La planète rouge'],['étoile','Elle brille dans le ciel'],['comète','Astre à longue queue']],
+[['toile','Le peintre la recouvre'],['pinceau','L\'outil du peintre'],['musée','On y expose les œuvres'],['statue','Œuvre de pierre ou de bronze'],['danse','L\'art du mouvement']],
+[['sage','Personne pleine de sagesse'],['vérité','Contraire du mensonge'],['calme','Absence d\'agitation'],['écoute','Prêter l\'oreille'],['bonté','Qualité de qui est bon']]];
+function cwLayout(list){
+  const L=list.map(([d,c])=>({w:norm(d),d,c}));
+  const order=L.map((_,i)=>i).sort((a,b)=>L[b].w.length-L[a].w.length);
+  const run=ord=>{const grid=new Map(),dir=new Map(),pl=[],K=(x,y)=>x+','+y;
+    const can=(w,x,y,dx,dy)=>{let n=0;
+      if(grid.has(K(x-dx,y-dy))||grid.has(K(x+dx*w.length,y+dy*w.length)))return -1;
+      for(let k=0;k<w.length;k++){const cx=x+dx*k,cy=y+dy*k,g=grid.get(K(cx,cy));
+        if(g){if(g!==w[k]||dir.get(K(cx,cy)).includes(dx))return -1;n++}
+        else if(grid.has(K(cx+dy,cy+dx))||grid.has(K(cx-dy,cy-dx)))return -1}
+      return n};
+    const put=(o,x,y,dx,dy)=>{const cells=[];for(let k=0;k<o.w.length;k++){const kk=K(x+dx*k,y+dy*k);grid.set(kk,o.w[k]);dir.set(kk,(dir.get(kk)||[]).concat(dx));cells.push([x+dx*k,y+dy*k])}pl.push({...o,dx,cells})};
+    put(L[ord[0]],0,0,1,0);let rest=ord.slice(1),prog=true;
+    while(rest.length&&prog){prog=false;
+      for(const i of [...rest]){const o=L[i];let b=null;
+        for(const [k,v] of grid){const [gx,gy]=k.split(',').map(Number);
+          for(let j=0;j<o.w.length;j++)if(o.w[j]===v)for(const [dx,dy] of [[1,0],[0,1]]){const x=gx-dx*j,y=gy-dy*j,r=can(o.w,x,y,dx,dy);if(r>0&&(!b||r>b.r))b={x,y,dx,dy,r}}}
+        if(b){put(o,b.x,b.y,b.dx,b.dy);rest=rest.filter(z=>z!==i);prog=true}}}
+    return {pl,miss:rest.length}};
+  let best=null;
+  for(let s=0;s<L.length;s++){const r=run([order[s],...order.filter((_,k)=>k!==s)]);if(!best||r.miss<best.miss)best=r;if(!r.miss)break}
+  const xs=best.pl.flatMap(p=>p.cells.map(c=>c[0])),ys=best.pl.flatMap(p=>p.cells.map(c=>c[1]));
+  const mx=Math.min(...xs),my=Math.min(...ys),w=Math.max(...xs)-mx+1,h=Math.max(...ys)-my+1;
+  const cells={};const words=best.pl.map(p=>({w:p.w,d:p.d,c:p.c,dx:p.dx,cells:p.cells.map(([x,y],k)=>{const i=(y-my)*w+(x-mx);cells[i]=p.w[k];return i})}));
+  return {w,h,cells,words,miss:best.miss};
+}
+const CW2=[[["thé", "Boisson qu'on infuse lentement"], ["tatami", "Natte japonaise sur laquelle on s'assoit"], ["bonsaï", "Arbre en miniature"], ["encens", "On le brûle pour parfumer"], ["ermite", "Il vit seul, retiré du monde"]], [["vent", "Il souffle"], ["lave", "Roche en fusion"], ["boue", "Terre mouillée"], ["fer", "Métal qui rouille"], ["rafale", "Coup de vent violent"]], [["mai", "Mois du muguet"], ["noël", "Fête de décembre"], ["août", "Mois des vacances d'été"], ["rentrée", "Retour à l'école en septembre"], ["pâques", "Fête des œufs au printemps"], ["vendanges", "Récolte du raisin"]], [["haie", "Rangée d'arbustes"], ["pelle", "Outil pour creuser"], ["ver", "Il aère la terre"], ["fraise", "Fruit rouge qui pousse au ras du sol"], ["tondeuse", "Elle coupe le gazon"]], [["rire", "On le fait quand c'est drôle"], ["larme", "Elle coule quand on pleure"], ["câlin", "Tendre étreinte"], ["honte", "Elle fait rougir"], ["envie", "Désir de ce qu'a l'autre"], ["sourire", "Il illumine le visage"]], [["île", "Terre entourée d'eau"], ["port", "Les bateaux y accostent"], ["voile", "Elle pousse le bateau grâce au vent"], ["écume", "Mousse blanche des vagues"], ["sable", "On le trouve sur la plage"], ["crabe", "Il marche de côté"]], [["pain", "On l'achète chez le boulanger"], ["lait", "Boisson blanche de la vache"], ["salé", "Contraire de sucré"], ["crème", "Elle monte en chantilly"], ["épice", "Le poivre en est une"], ["acide", "Goût du citron"]], [["gare", "On y prend le train"], ["quai", "On y attend le train"], ["route", "Elle mène quelque part"], ["escale", "Arrêt pendant un voyage"], ["guide", "Il fait visiter"], ["hôtel", "On y dort en voyage"]], [["sol", "Cinquième note de la gamme"], ["harpe", "Instrument à cordes pincées"], ["orgue", "Instrument des églises"], ["tempo", "Vitesse d'un morceau"], ["flûte", "Instrument à vent"], ["opéra", "Théâtre chanté"]], [["ciel", "Il est bleu le jour"], ["nuit", "Le moment des étoiles"], ["astre", "Corps céleste"], ["orbite", "Trajectoire autour d'une planète"], ["fusée", "Elle décolle vers l'espace"], ["vénus", "L'étoile du berger"]], [["ocre", "Couleur terre, jaune-brun"], ["cadre", "Il entoure le tableau"], ["scène", "Les acteurs y jouent"], ["poème", "Texte en vers"], ["argile", "La terre du potier"]], [["aide", "Coup de main"], ["doute", "Contraire de la certitude"], ["humble", "Qui ne se vante pas"], ["savoir", "Connaissance"], ["maître", "Celui qui enseigne"]]];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+const N=30;
+const THEME=CH.map(c=>c[2].split(' ').map((d,i)=>({d,w:norm(d),i})).sort((a,b)=>a.w.length-b.w.length||a.i-b.i));
+const DICO='abord accès achat acier adieu agent aider aimer album alors amour ample angle anglais animal année appel appui arbre arche argent armée arôme arrêt asile assez atout aussi autel autre avant avare avenir avion avoir avril badge bague balai balle banal bande banque barbe barre bassin bateau bâton battre beauté belle besoin beurre bible bijou bille biscuit blanc blague blouse boire boîte bonbon bondir bonté bosse botte bouche bouger bougie boule bourse bouton branche brave brique brosse bruit brûler bureau buste cabine câble cacao cachet cadeau cadran cahier caisse calcul calme camion canal canapé canard canne canot capable carré carte casque casser cause ceinture céleste cendre cercle cerise chaise chambre champ chance chant chapeau charme chasse chaton chaud chemin chemise chêne chèvre cheval cheveu chien chiffre choix chose cinéma cirque ciseau citron clair classe client climat cloche clown cochon coffre colle collier colline colonne combat comédie comète commun compas compte concert confort congé conte contre copain copie corde corps costume coton couche coude couleur coupe courage courbe courir course court cousin couteau coûter couvert crabe craie crayon crème creux crier croire croix cuire cuisine culture cygne danger danse débat début décor défaut dégât degré dehors demain départ désert désir dessin détour devoir digne dimanche dîner disque divan docteur doigt domino donner dormir dossier double douche douleur doute drapeau droit drôle durée écart échec école écran écrire effet effort église élève éloge émail empire encore endroit enfant énigme ennui entier entrée envers envie épaule épine époque épreuve équipe erreur escalier espace esprit essai étage étoffe étoile étude éviter exact excuse exemple facile façon faible faire falaise famille farine fatigue faute fauteuil faveur femme fenêtre ferme feuille fidèle fièvre figure filet fille flamme flèche fleuve flocon foire folie fontaine force forêt forme fosse foule fourmi frais franc frapper frein frère frite froid fromage front fruit fumée fusil futur gagner gamin garage garçon garde gâteau gauche gazon géant gendre genou genre geste gilet girafe glace gloire gomme gorge goutte grand grange grappe grave grenier grenouille griffe grille grimper groupe guerre guide guitare habit habiter hache hamac hanche hasard herbe héros heure hibou histoire hiver homme honneur horloge hôpital hôtel huile humour image imiter impasse indice injuste insecte instant inviter jambe jambon jardin jaune jeter jeudi jeune jouer jouet journal jurer juste lacet laine laisser lampe lancer langue lapin large larme laver leçon léger légume lettre lever lèvre liberté libre ligne linge liste litre livre loisir louer lourd lumière lundi lunettes lutte machine magie maigre maison maître malade malin manger manche manteau marche mardi marelle marin marque marron masque match matin mauvais mèche médecin meilleur melon membre menace mener menton merci merle message mesure métal métier mètre mettre meuble miette mince miroir moineau moins moment monde monnaie montre morceau moteur mouche mouchoir mouton moyen musée musique nager nappe nature navire neige neveu niche noble noisette nombre nouveau nuage numéro objet odeur oiseau olive ombre oncle ongle orage orange ordre oreille orgue orteil otage outil ouvrir paille palais panier panneau papier paquet parent paresse parfum parler parole partie passage passer patte pauvre payer pêche peigne peine peintre pelle pelouse pendule penser pente perdre perle permis personne peser petit peuple phare photo phrase piano pièce piège pierre pilote pinceau pique piscine piste place plafond plage plaine plaisir plante plateau plein pleurer pleuvoir plomb pluie plume poche poème poids poignet poing point poire poisson poivre police pomme pompe porte poser poste poule poupée poussin prairie premier prendre preuve prince prison problème profond projet promener propre prune public puits punir purée qualité quartier queue quitter racine radio raison ranger rapide rasoir rater rayon recette record règle reine remède renard repas réponse repos retard réveil rideau rivière robot rocher rouge route ruban sable sabot saison salade salle salon samedi santé sapin sauce sauter savant savon scène science second secret semaine sentier serpent servir seuil siècle siège sifflet signe silence singe sirop skier soldat soleil sombre sommeil sonner sorcier sortie souci soupe source sourd souris sport stylo sucre suite sujet surprise tableau tache taille talon tambour tante tapis tarte tasse tempête temps tenir tente terre tigre timbre tirer tiroir titre toile tomate tombe tonnerre torche tortue toucher tourner tracteur train trait trajet tranche travail trésor triste troupeau trouver tulipe tunnel tuyau usine utile vache vague valise vallée vapeur vendre venir ventre verbe verger verre veste viande vieux village ville violon visage vitre vivre voile voisin voiture voler wagon zèbre abeille abricot absence accord acheter acteur adresse affaire affiche agneau aiguille ailleurs allumer amande ambiance amical ancien animer anneau annonce antenne appareil apporter apprendre araignée arbitre arrière arroser artiste aspect assiette atelier atteindre attente attraper aubaine auberge aucun auteur automne avancer aventure avocat bagage baguette baignoire balance balcon baleine ballon bambou bandeau baraque barrière bascule basket bataille bâtiment bavarder beignet berceau berger besogne bêtise biberon bicyclette bientôt billet blesser blessure blouson bocal bonheur bonhomme bonjour bonnet bordure bosquet bouchon boucle boulanger bouquet bouteille boutique bracelet brillant brindille brioche brouillard brouette bruyant buisson cabane cachette cadenas caillou caisson calendrier caméra campagne canaille candide caneton capitale capuche caramel caravane carnaval carotte carreau cartable carton casquette castor catalogue cavalier célèbre cerceau cerveau chagrin chaîne chalet chameau chandail chanson chanteur chapitre charbon chardon chariot chasseur château chaussure cheminée chenille chevreuil chiffon chocolat chorale chouette ciment cinéaste cintre citrouille clavier clocher clôture coccinelle cocotte colère collège colombe comédien comptoir concours confiture copine coquille corbeau cordon cornichon coucher coussin couvercle crapaud cravate crocodile croissant cuillère cuisinier culotte curieux cyclone dauphin débutant décembre dentiste dépenser déranger dessert détective devinette diamant dictée difficile dinosaure direction discours dispute distance docile dommage dragon écharpe échelle écureuil écurie éléphant élégant émission empreinte encrier énorme ensemble entendre entourer équateur escargot espiègle étagère étincelle étonnant étrange évasion éventail évident exercice expliquer facteur fanfare fantôme farceur fermier fenouil feuillage février ficelle fierté filature flamant flaque flûte fourchette fraise framboise frisson frontière galette gardien gaufre gazelle gendarme généreux gentil girouette glaçon gobelet gorille goûter grenadine griffon grillon guêpe guirlande habitude haricot hérisson hirondelle horizon hublot humide immense imprimer infirmier inventer jardinier jongleur journée jumelles kangourou labyrinthe lanterne lavabo légende lendemain libellule licorne limonade lionceau losange louveteau lucarne lumineux macaron magasin magicien maillot maladroit malheur manège marchand mariage marmite marteau matelas mélodie mensonge mercredi merveille meunier microbe mimosa miracle mirabelle moisson moustache moustique muguet musicien mystère nageur naissance navette nénuphar nuageux océan omelette orchestre ordinateur oreiller orphelin ouragan ouvrier palmier pamplemousse panache pantalon pantoufle papillon paquebot parapluie parasol pareil parfait passager passion pastèque patience pâtisserie pavillon peluche pendant pensée perroquet personnage pétale pharmacie pigeon pingouin pirate placard planète plongeon poignée poireau pompier portail portrait potager poubelle poussière présent printemps prisonnier promesse prudent puzzle pyjama quarante question quotidien raconter radeau raisin rangement rapporter rayure récolte récréation réfléchir regarder remercier répondre requin réservoir respirer restaurant retourner réunion rivage robinet rossignol roulotte royaume ruisseau sablier saladier salopette sandale sapeur sardine satellite sauterelle sauvage sentiment septembre sérieux serrure serviette silhouette sincère soirée sommet sorcière soucoupe soufflet soulier souvenir spectacle sucette tablette tabouret taureau téléphone terrasse théâtre tirelire toboggan tonneau torchon toujours toupie tranquille trapèze trempette tricycle trompette trottoir truite univers vacances vaisselle vampire vendredi verglas vêtement victoire violette virgule visiteur vitrine voyageur xylophone accepter accident acrobate addition admirer adorable agréable aiguiser alphabet ambulance amitié ampoule amusant anniversaire apercevoir appétit aquarium argument arrivée artichaut ascenseur aspirateur assister attention autoroute avalanche aventurier balançoire bibliothèque bricolage cacahuète calculer camarade capitaine carrefour cascade chapiteau chevalier chirurgien collection comprendre concombre conducteur confiance continent courageux couronne croquette découverte déguisement délicieux déménager dentelle désordre dictionnaire différent discussion doucement électrique encourager enveloppe équilibre escalade étonnement expérience explorateur fabriquer fantaisie félicité forteresse funambule gourmand grimace habitant hélicoptère hippopotame horizontal imagination impossible inondation intelligent invitation joyeux kilomètre lampadaire magnifique maquillage marionnette mélodieux météorite minuscule montagnard naturel nécessaire nouvelle orchidée paresseux parachute patineur pêcheur photographe pistache poussette précieux professeur promenade raisonnable rectangle réfrigérateur remarquable rhinocéros sculpteur silencieux souterrain spaghetti symphonie température tourbillon tournesol trampoline triangle trottinette vagabond vétérinaire victorieux vigilant voilier volcanique adulte agile aigle aigre aimant alerte alliance allure alpage amateur ambre anxieux appât arbuste ardent aride armoire arpent assaut astuce atlas attaque audace aurore autruche avenue averse badaud bagarre baiser baisse bajoue balade balise ballade bambin banane barque basse bassine bâtir battue bavard bazar bélier bénir bercer berge bétail bidon bilan bistro bitume blaireau blason blond bocage bohème bolide bombe bonsoir bouleau boulot bourdon bourgeon boussole brasier brebis brèche bribe bricole brigade brise brocante brume brusque buffet bulle butin cabri câlin calèche calepin cambrure canicule canyon capuchon carafe carcasse caresse carnet carpe carrosse casserole cèdre certain chaland chamois charrue chausson chevet chiot chouquette ciboule cidre cigale cigogne citadin civet clairon clapier clarté clémence clinique cobaye cocon colibri combine compote comtesse conque copeau coquelicot corail cornet corvée cosmos coteau coucou coulis coupole courge crampe crèche crépuscule crevette crinière croquis cruche cuivre cumin dahlia dalle danseur délice dénouer dessous dessus devise diadème digue dindon donjon douane dragée dressoir duvet ébène écaille éclair écluse écorce écrin écume édifice églantine élixir émeraude enclos encre engin enjeu épice épopée érable escale espoir essaim estrade étang étreinte évier fable fagot faïence falot fanal farce fardeau faucon fauve fenil festin filou flacon flambeau fléau flotte fluide fondue forge fortune fougère foulard fourneau foyer fracas frégate frelon friche frimas fronde fusain gaieté galet galop gamelle garenne gazette gerbe geyser gibier givre glaive glaneur glycine golfe gondole gosier gourde grain granit grêle grelot grève griotte grive grotte guépard guérir hameau hangar harpe havre héron hêtre horde houle humeur hutte hymne icône igloo indigo issue ivoire jasmin javelot jockey joyau jument jungle kayak kimono lagune landau lande latte laurier lézard liane lichen lierre lilas limace linotte lotus loupe loutre luciole lueur lutin madame magot malle mangue manoir mante marais marée marmotte massif matelot mazurka mélèze menthe mésange meule minaret mirage molosse mollusque monarque moraine morse mortier mousse muraille murmure museau myrtille naïade nasse nectar nichoir noyau noyer oasis obole ocelot ondée opale orgeat ortie osier otarie ouate pagaie palme panda panthère papaye parcelle parchemin pastel patin paume pavot pelage pépin perchoir perdrix péniche pervenche pétard pétrin peuplier phalène pieuvre pigment pinède pipeau pirogue plaid plaque platane plumage pochette poivron polar pollen pommade portique poterie poulain pourpre praline primeur prisme proue quiche quille rabot rafale rameau rampe rapace récif reflet refuge relief remous renne repère rescousse ressort ronce roseau rosée rosier rouleau rubis ruche rumeur rustique sabre safran saule savane sceau scarabée sentinelle séquoia serein serre sésame sillon silex sirène socle sonnet sorbet soupir spirale steppe sureau tanière tapir taupe tempo terrier tilleul tison toison topaze torrent toucan tourelle tramway treille trèfle tribu tricot trident troène tropique turban ultime vallon vanille velours venelle verdure verveine vigne virage vitrail volute yaourt zénith'.split(' ');
+const BUCK={};{const seen=new Set();for(const d of [...DICO,...CH.flatMap(c=>c[2].split(' ')),...ALT.flat(),...POOL]){const w=norm(d);if(!/^[A-Z]+$/.test(w)||w.length<4||seen.has(w))continue;seen.add(w);(BUCK[w.length]=BUCK[w.length]||[]).push(d)}
+  let sd=20261202;const r=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  for(const L in BUCK){const a=BUCK[L].sort();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}}
+const W=THEME.map(list=>list.map((x,i)=>{const L=x.w.length,b=BUCK[L];const d=b&&b.length?b.shift():x.d;return {d,w:norm(d),i}}));
+const REST=BUCK;const DAILY=[...(REST[5]||[]),...(REST[6]||[]),...(REST[7]||[])].sort((a,b)=>norm(a)<norm(b)?-1:1);
+const TOTAL=CH.length*N;
+const BACK='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+const IC={
+ vitesse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg>',
+ brume:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h12M7 13h13M3 17h11M10 5h6"/></svg>',
+ sommet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 20l7-12 4 6 3-4 6 10z"/><path d="M7.5 11l1.5 1.5 1.5-1.5"/></svg>',
+ gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M2 9h20M12 9v12M12 9C9 9 7 7.5 7 6s1.5-2.5 3-2c1.3.4 2 3 2 5zm0 0c3 0 5-1.5 5-3s-1.5-2.5-3-2c-1.3.4-2 3-2 5z"/></svg>',
+ flame:'<svg viewBox="0 0 24 32"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f6f4ff"/><stop offset="1" stop-color="#ffffff" stop-opacity=".85"/></linearGradient></defs><path fill="url(#fg)" d="M12 1c1 6 9 9 9 18a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 3 4 3 4S9 7 12 1z"/><path fill="#d9dcff" opacity=".7" d="M12 15c.5 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1.5-3 2-5 .5 1.5 1.5 2 1.5 2s-.3-3 .5-5z"/></svg>',
+ candle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="8" height="12" rx="1.5"/><path d="M12 10V8M12 2c1.5 2 2 3 0 5-2-2-1.5-3 0-5z"/></svg>'
+};
+const spOf=i=>i===29?'sommet':(i===4||i===14||i===24)?'vitesse':(i===9||i===19)?'brume':null;
+const secs=ci=>150-ci*5;
+const SPI={vitesse:{n:'Vitesse',d:ci=>`${secs(ci)} secondes.`},brume:{n:'Brume',d:()=>'Seules les lettres bien placées apparaissent.'},sommet:{n:'Sommet',d:()=>'Quatre essais.'}};
+const GIFTS=[
+ {n:2,l:'2 points de chakra'},
+ {n:3,l:'3 points de chakra'},
+ {n:2,th:1,l:'Une pensée et 2 points'},
+ {c:1,l:'Une bougie de veille',x:'Elle protège ta flamme un jour d\'absence.'},
+ {n:4,l:'4 points de chakra'},
+ {n:3,th:1,l:'Une pensée et 3 points'},
+ {n:7,l:'Le grand cadeau : 7 points'}];
+const THOUGHTS=['Un mot après l\'autre, le chemin se dessine.','Ce qui est cherché avec calme finit par se montrer.','La patience est une lumière douce.','Chaque lettre trouvée est un pas de plus.','Le silence aussi a son vocabulaire.','On ne force pas une fleur à éclore.','Respirer d\'abord, deviner ensuite.','Une erreur est une pierre posée sur le chemin.','La clarté vient quand l\'esprit se pose.','Les mots aiment qu\'on les attende.','Aujourd\'hui suffit à aujourd\'hui.','Un esprit curieux reste jeune.'];
+const CHK=[
+ {n:'Racine',c:'#e5484d',at:30,r:'Bol chantant',x:'Un son de bol accompagne chaque mot trouvé.',o:'son'},
+ {n:'Sacré',c:'#f08a3c',at:80,r:'Pluie de pétales',x:'Des pétales tombent quand tu trouves un mot.',o:'pet'},
+ {n:'Plexus solaire',c:'#e9b824',at:160,r:'Fond d\'accueil',x:'Choisis l\'image de l\'écran d\'accueil.',o:'fond'},
+ {n:'Cœur',c:'#3fae6a',at:260,r:'Deux bougies de veille',x:'Elles protègent ta flamme les jours d\'absence.'},
+ {n:'Gorge',c:'#3a8fd9',at:400,r:'La voix',x:'Le mot trouvé est prononcé à voix haute.',o:'voix'},
+ {n:'Troisième œil',c:'#5b5bd6',at:580,r:'Ciel étoilé',x:'Des étoiles scintillent sur l\'accueil.',o:'ciel'},
+ {n:'Couronne',c:'#a36ee8',at:800,r:'Aura dorée',x:'Un halo doré entoure le jeu.',o:'aura'}];
+const $=id=>document.getElementById(id);
+let P={n:30,s:{},v:{},t:{},seen:{},dw:null,streak:0,last:'',d:{},bonus:0,gift:{last:'',n:-1},candles:0,aw:0,opt:{son:1,pet:1,voix:1,ciel:1,aura:1,fond:'zen'}};
+const P0=JSON.stringify(P);
+function migrate(p){if(!p||p.n===30)return p;const o=p.s||{},s={};for(let c=0;c<12;c++)for(let i=0;i<15;i++){const v=o[c*15+i];if(v>0)s[c*30+i]=v;else break}p.s=s;p.v={};p.t={};p.n=30;return p}
+const save=()=>{P.ts=Date.now();if(ACT&&PL[ACT]){PL[ACT]=P;storePL()}cloudPush()};
+const isDone=g=>P.s[g]>0;
+const curIdx=()=>{let g=0;while(g<TOTAL&&isDone(g))g++;return g};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const dn=s=>{if(!s)return -1e6;const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const pts=()=>sum(P.s)+sum(P.d)+P.bonus;
+const awake=()=>CHK.filter(c=>pts()>=c.at).length;
+const CK=n=>`<span class="ck">${[0,1,2].map(i=>`<i${i<n?' class="on"':''}></i>`).join('')}</span>`;
+const wordFor=g=>{const ci=Math.floor(g/N),e=W[ci][g%N];if(P.v&&P.v[g]){const d=P.v[g];return {d,w:norm(d)}}return e};
+function swapStage(g){const ci=Math.floor(g/N),main=W[ci][g%N].d,cur=wordFor(g).d,L=norm(main).length;
+  const all=[main,...(REST[L]||[])];let t=(P.t[g]||[]).concat(cur);
+  let c=all.filter(x=>!t.includes(x));if(!c.length){t=[cur];c=all.filter(x=>x!==cur)}
+  const dist=x=>Math.abs(norm(x).length-L),m=Math.min(...c.map(dist));c=c.filter(x=>dist(x)===m);
+  P.v[g]=c[Math.floor(Math.random()*c.length)];P.t[g]=t;save()}
+const dailyWord=()=>{if(P.dw&&P.dw.date===today())return {d:P.dw.d,w:norm(P.dw.d)};const k=dn(today());const i=((k*37)%DAILY.length+DAILY.length)%DAILY.length;const d=DAILY[i];return {d,w:norm(d)}};
+const hasO=o=>{const i=CHK.findIndex(c=>c.o===o);return i>=0&&i<awake()&&P.opt[o]};
+
+
+/* ---------- Joueurs et course : synchronisation entre téléphones (Firebase, API REST) ----------
+   Chaque téléphone publie tous ses joueurs dans families/<code du groupe>/devices/<uid> et lit ceux des autres.
+   Fusion par joueur avec mergeP (records : maximum ; le reste : le plus récent). */
+const FB={apiKey:"AIzaSyBIT5gqiABZW-uWwVX0GzvhXZN6Z-OSsuU",projectId:"mes-jeux-ecole"};
+const LJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const SJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+let PL=LJ('hk_pl',{}),ACT=localStorage.getItem('hk_act')||'',DEL=LJ('hk_del',{}),GRP=localStorage.getItem('hk_grp')||'',RACE={},pushT=null;
+const SYN={last:+localStorage.getItem('hk_last')||0,err:'',busy:0,h:''};
+const okPh=v=>typeof v==='string'&&v.length<80000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mergeP(a,b){const n=(a.ts||0)>=(b.ts||0)?{...b,...a}:{...a,...b};
+  const mx=(x,y)=>{const o={...(x||{})};for(const k in (y||{}))o[k]=Math.max(o[k]||0,y[k]||0);return o};
+  n.s=mx(a.s,b.s);n.d=mx(a.d,b.d);n.v={...(b.v||{}),...(a.v||{})};n.seen={...(b.seen||{}),...(a.seen||{})};n.aw=Math.max(a.aw||0,b.aw||0);n.n=30;
+  n.opt=Object.assign({son:1,pet:1,voix:1,ciel:1,aura:1,fond:'zen'},n.opt||{});return n}
+const newId=()=>{const a=new Uint8Array(8);crypto.getRandomValues(a);return 'j'+[...a].map(x=>x.toString(36).slice(-1)).join('')+Date.now().toString(36).slice(-3)};
+function freshP(name,ts){const p=JSON.parse(P0);p.name=name;p.ts=ts==null?Date.now():ts;return p}
+function storePL(){SJ('hk_pl',PL);SJ('hk_del',DEL)}
+function setPlayer(id){ACT=id;localStorage.setItem('hk_act',id);P=PL[id];if(!P.aw)P.aw=awake()}
+function withP(q,f){const o=P;P=q;try{return f()}finally{P=o}}
+function race(){const r={};for(const id in PL){const q=PL[id];r[id]=withP(q,()=>({cur:curIdx(),pts:pts(),fl:flameNow(),ph:okPh(q.photo)?q.photo:'',name:q.name||'Joueur'}))}return r}
+const AVC=['#6a5bd0','#3a8fd9','#3fae6a','#e08a3c','#c25d8f','#5d7f84'];
+function avatarOf(n){n=String(n||'?').trim()||'?';let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))|0;
+  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${AVC[Math.abs(h)%AVC.length]}"/><text x="32" y="43" font-family="Georgia,serif" font-size="30" fill="#fff" text-anchor="middle">${esc(n[0].toUpperCase())}</text></svg>`)}
+const phOf=q=>q&&okPh(q.photo)?q.photo:avatarOf(q&&q.name);
+function fillProfiles(root){root.querySelectorAll('[data-u]').forEach(e=>{const r=RACE[e.dataset.u];if(!r)return;
+  if(e.tagName==='IMG')e.src=r.ph||avatarOf(r.name);else e.textContent=e.dataset.u===ACT?'Toi':r.name})}
+
+/* réseau */
+function urls(){const t=localStorage.getItem('hk_test_base');
+  if(t)return{auth:t+'/auth?key='+FB.apiKey,tok:t+'/token?key='+FB.apiKey,fs:t+'/fs/'};
+  return{auth:'https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB.apiKey,tok:'https://securetoken.googleapis.com/v1/token?key='+FB.apiKey,
+    fs:'https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents/'}}
+async function tok(){let t=LJ('hk_tok',null);if(t&&t.exp>Date.now()+60000)return t;const U=urls();
+  if(t&&t.rt){const r=await fetch(U.tok,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(t.rt)});
+    if(r.ok){const j=await r.json();t={id:j.id_token,rt:j.refresh_token,uid:j.user_id,exp:Date.now()+(+j.expires_in||3600)*1000};SJ('hk_tok',t);return t}}
+  const r=await fetch(U.auth,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});if(!r.ok)throw new Error('auth '+r.status);
+  const j=await r.json();t={id:j.idToken,rt:j.refreshToken,uid:j.localId,exp:Date.now()+(+j.expiresIn||3600)*1000};SJ('hk_tok',t);return t}
+const devPath=(g,u)=>'families/'+g+'/devices'+(u?'/'+u:'');
+async function pull(g){const t=await tok(),r=await fetch(urls().fs+devPath(g)+'?pageSize=50',{headers:{Authorization:'Bearer '+t.id}});if(!r.ok)throw new Error('lecture '+r.status);
+  const j=await r.json(),N={};(j.documents||[]).forEach(d=>{const u=d.name.split('/').pop();if(u===t.uid)return;try{const o=JSON.parse(d.fields.data.stringValue);if(o&&o.app==='haiku')N[u]=o}catch(e){}});return N}
+async function push(g,body){const t=await tok(),r=await fetch(urls().fs+devPath(g,t.uid),{method:'PATCH',headers:{Authorization:'Bearer '+t.id,'Content-Type':'application/json'},
+  body:JSON.stringify({fields:{ts:{integerValue:String(Date.now())},data:{stringValue:body}}})});if(!r.ok)throw new Error('écriture '+r.status)}
+function applyN(N){let ch=false;
+  for(const u in N){const o=N[u];for(const id in (o.del||{}))if(!DEL[id]||DEL[id]<o.del[id]){DEL[id]=o.del[id];ch=true}}
+  for(const u in N){const pl=N[u].pl||{};for(const id in pl){if(DEL[id]||!pl[id]||typeof pl[id]!=='object')continue;const rem=migrate(pl[id]);
+    if(!PL[id]){PL[id]=rem;ch=true;continue}const m=mergeP(PL[id],rem);if(JSON.stringify(m)!==JSON.stringify(PL[id])){PL[id]=m;ch=true}}}
+  for(const id in DEL)if(PL[id]){delete PL[id];ch=true}
+  if(ch){storePL();if(PL[ACT])P=PL[ACT];else{ACT='';localStorage.removeItem('hk_act')}}
+  return ch}
+async function syncNow(){if(!GRP||SYN.busy)return false;SYN.busy=1;let ch=false;
+  try{const N=await pull(GRP);ch=applyN(N);const body=JSON.stringify({v:1,app:'haiku',pl:PL,del:DEL});
+    if(body!==SYN.h){await push(GRP,body);SYN.h=body}SYN.last=Date.now();localStorage.setItem('hk_last',SYN.last);SYN.err='';return true}
+  catch(e){SYN.err=String(e&&e.message||e);return false}
+  finally{SYN.busy=0;if(ch&&!ACT&&$('who').hidden&&$('game').hidden)toWho();else if(ch||!$('who').hidden)refresh();if(!$('pop').hidden&&$('gst'))$('gst').textContent=grpState()}}
+function cloudPush(now){if(!GRP)return;clearTimeout(pushT);pushT=setTimeout(syncNow,now?50:1500)}
+setInterval(()=>{if(GRP&&!document.hidden)syncNow()},45000);
+document.addEventListener('visibilitychange',()=>{if(GRP)syncNow()});
+const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function newCode(){const a=new Uint8Array(10);crypto.getRandomValues(a);return 'HK'+[...a].map(x=>AL[x%32]).join('')}
+const fmtCode=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+async function grpCreate(){GRP=newCode();SYN.h='';const ok=await syncNow();if(ok)localStorage.setItem('hk_grp',GRP);else GRP='';return ok}
+async function grpJoin(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==12)throw new Error('code');
+  const N=await pull(code);if(!Object.keys(N).length)throw new Error('inconnu');
+  // joueurs de ce téléphone : fusionnés avec le joueur du groupe qui porte le même nom, sinon gardés s'ils ont commencé
+  const G={};for(const u in N)for(const id in (N[u].pl||{}))if(!(N[u].del||{})[id])G[String(N[u].pl[id].name||'').trim().toLowerCase()]=id;
+  for(const id in PL){const q=PL[id],k=String(q.name||'').trim().toLowerCase(),gid=G[k];
+    const empty=!withP(q,pts)&&!Object.keys(q.s||{}).length&&!okPh(q.photo);
+    if(gid&&gid!==id&&empty){delete PL[id];if(ACT===id)ACT=gid}
+    else if(gid&&gid!==id){let rem=null;for(const u in N)if(N[u].pl&&N[u].pl[gid])rem=rem?mergeP(rem,N[u].pl[gid]):N[u].pl[gid];
+      PL[gid]=mergeP(migrate(rem),q);PL[gid].name=rem.name||q.name;delete PL[id];if(ACT===id)ACT=gid}
+    else if(!gid&&empty)delete PL[id]}
+  if(ACT&&PL[ACT])localStorage.setItem('hk_act',ACT);else ACT='';
+  GRP=code;localStorage.setItem('hk_grp',code);SYN.h='';applyN(N);storePL();if(ACT)P=PL[ACT];await syncNow()}
+function grpLeave(){GRP='';SYN.h='';SYN.last=0;['hk_grp','hk_last'].forEach(k=>localStorage.removeItem(k))}
+function grpState(){if(SYN.busy)return 'Synchronisation…';if(SYN.err)return 'Pas de connexion';if(!SYN.last)return '';
+  const m=Math.round((Date.now()-SYN.last)/60000);return 'Synchronisé '+(m<1?'à l’instant':'il y a '+m+' min')}
+
+/* écran « Qui joue ? » et profil */
+function toWho(){clearInterval(tick);G=null;hide();document.documentElement.style.setProperty('--a','#7a62d8');show('who');renderWho()}
+function renderWho(){RACE=race();
+  const ids=Object.keys(PL).sort((a,b)=>String(PL[a].name).localeCompare(String(PL[b].name)));
+  $('wl').innerHTML=ids.map(id=>{const r=RACE[id];return `<button class="wt" data-p="${esc(id)}"><img src="${phOf(PL[id])}" alt=""><span class="wx"><b>${esc(r.name)}</b><span>${esc(stageLabel(r.cur))}</span></span><span class="sc"><i class="orb"></i>${r.pts}</span></button>`}).join('')
+    +`<button class="wt add" data-a="new"><span class="plus">+</span><span class="wx"><b>Nouveau joueur</b></span></button>`;
+  $('grpb').textContent=GRP?'Groupe '+fmtCode(GRP):'Jouer à plusieurs téléphones'}
+function meDialog(){dialog(`<img class="bigav" src="${phOf(P)}" alt=""><h3>${esc(P.name||'')}</h3><div class="btns">
+  <button class="btn" data-a="who">Changer de joueur</button><button class="btn alt" data-a="photo">Changer ma photo</button>
+  <button class="btn alt" data-a="ren">Changer mon nom</button><button class="btn alt" data-a="grp">Groupe</button>
+  <button class="lnk" data-a="delq">Supprimer ce joueur</button><button class="lnk" data-a="hide">Fermer</button></div>`)}
+function nameDialog(ren){dialog(`<h3>${ren?'Ton nom':'Nouveau joueur'}</h3><input class="inp" id="nm" maxlength="24" autocomplete="off" value="${ren?esc(P.name||''):''}" placeholder="Prénom"><div class="btns"><button class="btn" data-a="${ren?'renok':'newok'}">${ren?'Valider':'Créer'}</button><button class="lnk" data-a="${ren?'me':'hide'}">Annuler</button></div>`);
+  setTimeout(()=>$('nm').focus(),50)}
+function grpDialog(msg){dialog(GRP?`<h3>Groupe</h3><div class="word gc">${fmtCode(GRP)}</div><p id="gst">${grpState()}</p><div class="btns">
+  <button class="btn" data-a="gshare">Partager le code</button><button class="btn alt" data-a="gsync">Synchroniser</button><button class="lnk" data-a="gleave">Quitter le groupe</button><button class="lnk" data-a="hide">Fermer</button></div>`
+  :`<h3>Groupe</h3>${msg?`<p>${msg}</p>`:''}<div class="btns"><button class="btn" data-a="gcreate">Créer un groupe</button></div>
+  <input class="inp" id="gcode" maxlength="16" autocomplete="off" autocapitalize="characters" placeholder="Code du groupe"><div class="btns"><button class="btn alt" data-a="gjoin">Rejoindre</button><button class="lnk" data-a="hide">Fermer</button></div>`)}
+$('wl').addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t){setPlayer(t.dataset.p);toHome();return}if(e.target.closest('[data-a=new]'))nameDialog(0)});
+$('grpb').addEventListener('click',()=>grpDialog());
+$('pop').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='hide')hide();
+  else if(a==='me')meDialog();
+  else if(a==='who')toWho();
+  else if(a==='photo'){hide();$('phin').click()}
+  else if(a==='ren')nameDialog(1);
+  else if(a==='renok'||a==='newok'){const n=$('nm').value.trim().replace(/\s+/g,' ');if(!n){$('nm').focus();return}
+    if(a==='renok'){P.name=n;save();meDialog();renderHome()}else{const id=newId();PL[id]=freshP(n);storePL();setPlayer(id);cloudPush(1);hide();toHome()}}
+  else if(a==='delq')dialog(`<h3>Supprimer ${esc(P.name||'ce joueur')} ?</h3><p>Sa progression sera effacée${GRP?' sur tous les téléphones du groupe':''}.</p><div class="btns"><button class="btn" data-a="delok">Supprimer</button><button class="lnk" data-a="me">Annuler</button></div>`);
+  else if(a==='delok'){DEL[ACT]=Date.now();delete PL[ACT];storePL();ACT='';localStorage.removeItem('hk_act');cloudPush(1);toWho()}
+  else if(a==='grp')grpDialog();
+  else if(a==='gsync'){$('gst').textContent='Synchronisation…';await syncNow();if($('gst'))$('gst').textContent=grpState()}
+  else if(a==='gshare'){const t='Code du groupe Haïku : '+fmtCode(GRP);try{if(navigator.share)await navigator.share({title:'Haïku',text:t});else{await navigator.clipboard.writeText(GRP);$('gst').textContent='Code copié'}}catch(e){}}
+  else if(a==='gleave'){grpLeave();grpDialog();if(!$('who').hidden)renderWho()}
+  else if(a==='gcreate'){b.disabled=true;b.textContent='…';const ok=await grpCreate();grpDialog(ok?'':'Pas de connexion');if(!$('who').hidden)renderWho()}
+  else if(a==='gjoin'){const v=$('gcode').value;b.disabled=true;b.textContent='…';
+    try{await grpJoin(v);hide();if(ACT){P=PL[ACT];toHome()}else toWho()}
+    catch(err){const m=err.message;grpDialog(m==='code'?'Le code a 12 caractères.':m==='inconnu'?'Groupe introuvable.':'Pas de connexion')}}
+});
+function refresh(){if(!$('who').hidden)renderWho();else if(!$('home').hidden)renderHome();else if(!$('map').hidden){const y=scrollY;renderMap();scrollTo(0,y)}else if(!$('chk').hidden)renderChk()}
+function stageLabel(c){if(c>=TOTAL)return 'Voie terminée';return `${CH[Math.floor(c/N)][0]} · étape ${c%N+1}`}
+function raceHTML(){const ids=Object.keys(RACE);if(ids.length<2)return '';
+  const rows=ids.sort((a,b)=>RACE[b].cur-RACE[a].cur||RACE[b].pts-RACE[a].pts).map(id=>{const r=RACE[id];
+    return `<div class="rrow"><img class="rav" data-u="${esc(id)}" alt=""><div class="rx"><b data-u="${esc(id)}"></b><span>${esc(stageLabel(r.cur))}</span></div><span class="sc"><i class="orb"></i>${r.pts}</span></div>`}).join('');
+  return `<div class="race">${rows}</div>`}
+/* ---------- Flamme ---------- */
+function flameNow(){const g=dn(today())-dn(P.last);if(g<=1)return P.streak;return P.candles>=g-1?P.streak:0}
+function bump(){const t=today();if(P.last===t)return;const g=dn(t)-dn(P.last);
+  if(g===1)P.streak++;else if(g>1&&g<1e5&&P.candles>=g-1){P.candles-=g-1;P.streak++}else P.streak=1;P.last=t}
+
+/* ---------- Éveils ---------- */
+function newAwake(){const a=awake();let h='';
+  for(let i=P.aw;i<a;i++){const c=CHK[i];if(!c.o)P.candles+=2;
+    h+=`<div class="awk" style="--c:${c.c}"><i class="corb on"></i><b>Chakra ${c.n} éveillé</b><span>${c.r}</span></div>`}
+  P.aw=Math.max(P.aw,a);save();return h}
+
+/* ---------- Écrans ---------- */
+function show(id){for(const s of ['who','home','map','chk','tst','game'])$(s).hidden=s!==id;window.scrollTo(0,0)}
+function toHome(){clearInterval(tick);G=null;document.documentElement.style.setProperty('--a','#7a62d8');show('home');renderHome();
+  if(P.gift.last!==today())setTimeout(giftDialog,350)}
+function renderHome(){
+  document.body.classList.toggle('aura',!!hasO('aura'));
+  $('home').style.setProperty('--hb',`url(bg/${hasO('fond')?P.opt.fond:'zen'}.jpg)`);
+  $('hpts').textContent=pts();
+  const f=flameNow(),lit=P.last===today();
+  $('flame').innerHTML=`<span class="fl${lit?'':' off'}" style="--s:${1+Math.min(f,30)/50}">${IC.flame}</span><b>${f}</b>${P.candles?`<span class="cd">${IC.candle}${P.candles}</span>`:''}`;
+  $('cont').textContent=Object.keys(P.s).length?'Continuer':'Commencer';
+  $('daily').innerHTML='Mot du jour'+(P.d[today()]?` <span class="ok">${CK(P.d[today()])}</span>`:'');
+  const sky=$('sky');sky.innerHTML=hasO('ciel')?Array.from({length:46},(_,i)=>`<i style="left:${(i*37%100)+Math.random()*2}%;top:${(i*53%55)}%;animation-delay:${(i%9)*.4}s;transform:scale(${.5+(i%4)*.25})"></i>`).join(''):'';
+  $('meav').src=phOf(P);$('meb').classList.toggle('nop',!okPh(P.photo));
+  $('hi').textContent=P.name?'Bonjour '+P.name:''}
+$('meb').addEventListener('click',meDialog);
+$('phin').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const S=192,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(im.naturalWidth,im.naturalHeight);
+    x.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);
+    let d=c.toDataURL('image/jpeg',.82);if(!okPh(d))d=c.toDataURL('image/jpeg',.6);if(!okPh(d))return;
+    P.photo=d;save();cloudPush(1);renderHome()};
+  im.onerror=()=>URL.revokeObjectURL(url);im.src=url});
+function giftDialog(){
+  const idx=dn(P.gift.last)===dn(today())-1?(P.gift.n+1)%7:0,g=GIFTS[idx];
+  const th=g.th?`<p class="th">« ${THOUGHTS[dn(today())%THOUGHTS.length]} »</p>`:'';
+  dialog(`${IC.gift}<h3>Cadeau du jour</h3><div class="days">${GIFTS.map((x,i)=>`<i class="${i<idx?'past':i===idx?'now':''}">${i+1}</i>`).join('')}</div>
+  <p class="gl">${g.l}</p>${g.x?`<p>${g.x}</p>`:''}${th}<div class="btns"><button class="btn" data-a="gift" data-i="${idx}">Recevoir</button></div>`)}
+
+/* ---------- Carte ---------- */
+function renderMap(){
+  RACE=race();const cur=curIdx();
+  let h=`<div class="top"><button class="mb" data-a="home" aria-label="Accueil">${BACK}</button><h1>La Voie</h1><span class="sc"><i class="orb"></i>${pts()}</span></div>`+raceHTML();
+  CH.forEach((c,ci)=>{for(let hf=0;hf<2;hf++){
+    const base=ci*N+hf*15,locked=base>cur,H15=15;
+    const pt2=Array.from({length:H15},(_,i)=>[50+28*Math.sin(i*.9+ci*1.7+hf*2.3),50+i*100]);
+    const H=50+(H15-1)*100+50;let pd='',pt='';
+    for(let i=1;i<H15;i++){const [x0,y0]=pt2[i-1],[x1,y1]=pt2[i];
+      const seg=`M${x0} ${y0}C${x0} ${y0+50} ${x1} ${y1-50} ${x1} ${y1}`;if(isDone(base+i))pd+=seg;else pt+=seg}
+    h+=`<section class="chap${locked?' locked':''}" style="--a:${c[1]}"><header>${hf===0&&c[3]?`<div class="ban" style="background-image:url(bg/${c[3]}.jpg)"><h2>${c[0]} <span class="rom">I</span></h2></div>`:`<h2>${c[0]} <span class="rom">${hf?'II':'I'}</span></h2>`}</header>
+    <div class="trail" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path class="pt" d="${pt}"/><path class="pd" d="${pd}"/></svg>`;
+    pt2.forEach(([x,y],j)=>{const i=hf*15+j,g=base+j,sp=spOf(i),st=isDone(g)?'done':g===cur?'cur':'lock';
+      h+=`<button class="node ${st}${sp?' sp':''}" style="left:${x}%;top:${y}px" data-g="${g}" aria-label="${c[0]} étape ${i+1}">${sp?IC[sp]:MI[modeOf(i)]?MI[modeOf(i)].ic:i+1}${isDone(g)?`<span class="st">${CK(P.s[g])}</span>`:''}</button>`});
+    const here={};for(const id in RACE){const c=RACE[id].cur;if(c>=base&&c<base+H15)(here[c]=here[c]||[]).push(id)}
+    for(const c in here)here[c].forEach((id,k)=>{const [x,y]=pt2[c-base];h+=`<img class="pav" data-u="${esc(id)}" alt="" style="left:calc(${x}% + ${34+k*26}px);top:${y-22}px">`});
+    h+='</div></section>'}});
+  $('map').innerHTML=h+'<div class="foot"></div>';fillProfiles($('map'));
+}
+$('map').addEventListener('click',e=>{if(e.target.closest('[data-a=home]')){toHome();return}const b=e.target.closest('.node');if(!b||b.classList.contains('lock'))return;start(+b.dataset.g)});
+function toMap(){clearInterval(tick);G=null;document.documentElement.style.removeProperty('--a');show('map');renderMap();
+  const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'})}
+
+/* ---------- Chakras ---------- */
+function renderChk(){
+  const p=pts(),a=awake(),nx=CHK[a];
+  let h=`<div class="top"><button class="mb" data-a="home" aria-label="Accueil">${BACK}</button><h1>Chakras</h1><span class="sc"><i class="orb"></i>${p}</span></div>`;
+  if(nx){const prev=a?CHK[a-1].at:0;h+=`<div class="next glass2"><span>Prochain éveil : <b>${nx.n}</b></span><div class="bar"><i style="width:${(p-prev)/(nx.at-prev)*100}%;background:${nx.c}"></i></div><small>${p} / ${nx.at}</small></div>`}
+  h+='<div class="chs">';
+  for(let i=CHK.length-1;i>=0;i--){const c=CHK[i],on=i<a;
+    let ctl='';
+    if(on&&c.o==='fond'){const cur=curIdx();ctl=`<div class="fonds">${CH.filter((x,ci)=>x[3]&&ci*N<=cur).map(x=>`<button class="fd${P.opt.fond===x[3]?' sel':''}" data-f="${x[3]}" style="background-image:url(bg/${x[3]}.jpg)" aria-label="${x[0]}"></button>`).join('')}</div>`}
+    else if(on&&c.o)ctl=`<button class="sw${P.opt[c.o]?' on':''}" data-o="${c.o}" aria-label="${c.r}"></button>`;
+    h+=`<div class="chr${on?' on':''}" style="--c:${c.c}"><i class="corb${on?' on':''}"></i><div class="cx"><b>${c.n}</b><span>${on?c.r:c.at+' points'}</span>${on?`<small>${c.x}</small>`:''}</div>${c.o==='fond'?'':ctl}${c.o==='fond'?ctl:''}</div>`}
+  $('chk').innerHTML=h+'</div><div class="foot"></div>';
+}
+$('chk').addEventListener('click',e=>{
+  if(e.target.closest('[data-a=home]')){toHome();return}
+  const s=e.target.closest('.sw');if(s){P.opt[s.dataset.o]=P.opt[s.dataset.o]?0:1;save();renderChk();return}
+  const f=e.target.closest('.fd');if(f){P.opt.fond=f.dataset.f;save();renderChk()}});
+function toChk(){show('chk');renderChk()}
+
+/* ---------- Jeu ---------- */
+let G=null,tick=null,au=null;
+const KB=['AZERTYUIOP','QSDFGHJKLM','WXCVBN⌫'];
+const MODE=['motus','ana','motus','pet','motus','cache','motus','ana','croise','motus','pet','motus','cache','motus','motus'];
+const MI={
+ ana:{n:'Anagramme',d:'Remets les lettres dans le bon ordre.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c1.6 0 2.8-1.6 3.8-3.5M13.2 9.5C14.2 7.6 15.4 7 17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>'},
+ pet:{n:'Pétales',d:'Propose des lettres. Chaque erreur fait tomber un pétale.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20c-4 0-8-3-8-8 3 0 5 1.5 6 3-1-4 0-8 2-11 2 3 3 7 2 11 1-1.5 3-3 6-3 0 5-4 8-8 8z"/></svg>'},
+ cache:{n:'Mots cachés',d:'Glisse le doigt sur les lettres pour trouver les mots.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5"/></svg>'},
+ croise:{n:'Mots croisés',d:'Touche une case, lis la définition et écris le mot.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9h6V3h6v6h6v6h-6v6H9v-6H3z"/><path d="M9 9h6v6H9z"/></svg>'}};
+const modeOf=i=>spOf(i)?'motus':MODE[i%15];
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hash=str=>{let h=7;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return h};
+const FILL='EEEEEEAAAAIIIISSSNNNRRRTTTTUUULLLOOOMMDDCCPPGBVHFQJXYZK';
+function setGame(name,acc,img){document.documentElement.style.setProperty('--a',acc);$('gname').textContent=name;
+  const gm=$('game');gm.classList.toggle('img',!!img);gm.style.setProperty('--im',img?`url(bg/${img}.jpg)`:'none')}
+function start(g,test){
+  const ci=Math.floor(g/N),i=g%N,sp=spOf(i),mode=modeOf(i);
+  let e=wordFor(g);if(test){const all=W[ci].map(x=>x.d);const d=all[Math.floor(Math.random()*all.length)];e={d,w:norm(d)}}
+  G={test:test?1:0,g,ci,i,w:e.w,d:e.d,sp,mode,max:sp==='sommet'?4:6,rows:[],cur:Array(e.w.length).fill(''),pos:0,over:false,end:0,rv:-1,err:0};
+  setGame(CH[ci][0],CH[ci][1],CH[ci][3]);
+  if(mode==='ana')initAna();else if(mode==='pet')initPet();else if(mode==='cache')initCache();else if(mode==='croise')initCroise();
+  $('timer').hidden=sp!=='vitesse';$('timer').classList.remove('low');$('timer').firstElementChild.style.width='100%';
+  show('game');draw();fit();
+  const it=sp?{ic:IC[sp],n:SPI[sp].n,d:SPI[sp].d(ci)}:(MI[mode]&&!P.seen[mode])?MI[mode]:null;
+  const itx=test?(sp?it:MI[mode]):it;
+  if(itx){const it=itx;if(!sp&&!test){P.seen[mode]=1;save()}dialog(`${it.ic}<h3>${it.n}</h3><p>${it.d}</p><div class="btns"><button class="btn" data-a="go">Commencer</button></div>`)}else go();
+}
+function startDaily(test){let e=dailyWord();if(test){const d=DAILY[Math.floor(Math.random()*DAILY.length)];e={d,w:norm(d)}}
+  G={test:test?1:0,daily:1,mode:'motus',w:e.w,d:e.d,sp:null,max:6,rows:[],cur:Array(e.w.length).fill(''),pos:0,over:false,end:0,rv:-1,err:0};
+  setGame('Mot du jour','#6a5bd0',hasO('fond')?P.opt.fond:'zen');$('timer').hidden=true;show('game');draw();fit()}
+function go(){hide();if(G.sp==='vitesse'){G.end=Date.now()+secs(G.ci)*1000;clearInterval(tick);tick=setInterval(runTimer,100)}}
+function runTimer(){if(!G||G.over){clearInterval(tick);return}
+  const left=G.end-Date.now(),tot=secs(G.ci)*1000;
+  $('timer').firstElementChild.style.width=Math.max(0,left/tot*100)+'%';$('timer').classList.toggle('low',left<15000);
+  if(left<=0){clearInterval(tick);finish(false,'Temps écoulé')}}
+
+/* --- Motus --- */
+function evalW(g,w){const r=Array(w.length).fill('a'),c={};
+  for(let i=0;i<w.length;i++){if(g[i]===w[i])r[i]='c';else c[w[i]]=(c[w[i]]||0)+1}
+  for(let i=0;i<w.length;i++)if(r[i]!=='c'&&c[g[i]]>0){r[i]='p';c[g[i]]--}
+  return G.sp==='brume'?r.map(x=>x==='c'?'c':'n'):r}
+function drawMotus(){const L=G.w.length;let h='';
+  for(let r=0;r<G.max;r++){h+=`<div class="row" id="r${r}">`;
+    for(let k=0;k<L;k++){
+      if(r<G.rows.length){const [g,ev]=G.rows[r];h+=`<div class="tile ${ev[k]}${r===G.rv?' rv':''}" style="animation-delay:${k*80}ms">${g[k]}</div>`}
+      else if(r===G.rows.length&&!G.over){const kn=isKn(k);h+=`<div class="tile live${G.cur[k]?' f':''}${kn?' kn':''}${k===G.pos?' sel':''}" data-c="${k}">${G.cur[k]||''}</div>`}
+      else h+='<div class="tile"></div>'}
+    h+='</div>'}
+  G.rv=-1;return h}
+function motusKeys(){const best={},rank={c:3,p:2,a:1,n:0};
+  G.rows.forEach(([g,ev])=>[...g].forEach((l,k)=>{const s=ev[k];if(s==='n')return;if(!best[l]||rank[s]>rank[best[l]])best[l]=s}));return best}
+const isKn=k=>G.kn&&G.kn[k]&&G.cur[k]===G.kn[k];
+function pressMotus(k){const L=G.w.length;
+  if(k==='⌫'){if(G.cur[G.pos])G.cur[G.pos]='';else{let j=G.pos-1;while(j>=0&&(!G.cur[j]||isKn(j)))j--;if(j>=0){G.cur[j]='';G.pos=j}}draw();return}
+  if(k==='⏎'){
+    if(G.cur.includes('')){shake('r'+G.rows.length);return}
+    const g=G.cur.join(''),ev=evalW(g,G.w);G.rows.push([g,ev]);G.rv=G.rows.length-1;
+    G.kn=Array(L).fill('');G.rows.forEach(([x,e])=>e.forEach((st,i)=>{if(st==='c')G.kn[i]=x[i]}));G.cur=G.kn.slice();G.pos=Math.max(0,G.cur.indexOf(''));
+    if(g===G.w){G.over=true;draw();setTimeout(()=>finish(true),L*80+500);return}
+    if(G.rows.length>=G.max){G.over=true;draw();setTimeout(()=>finish(false,'Presque'),L*80+500);return}
+    draw();return}
+  G.cur[G.pos]=k;let n=-1;for(let j=1;j<=L;j++){const q=(G.pos+j)%L;if(!G.cur[q]){n=q;break}}
+  if(n>=0)G.pos=n;draw();if(n<0){G.lock=1;setTimeout(()=>{G.lock=0;press('⏎')},220)}}
+
+/* --- Anagramme --- */
+function initAna(){const r=rng(hash(G.w+G.g));let a=[...G.w];
+  for(let t=0;t<20;t++){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.join('')!==G.w)break}
+  G.pool=a.map(l=>({l,u:0}));G.slots=Array(a.length).fill(-1)}
+function drawAna(){return `<div class="row" id="ra">${G.slots.map((p,k)=>`<div class="tile${p>=0?' f live':''}" data-s="${k}">${p>=0?G.pool[p].l:''}</div>`).join('')}</div>
+  <div class="row">${G.pool.map((o,k)=>`<button class="tile chip${o.u?' used':''}" data-p="${k}">${o.u?'':o.l}</button>`).join('')}</div>`}
+function anaClick(t){if(G.lock)return;
+  if(t.dataset.p!==undefined){const p=+t.dataset.p;if(G.pool[p].u)return;const s=G.slots.indexOf(-1);if(s<0)return;G.slots[s]=p;G.pool[p].u=1}
+  else if(t.dataset.s!==undefined){const s=+t.dataset.s,p=G.slots[s];if(p<0)return;G.pool[p].u=0;G.slots[s]=-1}
+  draw();
+  if(!G.slots.includes(-1)){const g=G.slots.map(p=>G.pool[p].l).join('');
+    if(g===G.w){G.over=true;$('ra').querySelectorAll('.tile').forEach((x,i)=>{x.classList.add('c','rv');x.style.animationDelay=i*70+'ms'});setTimeout(()=>finish(true),G.w.length*70+500)}
+    else{G.err++;G.lock=1;shake('ra');setTimeout(()=>{G.lock=0;G.slots.fill(-1);G.pool.forEach(o=>o.u=0);draw()},550)}}}
+
+/* --- Pétales --- */
+function initPet(){G.tried=[];G.pet=7}
+function lotus(){let h='<svg class="lotus" viewBox="-22 8 164 90"><defs><linearGradient id="pg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f39ab7"/><stop offset="1" stop-color="#ffe3ec"/></linearGradient></defs>';
+  for(let i=0;i<7;i++){const a=-66+i*22;h+=`<path class="pt${i>=G.pet?' gone':''}" transform="rotate(${a} 60 88)" d="M60 88C47 68 49 38 60 18C71 38 73 68 60 88Z"/>`}
+  return h+'<ellipse cx="60" cy="88" rx="16" ry="5" fill="#f6c85f" opacity=".9"/></svg>'}
+function drawPet(){return lotus()+`<div class="row" id="rp">${[...G.w].map(l=>`<div class="tile${G.tried.includes(l)?' c':''}">${G.tried.includes(l)?l:''}</div>`).join('')}</div>`}
+function pressPet(k){if(k==='⌫'||G.tried.includes(k))return;G.tried.push(k);
+  if(!G.w.includes(k))G.pet--;draw();
+  if([...G.w].every(l=>G.tried.includes(l))){G.over=true;setTimeout(()=>finish(true),500)}
+  else if(G.pet<=0){G.over=true;setTimeout(()=>finish(false,'Le lotus est nu'),700)}}
+
+/* --- Mots cachés --- */
+function initCache(){const ci=G.ci,r=rng(hash('c'+G.g));
+  const ex=[...(REST[5]||[]),...(REST[6]||[]),...(REST[7]||[])],extra=[];while(extra.length<5){const d=ex[Math.floor(r()*ex.length)];if(!extra.includes(d)&&norm(d)!==G.w)extra.push(d)}
+  let list=[G.d,...extra].map(d=>({d,w:norm(d)}));
+  const n=Math.min(10,Math.max(8,...list.map(x=>x.w.length)));
+  const dirs=ci<4?[[1,0],[0,1],[1,1]]:[[1,0],[0,1],[1,1],[-1,0],[0,-1],[1,-1]];
+  let grid,placed;
+  for(let t=0;t<40;t++){grid=Array(n*n).fill('');placed=[];
+    for(const o of [...list].sort((a,b)=>b.w.length-a.w.length)){let ok=false;
+      for(let k=0;k<300&&!ok;k++){const [dx,dy]=dirs[Math.floor(r()*dirs.length)],x=Math.floor(r()*n),y=Math.floor(r()*n),L=o.w.length;
+        const ex=x+dx*(L-1),ey=y+dy*(L-1);if(ex<0||ey<0||ex>=n||ey>=n)continue;
+        const cells=[];let fit=true;for(let j=0;j<L;j++){const c=(y+dy*j)*n+x+dx*j;if(grid[c]&&grid[c]!==o.w[j]){fit=false;break}cells.push(c)}
+        if(fit){cells.forEach((c,j)=>grid[c]=o.w[j]);placed.push({...o,cells,f:0});ok=true}}}
+    if(placed.some(p=>p.w===G.w)&&placed.length>=5)break}
+  for(let i=0;i<n*n;i++)if(!grid[i])grid[i]=FILL[Math.floor(r()*FILL.length)];
+  G.n=n;G.grid=grid;G.words=placed;G.sel=[];G.d=null}
+const WC=['#e5484d','#f08a3c','#d9a91a','#3fae6a','#3a8fd9','#a36ee8'];
+function drawCache(){const own={};G.words.forEach((o,k)=>o.f&&o.cells.forEach(c=>own[c]=WC[k%6]));
+  return `<div class="panel"><div class="wsg" id="wsg" style="grid-template-columns:repeat(${G.n},var(--t))">${G.grid.map((l,i)=>`<div class="ws${own[i]?' fd':''}" data-i="${i}"${own[i]?` style="--w:${own[i]}"`:''}>${l}</div>`).join('')}</div></div>
+  <div class="chips">${G.words.map((o,k)=>`<span class="${o.f?'got':''}" style="--w:${WC[k%6]}">${o.d}</span>`).join('')}</div>`}
+function lineCells(a,b){const n=G.n,ax=a%n,ay=Math.floor(a/n),bx=b%n,by=Math.floor(b/n),dx=Math.sign(bx-ax),dy=Math.sign(by-ay),len=Math.max(Math.abs(bx-ax),Math.abs(by-ay));
+  if(!(ax===bx||ay===by||Math.abs(bx-ax)===Math.abs(by-ay)))return null;const r=[];for(let j=0;j<=len;j++)r.push((ay+dy*j)*n+ax+dx*j);return r}
+function markSel(){document.querySelectorAll('#wsg .ws').forEach(e=>e.classList.toggle('on',G.sel.includes(+e.dataset.i)))}
+function cacheEnd(){if(!G.sel.length)return;const s=G.sel.map(i=>G.grid[i]).join(''),rs=[...s].reverse().join('');
+  const o=G.words.find(o=>!o.f&&(o.w===s||o.w===rs));
+  if(o){o.f=1;if(au&&hasO('son'))bowl()}else if(G.sel.length>=3)G.err++;
+  G.sel=[];G.a=null;draw();if(G.words.every(o=>o.f)){G.over=true;setTimeout(()=>finish(true),500)}}
+
+/* --- Mots croisés --- */
+function initCroise(){G.cw=cwLayout((G.i<15?CW:CW2)[G.ci]);G.fill={};G.ok=new Set();G.sw=0;G.cp=G.cw.words[0].cells[0];G.d=null}
+const locked=i=>G.cw.words.some((o,k)=>G.ok.has(k)&&o.cells.includes(i));
+function drawCroise(){const cw=G.cw,sw=cw.words[G.sw];let h=`<div class="clue">${sw.c}</div><div class="panel"><div class="cwg" id="cwg" style="grid-template-columns:repeat(${cw.w},var(--t))">`;
+  for(let i=0;i<cw.w*cw.h;i++){if(!cw.cells[i]){h+='<div class="void"></div>';continue}
+    h+=`<div class="cw${locked(i)?' c':''}${sw.cells.includes(i)?' hl':''}${i===G.cp?' sel':''}" data-i="${i}">${G.fill[i]||''}</div>`}
+  return h+'</div></div>'}
+function cwClick(i){const ws=G.cw.words.map((o,k)=>o.cells.includes(i)?k:-1).filter(k=>k>=0);if(!ws.length)return;
+  if(i===G.cp&&ws.length>1)G.sw=ws.find(k=>k!==G.sw)??ws[0];else if(!ws.includes(G.sw))G.sw=ws.find(k=>!G.ok.has(k))??ws[0];
+  const o=G.cw.words[G.sw];G.cp=locked(i)?(o.cells.find(c=>!locked(c))??i):i;draw()}
+function cwNextWord(){const k=G.cw.words.findIndex((o,k)=>!G.ok.has(k));if(k<0)return;G.sw=k;const o=G.cw.words[k];G.cp=o.cells.find(c=>!G.fill[c])??o.cells[0]}
+function pressCroise(k){const o=G.cw.words[G.sw];if(k!=='⌫'&&locked(G.cp)){const f=o.cells.slice(o.cells.indexOf(G.cp)).find(c=>!locked(c))??o.cells.find(c=>!locked(c));if(f===undefined)return;G.cp=f}const j=o.cells.indexOf(G.cp);
+  if(k==='⌫'){if(G.fill[G.cp]&&!locked(G.cp))delete G.fill[G.cp];else if(j>0){G.cp=o.cells[j-1];if(!locked(G.cp))delete G.fill[G.cp]}draw();return}
+  if(!locked(G.cp))G.fill[G.cp]=k;
+  const nx=o.cells.slice(j+1).find(c=>!locked(c));if(nx!==undefined)G.cp=nx;
+  if(o.cells.every(c=>G.fill[c])){
+    if(o.cells.every(c=>G.fill[c]===G.cw.cells[c])){G.ok.add(G.sw);G.cw.words.forEach((w,k)=>{if(w.cells.every(c=>G.fill[c]===G.cw.cells[c]))G.ok.add(k)});
+      if(G.ok.size===G.cw.words.length){G.over=true;draw();setTimeout(()=>finish(true),500);return}cwNextWord()}
+    else{G.err++;draw();const g=$('cwg');o.cells.forEach(c=>{const e=g.querySelector(`[data-i="${c}"]`);e&&e.classList.add('bad')});G.lock=1;
+      setTimeout(()=>{G.lock=0;o.cells.forEach(c=>{if(!locked(c))delete G.fill[c]});G.cp=o.cells.find(c=>!locked(c));draw()},650);return}}
+  draw()}
+
+/* --- Commun --- */
+function shake(id){const r=$(id);if(!r)return;r.classList.add('shake');setTimeout(()=>r.classList.remove('shake'),400)}
+function draw(){const m=G.mode,gr=$('grid');gr.className='grid m-'+m;
+  gr.innerHTML=m==='motus'?drawMotus():m==='ana'?drawAna():m==='pet'?drawPet():m==='cache'?drawCache():drawCroise();
+  const kb=$('kb');kb.hidden=m==='ana'||m==='cache';if(kb.hidden)return;
+  const best=m==='motus'?motusKeys():m==='pet'?Object.fromEntries(G.tried.map(l=>[l,G.w.includes(l)?'c':'a'])):{};
+  kb.innerHTML=KB.map(r=>`<div class="kr">${[...r].map(k=>`<button class="k${k==='⌫'?' w':''}${best[k]?' '+best[k]:''}" data-k="${k}" aria-label="${k==='⌫'?'Effacer':k}">${k}</button>`).join('')}</div>`).join('')}
+function dims(){const m=G.mode;
+  if(m==='motus')return {c:G.w.length,r:G.max,x:0,g:8,mx:74};
+  if(m==='ana')return {c:G.w.length,r:2,x:40,g:8,mx:64};
+  if(m==='pet')return {c:G.w.length,r:1,x:210,g:8,mx:60};
+  if(m==='cache')return {c:G.n,r:G.n,x:120,g:4,mx:46};
+  return {c:G.cw.w,r:G.cw.h,x:110,g:4,mx:52}}
+function fit(){if(!G||$('game').hidden)return;const b=$('board'),d=dims();
+  const t=Math.floor(Math.min(d.mx,(b.clientWidth-24-d.g*(d.c-1))/d.c,(b.clientHeight-16-d.x-d.g*(d.r-1))/d.r));
+  b.style.setProperty('--t',Math.max(22,t)+'px');b.style.setProperty('--g',d.g+'px')}
+const fitObs=new ResizeObserver(fit);fitObs.observe($('board'));
+function press(k){
+  if(!G||G.over||G.lock||!$('pop').hidden)return;
+  if(G.mode==='motus')pressMotus(k);else if(G.mode==='pet')pressPet(k);else if(G.mode==='croise')pressCroise(k)}
+$('board').addEventListener('click',e=>{if(!G||G.over||!$('pop').hidden)return;
+  if(G.mode==='motus'){const t=e.target.closest('.tile.live');if(t&&!G.lock){G.pos=+t.dataset.c;draw()}}
+  else if(G.mode==='ana'){const t=e.target.closest('[data-p],[data-s]');if(t)anaClick(t)}
+  else if(G.mode==='croise'){const t=e.target.closest('.cw');if(t&&!G.lock)cwClick(+t.dataset.i)}});
+const cellAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest('#wsg .ws');return c?+c.dataset.i:null};
+$('board').addEventListener('pointerdown',e=>{if(!G||G.mode!=='cache'||G.over||!$('pop').hidden)return;const i=cellAt(e);if(i===null)return;e.preventDefault();G.a=i;G.sel=[i];markSel()});
+$('board').addEventListener('pointermove',e=>{if(!G||G.mode!=='cache'||G.a==null)return;const i=cellAt(e);if(i===null)return;const l=lineCells(G.a,i);if(l){G.sel=l;markSel()}});
+addEventListener('pointerup',()=>{if(G&&G.mode==='cache'&&G.a!=null)cacheEnd()});
+addEventListener('pointercancel',()=>{if(G&&G.mode==='cache'){G.a=null;G.sel=[];markSel()}});
+function unlockAudio(){try{if(!au){const A=window.AudioContext||window.webkitAudioContext;if(A)au=new A()}if(au&&au.state==='suspended')au.resume()}catch(e){}}
+$('kb').addEventListener('click',e=>{unlockAudio();const b=e.target.closest('.k');if(b)press(b.dataset.k)});
+$('board').addEventListener('pointerdown',unlockAudio);
+document.addEventListener('keydown',e=>{if(!G||$('game').hidden||e.ctrlKey||e.metaKey||e.altKey)return;unlockAudio();
+  if(e.key==='Backspace')press('⌫');else{const k=norm(e.key);if(/^[A-Z]$/.test(k))press(k)}});
+
+/* ---------- Récompenses ---------- */
+function bowl(){try{if(!au)return;const t=au.currentTime,m=au.createGain();m.gain.value=.22;m.connect(au.destination);
+  [[196,1],[197.6,.7],[529,.4],[531,.3],[1002,.15]].forEach(([f,v])=>{const o=au.createOscillator(),g=au.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+5);o.connect(g).connect(m);o.start(t);o.stop(t+5.1)})}catch(e){}}
+function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='fr-FR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function petals(){const fx=$('fx'),cols=['#f7b6c8','#f4a3b5','#ffd3c2','#fbe3ea','#f2c6dd'];
+  for(let i=0;i<28;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-duration:${2.6+Math.random()*2.4}s;animation-delay:${Math.random()*.8}s;--x:${(Math.random()*120-60)|0}px`;fx.appendChild(p);setTimeout(()=>p.remove(),6000)}}
+function celebrate(){if(hasO('son'))bowl();if(hasO('pet'))petals();if(hasO('voix')&&G.d)speak(G.d)}
+
+function score(){const m=G.mode,e=G.err;if(m==='motus'){const t=G.rows.length,mx=G.max;return t<=Math.ceil(mx/2)?3:t<mx?2:1}
+  if(m==='pet'){const l=7-G.pet;return l<=1?3:l<=3?2:1}if(m==='ana')return e===0?3:e===1?2:1;if(m==='cache')return e<=2?3:e<=5?2:1;return e===0?3:e<=2?2:1}
+function finish(win,why){
+  clearInterval(tick);G.over=true;
+  if(G.test){const tb='<button class="btn" data-a="retry">Rejouer</button><button class="lnk" data-a="test">Mode test</button>';
+    if(win){celebrate();dialog(`${G.d?`<div class="word">${G.d}</div>`:'<h3>Tout est trouvé</h3>'}<div class="cks">${CK(score())}</div><p>Mode test : rien n\'est enregistré.</p><div class="btns">${tb}</div>`)}
+    else dialog(`<h3>${why}</h3><p>Le mot était</p><div class="word">${G.d}</div><div class="btns">${tb}</div>`);return}
+  const back=G.daily?'<button class="lnk" data-a="home">Accueil</button>':'<button class="lnk" data-a="map">La Voie</button>';
+  if(!win){dialog(`<h3>${why}</h3><p>Le mot était</p><div class="word">${G.d}</div><div class="btns"><button class="btn" data-a="retry">Recommencer</button>${back}</div>`);return}
+  const s=score();let best;
+  if(G.daily){const k=today();P.d[k]=Math.max(P.d[k]||0,s);best=P.d[k]}
+  else{P.s[G.g]=Math.max(P.s[G.g]||0,s);best=P.s[G.g]}
+  bump();save();celebrate();
+  const aw=newAwake();
+  let next='';
+  if(!G.daily&&G.g+1<TOTAL){const endCh=G.i===N-1;next=`<button class="btn" data-a="next">${endCh?CH[G.ci+1][0]+' ›':'Suivant'}</button>`}
+  dialog(`${G.d?`<div class="word">${G.d}</div>`:'<h3>Tout est trouvé</h3>'}<div class="cks">${CK(best)}</div>${best>s?'<p>Ton record reste acquis.</p>':''}${aw}<div class="btns">${next}${back}</div>`)}
+function dialog(h){$('popc').innerHTML=h.replace('<svg','<svg class="ic"');$('pop').hidden=false}
+function hide(){$('pop').hidden=true}
+$('pop').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='go')go();
+  else if(a==='next'){hide();start(G.g+1)}
+  else if(a==='test'){hide();toTest()}
+  else if(a==='retry'&&G.test){hide();G.daily?startDaily(1):start(G.g,1)}
+  else if(a==='retry'){hide();if(G.daily){const cur=G.d;let d=cur;while(d===cur)d=DAILY[Math.floor(Math.random()*DAILY.length)];P.dw={date:today(),d};save();startDaily()}else{swapStage(G.g);start(G.g)}}
+  else if(a==='map'){hide();toMap()}
+  else if(a==='home'){hide();toHome()}
+  else if(a==='close'){hide();toHome()}
+  else if(a==='gift'){const i=+b.dataset.i,g=GIFTS[i];P.gift={last:today(),n:i};if(g.n)P.bonus+=g.n;if(g.c)P.candles+=g.c;save();
+    const aw=newAwake();if(aw)dialog(`${aw}<div class="btns"><button class="btn" data-a="close">Merveilleux</button></div>`);else{hide();toHome()}}
+});
+$('back').addEventListener('click',()=>{G&&G.test?toTest():G&&G.daily?toHome():toMap()});
+$('cont').addEventListener('click',()=>{const c=curIdx();if(c<TOTAL)start(c);else toMap()});
+$('daily').addEventListener('click',()=>startDaily());
+$('voie').addEventListener('click',toMap);
+let TC=0;
+const TG=[['motus','Mot mystère',0],['vitesse','Vitesse',4],['brume','Brume',9],['sommet','Sommet',29],['ana','Anagramme',1],['pet','Pétales',3],['cache','Mots cachés',5],['croise','Mots croisés',8],['croise','Mots croisés II',23],['daily','Mot du jour',-1]];
+function renderTst(){
+  let h=`<div class="top"><button class="mb" data-a="home" aria-label="Accueil">${BACK}</button><h1>Mode test</h1></div>
+  <div class="tchips scroll">${CH.map((c,i)=>`<button class="tc${i===TC?' on':''}" data-c="${i}" style="--a:${c[1]}">${c[0]}</button>`).join('')}</div>
+  <div class="tgrid">${TG.map(([k,n,i])=>`<button class="tgb" data-t="${i}" style="--a:${CH[TC][1]}"><span>${k==='daily'?IC.gift.replace('<svg','<svg class="x"'):(IC[k]||MI[k]?.ic||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="5" height="5" rx="1"/><rect x="9.5" y="8" width="5" height="5" rx="1"/><rect x="16" y="8" width="5" height="5" rx="1"/></svg>')}</span>${n}</button>`).join('')}</div>
+  <p class="tnote">Les parties de test ne donnent ni points ni flamme.</p>`;
+  $('tst').innerHTML=h}
+function toTest(){clearInterval(tick);G=null;document.documentElement.style.setProperty('--a','#7a62d8');show('tst');renderTst()}
+$('tst').addEventListener('click',e=>{if(e.target.closest('[data-a=home]')){toHome();return}
+  const c=e.target.closest('.tc');if(c){TC=+c.dataset.c;renderTst();return}
+  const t=e.target.closest('.tgb');if(t){const i=+t.dataset.t;if(i<0)startDaily(1);else start(TC*N+i,1)}});
+$('tstb').addEventListener('click',toTest);
+$('chakra').addEventListener('click',toChk);
+if(!Object.keys(PL).length&&!GRP){for(const n of ['Edwina','Fabrice']){PL[newId()]=freshP(n,0)}storePL()}
+if(ACT&&PL[ACT]){setPlayer(ACT);toHome()}else toWho();
+if(GRP)setTimeout(syncNow,600);
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

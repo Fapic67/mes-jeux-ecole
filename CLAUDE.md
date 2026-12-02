@@ -91,6 +91,11 @@ Paramètres → 📱 Application → 💾 Sauvegarde (rangée dans Application �
 - Compiler : voir `android-natif/README.md`.
 - APK publié (public, à la demande de l'utilisateur) : `telechargement/mes-jeux-ecole.apk` → https://fapic67.github.io/mes-jeux-ecole/telechargement/mes-jeux-ecole.apk (exception dans `.gitignore`). À remplacer à chaque nouvelle version de l'APK.
 
+## 🪷 Haïku (`haiku/`, appli séparée, à la demande de l'utilisateur)
+- Jeu de mots zen (pour Edwina et Fabrice) repris du dépôt privé `Fapic67/haiku-jeu` (branche `pwa-mobile`), hébergé ici : https://fapic67.github.io/mes-jeux-ecole/haiku/ . **Appli indépendante de Ludea** (pas de lien depuis l'accueil de Ludea) : son propre `manifest.webmanifest` (installable à part, icône du lotus), son propre `sw.js` (cache `haiku-vN`, **changer `VERSION` à chaque mise à jour**), clés localStorage préfixées `hk_`. Détails dans `haiku/README.md`.
+- Le `sw.js` de Ludea ignore `/haiku/` et ne supprime que ses caches `jeux-ecole-*`.
+- Joueurs (« Qui joue ? ») et groupe synchronisé par le même projet Firebase que la Famille de Ludea (`families/HK…/devices/{uid}`, code de groupe préfixé `HK`).
+
 ## Mise à jour
 - `sw.js` installe les fichiers avec `cache:"reload"` (sinon le cache HTTP de GitHub Pages, `max-age=600`, pouvait mélanger nouvel `index.html` et ancien `sync.js` pendant 10 min). La restauration automatique de l'APK (`FRESH`) est ignorée si `sync_join` est posé.
 Paramètres → carte « Application » : affiche la version en cache (`jeux-ecole-vXX`) et un bouton « Mettre à jour maintenant » qui vérifie la connexion (fetch `sw.js` no-store), supprime les caches, désinscrit le service worker puis recharge. Le localStorage (étoiles, réglages) est conservé.
