@@ -1,0 +1,11 @@
+{
+  "appId": "io.github.fapic67.haiku",
+  "appName": "Haïku",
+  "webDir": "www",
+  "server": {
+    "url": "https://fapic67.github.io/mes-jeux-ecole/haiku/",
+    "androidScheme": "https",
+    "allowNavigation": ["fapic67.github.io"]
+  },
+  "android": { "allowMixedContent": false }
+}

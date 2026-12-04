@@ -836,7 +836,8 @@ document.addEventListener('keydown',e=>{if(!G||$('game').hidden||e.ctrlKey||e.me
 function bowl(){try{if(!au)return;const t=au.currentTime,m=au.createGain();m.gain.value=.22;m.connect(au.destination);
   [[196,1],[197.6,.7],[529,.4],[531,.3],[1002,.15]].forEach(([f,v])=>{const o=au.createOscillator(),g=au.createGain();o.type='sine';o.frequency.value=f;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+5);o.connect(g).connect(m);o.start(t);o.stop(t+5.1)})}catch(e){}}
-function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='fr-FR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const CAP=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor.Plugins:null;
+function speak(w){if(CAP&&CAP.TextToSpeech){CAP.TextToSpeech.stop().catch(()=>{}).then(()=>CAP.TextToSpeech.speak({text:w,lang:'fr-FR',rate:.85})).catch(()=>{});return}try{const u=new SpeechSynthesisUtterance(w);u.lang='fr-FR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function petals(){const fx=$('fx'),cols=['#f7b6c8','#f4a3b5','#ffd3c2','#fbe3ea','#f2c6dd'];
   for(let i=0;i<28;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-duration:${2.6+Math.random()*2.4}s;animation-delay:${Math.random()*.8}s;--x:${(Math.random()*120-60)|0}px`;fx.appendChild(p);setTimeout(()=>p.remove(),6000)}}
 function celebrate(){if(hasO('son'))bowl();if(hasO('pet'))petals();if(hasO('voix')&&G.d)speak(G.d)}
@@ -893,6 +894,13 @@ $('chakra').addEventListener('click',toChk);
 if(!Object.keys(PL).length&&!GRP){for(const n of ['Edwina','Fabrice']){PL[newId()]=freshP(n,0)}storePL()}
 if(ACT&&PL[ACT]){setPlayer(ACT);toHome()}else toWho();
 if(GRP)setTimeout(syncNow,600);
+// appli Android : bouton retour = retour dans le jeu ; depuis l'accueil ou « Qui joue ? », l'appli passe en arrière-plan
+if(CAP&&CAP.App)CAP.App.addListener('backButton',()=>{
+  if(!$('pop').hidden){hide();return}
+  if(!$('game').hidden){$('back').click();return}
+  if(!$('map').hidden||!$('chk').hidden||!$('tst').hidden){toHome();return}
+  if(!$('home').hidden){CAP.App.minimizeApp().catch(()=>CAP.App.exitApp());return}
+  CAP.App.minimizeApp().catch(()=>CAP.App.exitApp())});
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
