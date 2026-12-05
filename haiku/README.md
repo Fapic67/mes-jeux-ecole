@@ -4,7 +4,7 @@ Ce dossier contient la version actuelle du jeu, publiée comme page sur claude.a
 
 ## Contenu
 - `index.html` : tout le jeu (HTML, CSS et JavaScript dans un seul fichier).
-- `bg/` : images de fond des contrées (zen, éléments, saisons).
+- `bg/` : images de fond des contrées (zen, éléments, saisons, jardin, océan, cosmos ; 900 × 1599, JPEG) : 4ᵉ élément de la ligne du chapitre dans `CH`, aussi proposées comme fond d'accueil.
 - `icon.svg`, `icon-180.png` : icône du lotus.
 
 ## Ce que fait le jeu
