@@ -59,7 +59,10 @@ button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 .node{position:absolute;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:17px;color:var(--ink2);padding:0}
 .node.sp{border-radius:18px;width:58px;height:58px}
 .node svg{width:26px;height:26px}
-.node.done{background:color-mix(in srgb,var(--a) 78%,transparent);color:#fff}
+.node.done{background:color-mix(in srgb,var(--a) 78%,transparent);color:#fff;transition:background .4s,box-shadow .4s}
+.node.s1{background:color-mix(in srgb,var(--a) 34%,transparent);color:color-mix(in srgb,var(--a) 70%,#000);border-color:color-mix(in srgb,var(--a) 45%,transparent)}
+.node.s2{background:color-mix(in srgb,var(--a) 64%,transparent)}
+.node.s3{background:var(--a);border-color:color-mix(in srgb,var(--a) 60%,#fff);box-shadow:var(--gsh),0 0 14px 2px color-mix(in srgb,var(--a) 55%,transparent)}
 .node.cur{color:var(--a);background:var(--gl2);border:2.5px solid var(--a);box-shadow:var(--gsh),0 0 0 8px color-mix(in srgb,var(--a) 18%,transparent);animation:pulse 2.2s ease-in-out infinite}
 .node.lock{cursor:default;opacity:.55}
 .node .st{position:absolute;top:100%;margin-top:3px;font-size:11px;letter-spacing:1px;color:var(--a);white-space:nowrap}
@@ -628,7 +631,7 @@ function renderMap(){
       const seg=`M${x0} ${y0}C${x0} ${y0+50} ${x1} ${y1-50} ${x1} ${y1}`;if(isDone(base+i))pd+=seg;else pt+=seg}
     h+=`<section class="chap${locked?' locked':''}" style="--a:${c[1]}"><header>${hf===0&&c[3]?`<div class="ban" style="background-image:url(bg/${c[3]}.jpg)"><h2>${c[0]} <span class="rom">I</span></h2></div>`:`<h2>${c[0]} <span class="rom">${hf?'II':'I'}</span></h2>`}</header>
     <div class="trail" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path class="pt" d="${pt}"/><path class="pd" d="${pd}"/></svg>`;
-    pt2.forEach(([x,y],j)=>{const i=hf*15+j,g=base+j,sp=spOf(i),st=isDone(g)?'done':g===cur?'cur':'lock';
+    pt2.forEach(([x,y],j)=>{const i=hf*15+j,g=base+j,sp=spOf(i),st=isDone(g)?'done s'+Math.min(3,P.s[g]):g===cur?'cur':'lock';
       h+=`<button class="node ${st}${sp?' sp':''}" style="left:${x}%;top:${y}px" data-g="${g}" aria-label="${c[0]} étape ${i+1}">${sp?IC[sp]:MI[modeOf(i)]?MI[modeOf(i)].ic:i+1}${isDone(g)?`<span class="st">${CK(P.s[g])}</span>`:''}</button>`});
     const here={};for(const id in RACE){const c=RACE[id].cur;if(c>=base&&c<base+H15)(here[c]=here[c]||[]).push(id)}
     for(const c in here)here[c].forEach((id,k)=>{const [x,y]=pt2[c-base];h+=`<img class="pav" data-u="${esc(id)}" alt="" style="left:calc(${x}% + ${34+k*26}px);top:${y-22}px">`});
