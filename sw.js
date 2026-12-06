@@ -220,6 +220,7 @@ var FILES = [
   "jeux/img/de/Panda.webp",
   "jeux/img/de/Papa.webp",
   "jeux/img/de/Papagei.webp",
+  "jeux/img/de/Papaya.webp",
   "jeux/img/de/Pause.webp",
   "jeux/img/de/Pfannkuchen.webp",
   "jeux/img/de/Pfeife.webp",
