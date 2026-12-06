@@ -282,6 +282,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 .rom{font-weight:400;opacity:.75;font-size:.8em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Qui joue ? */
+[hidden]{display:none!important}
 #who{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 18px 30px}
 .ww{width:min(440px,100%);text-align:center}.ww .logo{width:76px;height:76px}.ww h1{font-size:40px;margin:8px 0 18px}
 .wl{display:grid;gap:12px}
@@ -340,7 +341,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=18;
+const APPV=19;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -643,7 +644,7 @@ function giftDialog(){
 /* ---------- Carte ---------- */
 function renderMap(){
   RACE=race();const cur=curIdx();
-  let h=`<div class="top"><button class="mb" data-a="home" aria-label="Accueil">${BACK}</button><h1>La Voie</h1><span class="sc"><i class="orb"></i>${pts()}</span></div>`+raceHTML();
+  let h=`<div class="top"><button class="mb" data-a="home" aria-label="Accueil">${BACK}</button><h1>La Voie</h1><span class="sc"><i class="orb"></i>${pts()}</span></div>`;
   CH.forEach((c,ci)=>{for(let hf=0;hf<2;hf++){
     const base=ci*N+hf*15,locked=base>cur,H15=15;
     const pt2=Array.from({length:H15},(_,i)=>[50+28*Math.sin(i*.9+ci*1.7+hf*2.3),50+i*100]);
