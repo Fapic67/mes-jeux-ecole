@@ -39,4 +39,4 @@ En faire une vraie application mobile installable (PWA, ou APK Android via Capac
 Une piste possible : un petit backend (Firebase ou Supabase par exemple) qui remplace `claude.use("user")` et `claude.use("db")`, avec le même modèle de données.
 
 ## Version
-À chaque modification, augmenter le même nombre dans `APPV` (`index.html`), `VERSION` (`sw.js`, `haiku-vN`) et `version.json`. L'appli affiche un bandeau « Nouvelle version vN · Mettre à jour » quand `version.json` est plus récent ; le bouton « Mettre à jour · vN » du profil force la mise à jour.
+À chaque modification, augmenter le même nombre dans `APPV` (`index.html`), `VERSION` (`sw.js`, `haiku-vN`) et `version.json`. Au lancement, l'appli se met à jour toute seule si `version.json` est plus récent (une tentative par version et par 5 min) ; sinon elle affiche un bandeau « Nouvelle version vN · Mettre à jour » quand `version.json` est plus récent ; le bouton « Mettre à jour · vN » du profil force la mise à jour.
