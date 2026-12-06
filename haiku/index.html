@@ -308,7 +308,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
       <button class="btn big" id="cont">Continuer</button>
       <button class="btn alt big" id="daily">Mot du jour</button>
       <div class="two"><button class="btn alt big" id="voie">La Voie</button><button class="btn alt big" id="chakra">Chakras</button></div>
-      <button class="lnk tl" id="tstb">Mode test</button>
+      <button class="lnk tl" id="updh">Mettre à jour · v<span class="apv"></span></button>
     </div>
   </div>
 </section>
@@ -332,7 +332,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=8;
+const APPV=9;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -550,7 +550,6 @@ function renderWho(){RACE=race();
 function meDialog(){dialog(`<img class="bigav" src="${phOf(P)}" alt=""><h3>${esc(P.name||'')}</h3><div class="btns">
   <button class="btn" data-a="who">Changer de joueur</button><button class="btn alt" data-a="photo">Changer ma photo</button>
   <button class="btn alt" data-a="ren">Changer mon nom</button><button class="btn alt" data-a="grp">Groupe</button>
-  <button class="btn alt" data-a="upd">Mettre à jour · v${APPV}</button>
   <button class="lnk" data-a="delq">Supprimer ce joueur</button><button class="lnk" data-a="hide">Fermer</button></div>`)}
 function nameDialog(ren){dialog(`<h3>${ren?'Ton nom':'Nouveau joueur'}</h3><input class="inp" id="nm" maxlength="24" autocomplete="off" value="${ren?esc(P.name||''):''}" placeholder="Prénom"><div class="btns"><button class="btn" data-a="${ren?'renok':'newok'}">${ren?'Valider':'Créer'}</button><button class="lnk" data-a="${ren?'me':'hide'}">Annuler</button></div>`);
   setTimeout(()=>$('nm').focus(),50)}
@@ -906,7 +905,7 @@ function toTest(){clearInterval(tick);G=null;document.documentElement.style.setP
 $('tst').addEventListener('click',e=>{if(e.target.closest('[data-a=home]')){toHome();return}
   const c=e.target.closest('.tc');if(c){TC=+c.dataset.c;renderTst();return}
   const t=e.target.closest('.tgb');if(t){const i=+t.dataset.t;if(i<0)startDaily(1);else start(TC*N+i,1)}});
-$('tstb').addEventListener('click',toTest);
+$('updh').addEventListener('click',()=>doUpdate());document.querySelectorAll('.apv').forEach(x=>x.textContent=APPV);
 $('chakra').addEventListener('click',toChk);
 if(!Object.keys(PL).length&&!GRP){for(const n of ['Edwina','Fabrice']){PL[newId()]=freshP(n,0)}storePL()}
 if(ACT&&PL[ACT]){setPlayer(ACT);toHome()}else toWho();
@@ -927,7 +926,7 @@ function checkUpd(auto){if(location.protocol==='file:')return;fetch('version.jso
   if(auto&&!(t.v===j.v&&Date.now()-t.at<3e5)){localStorage.setItem('hk_updtry',JSON.stringify({v:j.v,at:Date.now()}));doUpdate();return}
   if(!b){b=document.createElement('button');b.id='updb';b.onclick=doUpdate;document.body.appendChild(b)}
   b.textContent=`Nouvelle version v${j.v} · Mettre à jour`;b.hidden=false}).catch(()=>{})}
-async function doUpdate(){const b=$('updb');if(b)b.textContent='Mise à jour…';
+async function doUpdate(){const b=$('updb');if(b)b.textContent='Mise à jour…';$('updh').textContent='Mise à jour…';
   try{await fetch('version.json?t='+Date.now(),{cache:'no-store'})}catch(e){if(b)b.textContent='Pas de connexion';else dialog('<h3>Pas de connexion</h3><p>La mise à jour demande internet.</p><div class="btns"><button class="btn" data-a="hide">OK</button></div>');return}
   try{for(const k of await caches.keys())if(k.startsWith('haiku-'))await caches.delete(k)}catch(e){}
   try{for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope.indexOf('/haiku/')>=0)await r.unregister()}catch(e){}
