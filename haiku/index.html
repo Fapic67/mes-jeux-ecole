@@ -284,6 +284,10 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Qui joue ? */
 [hidden]{display:none!important}
+.crop{position:relative;width:260px;height:260px;margin:6px auto 0;overflow:hidden;border-radius:20px;background:#000;touch-action:none;cursor:grab}
+.crop img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.crop i{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 400px rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.9);pointer-events:none}
+.zr{width:260px;margin:16px auto 4px;display:block;accent-color:var(--a)}
 #who{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 18px 30px}
 .ww{width:min(440px,100%);text-align:center}.ww .logo{width:76px;height:76px}.ww h1{font-size:40px;margin:8px 0 18px}
 .wl{display:grid;gap:12px}
@@ -342,7 +346,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=21;
+const APPV=22;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -579,6 +583,8 @@ $('pop').addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
   else if(a==='me')meDialog();
   else if(a==='who')toWho();
   else if(a==='photo'){hide();$('phin').click()}
+  else if(a==='phok')cropSave();
+  else if(a==='phno')cropEnd();
   else if(a==='ren')nameDialog(1);
   else if(a==='renok'||a==='newok'){const n=$('nm').value.trim().replace(/\s+/g,' ');if(!n){$('nm').focus();return}
     if(a==='renok'){P.name=n;localStorage.setItem('hk_me',n.trim().toLowerCase());save();meDialog();renderHome()}else{const id=newId();PL[id]=freshP(n);storePL();setPlayer(id);cloudPush(1);hide();toHome()}}
@@ -631,11 +637,34 @@ function renderHome(){
 $('meb').addEventListener('click',meDialog);
 $('phin').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   const url=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{const S=192,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(im.naturalWidth,im.naturalHeight);
-    x.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);
-    let d=c.toDataURL('image/jpeg',.82);if(!okPh(d))d=c.toDataURL('image/jpeg',.6);if(!okPh(d))return;
-    P.photo=d;save();cloudPush(1);renderHome()};
+  im.onload=()=>cropOpen(im,url);
   im.onerror=()=>URL.revokeObjectURL(url);im.src=url});
+/* cadrage de la photo : glisser pour placer, pincer ou curseur pour zoomer */
+let CR=null;const CD=260;
+function cropOpen(im,url){const w=im.naturalWidth,h=im.naturalHeight;CR={im,url,w,h,b:CD/Math.min(w,h),z:1,x:0,y:0};
+  dialog(`<h3>Cadre ta photo</h3><div class="crop" id="crop"><img src="${url}" alt="" draggable="false"><i></i></div>
+  <input type="range" class="zr" id="zr" min="1" max="4" step="0.01" value="1" aria-label="Zoom">
+  <div class="btns"><button class="btn" data-a="phok">Valider</button><button class="lnk" data-a="phno">Annuler</button></div>`);
+  const st=$('crop'),pts=new Map();let last=null;
+  st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=null});
+  st.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===1){CR.x+=e.clientX-o[0];CR.y+=e.clientY-o[1]}
+    else{const [a,c]=[...pts.values()],d=Math.hypot(a[0]-c[0],a[1]-c[1]);if(last)cropZoom(CR.z*d/last);last=d}
+    cropDraw()});
+  const up=e=>{pts.delete(e.pointerId);last=null};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  st.addEventListener('wheel',e=>{e.preventDefault();cropZoom(CR.z*(e.deltaY<0?1.1:.9));cropDraw()},{passive:false});
+  $('zr').addEventListener('input',e=>{cropZoom(+e.target.value);cropDraw()});cropDraw()}
+function cropZoom(z){const n=Math.min(4,Math.max(1,z)),k=n/CR.z;CR.x*=k;CR.y*=k;CR.z=n;const r=$('zr');if(r)r.value=n}
+function cropDraw(){const c=CR,W=c.w*c.b*c.z,H=c.h*c.b*c.z,mx=(W-CD)/2,my=(H-CD)/2;
+  c.x=Math.min(mx,Math.max(-mx,c.x));c.y=Math.min(my,Math.max(-my,c.y));
+  const im=document.querySelector('#crop img');if(!im)return;im.style.width=W+'px';im.style.height=H+'px';
+  im.style.left=(CD/2-W/2+c.x)+'px';im.style.top=(CD/2-H/2+c.y)+'px'}
+function cropSave(){const c=CR,S=192,k=c.b*c.z,cv=document.createElement('canvas');cv.width=cv.height=S;
+  const W=c.w*k,H=c.h*k,sx=(W/2-CD/2-c.x)/k,sy=(H/2-CD/2-c.y)/k;
+  cv.getContext('2d').drawImage(c.im,sx,sy,CD/k,CD/k,0,0,S,S);cropEnd();
+  let d=cv.toDataURL('image/jpeg',.82);if(!okPh(d))d=cv.toDataURL('image/jpeg',.6);if(!okPh(d))return;
+  P.photo=d;save();cloudPush(1);renderHome()}
+function cropEnd(){if(CR)URL.revokeObjectURL(CR.url);CR=null;hide()}
 function giftDialog(){
   const idx=dn(P.gift.last)===dn(today())-1?(P.gift.n+1)%7:0,g=GIFTS[idx];
   const th=g.th?`<p class="th">« ${THOUGHTS[dn(today())%THOUGHTS.length]} »</p>`:'';
