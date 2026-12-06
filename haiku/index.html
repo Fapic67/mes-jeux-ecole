@@ -335,7 +335,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=11;
+const APPV=12;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -456,7 +456,9 @@ const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 const pts=()=>sum(P.s)+sum(P.d)+P.bonus;
 const awake=()=>CHK.filter(c=>pts()>=c.at).length;
 const CK=n=>`<span class="ck">${[0,1,2].map(i=>`<i${i<n?' class="on"':''}></i>`).join('')}</span>`;
-const wordFor=g=>{const ci=Math.floor(g/N),e=W[ci][g%N];if(P.v&&P.v[g]){const d=P.v[g];return {d,w:norm(d)}}return e};
+// mot d'une étape : tiré au hasard pour chaque joueur (graine = joueur + étape, donc stable et identique sur tous ses téléphones), même longueur que le mot prévu
+const wordFor=g=>{const ci=Math.floor(g/N),e=W[ci][g%N];if(P.v&&P.v[g]){const d=P.v[g];return {d,w:norm(d)}}
+  if(!ACT)return e;const all=[e.d,...(REST[e.w.length]||[])];const d=all[(hash(ACT+':'+g)>>>0)%all.length];return {d,w:norm(d),i:e.i}};
 function swapStage(g){const ci=Math.floor(g/N),main=W[ci][g%N].d,cur=wordFor(g).d,L=norm(main).length;
   const all=[main,...(REST[L]||[])];let t=(P.t[g]||[]).concat(cur);
   let c=all.filter(x=>!t.includes(x));if(!c.length){t=[cur];c=all.filter(x=>x!==cur)}
