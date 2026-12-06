@@ -271,9 +271,6 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 .rav{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--dim);flex:none}
 .rx{flex:1;display:grid;line-height:1.25}.rx b{font-size:17px}.rx span{font-size:14px;color:var(--ink2)}
 .pav{position:absolute;width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.2);object-fit:cover;background:var(--dim);z-index:2;cursor:pointer}
-.pavtip{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 10px));display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:18px;white-space:nowrap;font-size:16px;font-weight:600;color:var(--ink);background:var(--gl2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb);box-shadow:var(--gsh);animation:tipin .18s ease-out}
-.pavtip .sc{display:inline-flex;align-items:center;gap:6px}
-@keyframes tipin{from{opacity:0;transform:translate(-50%,calc(-100% - 4px))}}
 #timer{height:16px;margin:14px 16px 4px;padding:3px;border-radius:12px;overflow:visible;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.7);box-shadow:0 0 14px rgba(255,255,255,.55),inset 0 1px 2px rgba(0,0,0,.12)}
 #timer i{position:relative;height:100%;border-radius:8px;background:linear-gradient(90deg,#ffb020,#ff7a3d 55%,#ff4f8b);box-shadow:0 0 12px rgba(255,255,255,.9),0 0 22px rgba(255,140,60,.7);transition:width .1s linear}
 #timer i::after{content:'';position:absolute;right:-11px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,rgba(255,255,255,.85) 45%,rgba(255,230,180,0) 72%);box-shadow:0 0 16px 6px rgba(255,255,255,.85),0 0 30px 10px rgba(255,190,90,.55);animation:orbp 1.1s ease-in-out infinite}
@@ -284,6 +281,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Qui joue ? */
 [hidden]{display:none!important}
+.pvp{display:flex;align-items:center;justify-content:center;gap:10px;font-size:30px;font-weight:600;margin:4px 0 2px}.pvp .orb{width:26px;height:26px}
 .crop{position:relative;width:260px;height:260px;margin:6px auto 0;overflow:hidden;border-radius:20px;background:#000;touch-action:none;cursor:grab}
 .crop img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .crop i{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 400px rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.9);pointer-events:none}
@@ -346,7 +344,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=22;
+const APPV=23;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -691,10 +689,8 @@ function renderMap(){
   $('map').innerHTML=h+'<div class="foot"></div>';fillProfiles($('map'));
 }
 $('map').addEventListener('click',e=>{if(e.target.closest('[data-a=home]')){toHome();return}
-  document.querySelectorAll('.pavtip').forEach(x=>x.remove());
-  const av=e.target.closest('.pav');if(av){const r=RACE[av.dataset.u];if(!r)return;const t=document.createElement('div');t.className='pavtip';
-    t.innerHTML=`<b>${esc(r.name)}</b><span class="sc"><i class="orb"></i>${r.pts}</span>`;t.style.left=(av.offsetLeft+av.offsetWidth/2)+'px';t.style.top=av.offsetTop+'px';
-    av.parentNode.appendChild(t);{const W=av.parentNode.clientWidth,w=t.offsetWidth,c=parseFloat(t.style.left);t.style.left=Math.min(Math.max(c,w/2+6),W-w/2-6)+'px'}setTimeout(()=>t.remove(),3000);return}const b=e.target.closest('.node');if(!b||b.classList.contains('lock'))return;start(+b.dataset.g)});
+    const av=e.target.closest('.pav');if(av){const r=RACE[av.dataset.u];if(!r)return;
+    dialog(`<img class="bigav" src="${phOf(PL[av.dataset.u])}" alt=""><h3>${esc(r.name)}</h3><div class="pvp"><i class="orb"></i>${r.pts}</div><div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`);return}const b=e.target.closest('.node');if(!b||b.classList.contains('lock'))return;start(+b.dataset.g)});
 function toMap(){clearInterval(tick);G=null;document.documentElement.style.removeProperty('--a');show('map');renderMap();
   const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'})}
 
