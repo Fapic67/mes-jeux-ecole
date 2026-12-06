@@ -281,6 +281,8 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Qui joue ? */
 [hidden]{display:none!important}
+#flame{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-left:6px}
+.flx{width:44px;height:58px;margin:0 auto;filter:drop-shadow(0 0 10px rgba(143,108,242,.6))}
 .pvp{display:flex;align-items:center;justify-content:center;gap:10px;font-size:30px;font-weight:600;margin:4px 0 2px}.pvp .orb{width:26px;height:26px}
 .crop{position:relative;width:260px;height:260px;margin:6px auto 0;overflow:hidden;border-radius:20px;background:#000;touch-action:none;cursor:grab}
 .crop img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
@@ -310,7 +312,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 <section id="home">
   <div class="sky" id="sky"></div>
   <div class="hbar">
-    <div class="pill" id="flame" aria-label="Flamme de constance"></div>
+    <button class="pill" id="flame" aria-label="Flamme de constance"></button>
     <button class="meb" id="meb" aria-label="Mon profil"><img class="meav" id="meav" alt=""></button><input type="file" id="phin" accept="image/*" hidden>
     <button class="pill" id="chakra" aria-label="Chakras"><i class="orb"></i><span id="hpts">0</span></button>
   </div>
@@ -344,7 +346,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=23;
+const APPV=24;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -633,6 +635,11 @@ function renderHome(){
   $('meav').src=phOf(P);$('meb').classList.toggle('nop',!okPh(P.photo));
   $('hi').textContent=P.name?'Bonjour '+P.name:''}
 $('meb').addEventListener('click',meDialog);
+$('flame').addEventListener('click',()=>{const f=flameNow(),lit=P.last===today();
+  dialog(`<div class="flx">${IC.flame}</div><h3>Flamme de constance</h3><div class="pvp">${f} jour${f>1?'s':''}</div>
+  <p>Réussis au moins un mot chaque jour, à La Voie ou au Mot du jour, pour la faire grandir.${lit?'':' Elle s\'allume à ta première réussite d\'aujourd\'hui.'}</p>
+  <p>Un jour sans jouer l'éteint, sauf si tu as une bougie de veille : elle la protège ce jour-là.${P.candles?` Tu en as ${P.candles}.`:''}</p>
+  <div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`)});
 $('phin').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   const url=URL.createObjectURL(f),im=new Image();
   im.onload=()=>cropOpen(im,url);
