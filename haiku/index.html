@@ -179,6 +179,9 @@ background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(10,20,40,.35)),url(b
 @keyframes flick{50%{transform:scaleY(1.06) skewX(-2deg)}}
 .cd{display:flex;align-items:center;gap:2px;font-size:15px;opacity:.9;margin-left:4px}.cd svg{width:18px;height:18px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#daily.todo{animation:dblink 1.3s ease-in-out infinite}
+@keyframes dblink{50%{background:rgba(255,255,255,.34);border-color:rgba(255,226,140,.95);box-shadow:var(--gsh),0 0 0 4px rgba(255,226,140,.55),0 0 28px rgba(255,214,110,.85)}}
+@media (prefers-reduced-motion:reduce){#daily.todo{animation:none;box-shadow:var(--gsh),0 0 0 4px rgba(255,236,170,.8)}}
 #daily .ok{display:inline-flex;vertical-align:middle;margin-left:6px}
 .sky{position:absolute;inset:0;pointer-events:none}
 .sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:tw 3.6s ease-in-out infinite}
@@ -332,7 +335,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=10;
+const APPV=11;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -607,6 +610,7 @@ function renderHome(){
   const f=flameNow(),lit=P.last===today();
   $('flame').innerHTML=`<span class="fl${lit?'':' off'}" style="--s:${1+Math.min(f,30)/50}">${IC.flame}</span><b>${f}</b>${P.candles?`<span class="cd">${IC.candle}${P.candles}</span>`:''}`;
   $('cont').textContent=Object.keys(P.s).length?'Continuer':'Commencer';
+  $('daily').classList.toggle('todo',!P.d[today()]);
   $('daily').innerHTML='Mot du jour'+(P.d[today()]?` <span class="ok">${CK(P.d[today()])}</span>`:'');
   const sky=$('sky');sky.innerHTML=hasO('ciel')?Array.from({length:46},(_,i)=>`<i style="left:${(i*37%100)+Math.random()*2}%;top:${(i*53%55)}%;animation-delay:${(i%9)*.4}s;transform:scale(${.5+(i%4)*.25})"></i>`).join(''):'';
   $('meav').src=phOf(P);$('meb').classList.toggle('nop',!okPh(P.photo));
