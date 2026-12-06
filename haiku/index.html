@@ -142,6 +142,8 @@ background:radial-gradient(60% 40% at 15% 8%,color-mix(in srgb,var(--a) 50%,tran
 .card h3{font-size:30px;margin:0}
 .card .word{font-size:40px;margin:0 0 4px;text-transform:capitalize}
 .card .stars{font-size:34px}
+#updb{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translateX(-50%);z-index:60;border:0;border-radius:999px;padding:12px 20px;min-height:48px;font:inherit;font-size:16px;font-weight:600;color:#fff;background:#6a5bd0;box-shadow:0 6px 20px rgba(60,40,140,.4);white-space:nowrap}
+#updb[hidden]{display:none}
 .lnk{border:0;background:none;min-height:48px;color:var(--ink2);font-size:17px}
 #timer{height:10px;margin:10px 12px 0}
 :root{--ok:#2f9e62;--mid:#e3a22b;--no:light-dark(rgba(60,66,72,.62),rgba(0,0,0,.6))}
@@ -330,6 +332,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
+const APPV=7;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -547,6 +550,7 @@ function renderWho(){RACE=race();
 function meDialog(){dialog(`<img class="bigav" src="${phOf(P)}" alt=""><h3>${esc(P.name||'')}</h3><div class="btns">
   <button class="btn" data-a="who">Changer de joueur</button><button class="btn alt" data-a="photo">Changer ma photo</button>
   <button class="btn alt" data-a="ren">Changer mon nom</button><button class="btn alt" data-a="grp">Groupe</button>
+  <button class="btn alt" data-a="upd">Mettre à jour · v${APPV}</button>
   <button class="lnk" data-a="delq">Supprimer ce joueur</button><button class="lnk" data-a="hide">Fermer</button></div>`)}
 function nameDialog(ren){dialog(`<h3>${ren?'Ton nom':'Nouveau joueur'}</h3><input class="inp" id="nm" maxlength="24" autocomplete="off" value="${ren?esc(P.name||''):''}" placeholder="Prénom"><div class="btns"><button class="btn" data-a="${ren?'renok':'newok'}">${ren?'Valider':'Créer'}</button><button class="lnk" data-a="${ren?'me':'hide'}">Annuler</button></div>`);
   setTimeout(()=>$('nm').focus(),50)}
@@ -567,6 +571,7 @@ $('pop').addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
   else if(a==='delq')dialog(`<h3>Supprimer ${esc(P.name||'ce joueur')} ?</h3><p>Sa progression sera effacée${GRP?' sur tous les téléphones du groupe':''}.</p><div class="btns"><button class="btn" data-a="delok">Supprimer</button><button class="lnk" data-a="me">Annuler</button></div>`);
   else if(a==='delok'){DEL[ACT]=Date.now();delete PL[ACT];storePL();ACT='';localStorage.removeItem('hk_act');cloudPush(1);toWho()}
   else if(a==='grp')grpDialog();
+  else if(a==='upd')doUpdate();
   else if(a==='gsync'){$('gst').textContent='Synchronisation…';await syncNow();if($('gst'))$('gst').textContent=grpState()}
   else if(a==='gshare'){const t='Code du groupe Haïku : '+fmtCode(GRP);try{if(navigator.share)await navigator.share({title:'Haïku',text:t});else{await navigator.clipboard.writeText(GRP);$('gst').textContent='Code copié'}}catch(e){}}
   else if(a==='gleave'){grpLeave();grpDialog();if(!$('who').hidden)renderWho()}
@@ -914,6 +919,17 @@ if(CAP&&CAP.App)CAP.App.addListener('backButton',()=>{
   if(!$('home').hidden){CAP.App.minimizeApp().catch(()=>CAP.App.exitApp());return}
   CAP.App.minimizeApp().catch(()=>CAP.App.exitApp())});
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* Version : APPV = version de ce fichier, version.json = dernière version publiée (même nombre que VERSION de sw.js) */
+function checkUpd(){if(location.protocol==='file:')return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  let b=$('updb');if(!(j.v>APPV)){if(b)b.hidden=true;return}
+  if(!b){b=document.createElement('button');b.id='updb';b.onclick=doUpdate;document.body.appendChild(b)}
+  b.textContent=`Nouvelle version v${j.v} · Mettre à jour`;b.hidden=false}).catch(()=>{})}
+async function doUpdate(){const b=$('updb');if(b)b.textContent='Mise à jour…';
+  try{await fetch('version.json?t='+Date.now(),{cache:'no-store'})}catch(e){if(b)b.textContent='Pas de connexion';else dialog('<h3>Pas de connexion</h3><p>La mise à jour demande internet.</p><div class="btns"><button class="btn" data-a="hide">OK</button></div>');return}
+  try{for(const k of await caches.keys())if(k.startsWith('haiku-'))await caches.delete(k)}catch(e){}
+  try{for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope.indexOf('/haiku/')>=0)await r.unregister()}catch(e){}
+  location.replace(location.pathname+'?v='+Date.now())}
+setTimeout(checkUpd,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
 }
 </script>
 </body>
