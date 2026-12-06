@@ -251,6 +251,9 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 .tile.live.kn.sel{border:2.5px solid #fff;box-shadow:var(--gsh),0 0 0 4px color-mix(in srgb,var(--ok) 35%,transparent)}
 .lnk.tl{color:rgba(255,255,255,.85);font-size:15px;min-height:40px;margin-top:-2px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
 #updh{align-self:flex-start;text-align:left;padding-left:4px}
+.hfoot{display:flex;align-items:center;justify-content:space-between;width:100%}
+.musb{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:rgba(255,255,255,.9);filter:drop-shadow(0 1px 6px rgba(0,0,0,.3))}.musb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.musb.off{opacity:.45}.musb.off::after{content:'';position:absolute;width:30px;height:2px;background:currentColor;transform:rotate(-45deg)}.musb{position:relative}
 .tchips{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 12px;max-width:588px;margin:auto;scrollbar-width:none}
 .tc{flex:none;min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--gb);background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);font-size:15px;font-weight:500}
 .tc.on{background:color-mix(in srgb,var(--a) 82%,transparent);color:#fff}
@@ -322,7 +325,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
       <button class="btn big" id="cont">Continuer</button>
       <button class="btn alt big" id="daily">Mot du jour</button>
       <button class="btn alt big" id="voie">La Voie</button>
-      <button class="lnk tl" id="updh">Mettre à jour · v<span class="apv"></span></button>
+      <div class="hfoot"><button class="lnk tl" id="updh">Mettre à jour · v<span class="apv"></span></button><button class="musb" id="musb" aria-label="Couper la musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -346,7 +349,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=24;
+const APPV=25;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -619,7 +622,7 @@ function newAwake(){const a=awake();let h='';
   P.aw=Math.max(P.aw,a);save();return h}
 
 /* ---------- Écrans ---------- */
-function show(id){for(const s of ['who','home','map','chk','tst','game'])$(s).hidden=s!==id;window.scrollTo(0,0)}
+function show(id){for(const s of ['who','home','map','chk','tst','game'])$(s).hidden=s!==id;window.scrollTo(0,0);if(typeof musSync==='function')musSync()}
 function toHome(){clearInterval(tick);G=null;document.documentElement.style.setProperty('--a','#7a62d8');show('home');renderHome();
   if(P.gift.last!==today())setTimeout(giftDialog,350)}
 function renderHome(){
@@ -903,6 +906,43 @@ $('board').addEventListener('pointerdown',unlockAudio);
 document.addEventListener('keydown',e=>{if(!G||$('game').hidden||e.ctrlKey||e.metaKey||e.altKey)return;unlockAudio();
   if(e.key==='Backspace')press('⌫');else{const k=norm(e.key);if(/^[A-Z]$/.test(k))press(k)}});
 
+/* ---------- Musique zen de l'accueil (synthèse WebAudio, rien à télécharger) ---------- */
+const MU=window.MU={on:localStorage.getItem('hk_mus')!=='0',run:0,out:null,rev:null,nodes:[],t:0,next:{},tm:null,ch:0};
+const PENTA=[146.83,164.81,185,220,246.94];// ré mi fa# la si
+const CHORDS=[[73.42,110,146.83,220],[61.74,92.5,123.47,185],[65.41,98,130.81,196],[55,82.41,110,164.81]];// ré, si, do, la
+function musRev(){const n=au.sampleRate*5,b=au.createBuffer(2,n,au.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}
+  const v=au.createConvolver();v.buffer=b;return v}
+function musStart(){if(MU.run||!au)return;MU.run=1;const t=au.currentTime;
+  MU.out=au.createGain();MU.out.gain.setValueAtTime(0,t);MU.out.gain.linearRampToValueAtTime(.55,t+4);MU.out.connect(au.destination);
+  MU.rev=musRev();const wet=au.createGain();wet.gain.value=.7;MU.rev.connect(wet).connect(MU.out);MU.nodes=[];
+  // souffle de vent : bruit filtré qui ondule
+  const nb=au.createBuffer(1,au.sampleRate*4,au.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  const ns=au.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=au.createBiquadFilter();bp.type='bandpass';bp.frequency.value=500;bp.Q.value=.8;
+  const ng=au.createGain();ng.gain.value=.035;const lf=au.createOscillator(),lg=au.createGain();lf.frequency.value=.05;lg.gain.value=300;lf.connect(lg).connect(bp.frequency);
+  ns.connect(bp).connect(ng).connect(MU.out);ng.connect(MU.rev);ns.start();lf.start();MU.nodes.push(ns,lf);
+  MU.ch=0;MU.next={pad:t,chime:t+2.5,bowl:t+9};musTick();MU.tm=setInterval(musTick,400)}
+function musPad(t){const c=CHORDS[MU.ch++%CHORDS.length],D=18;
+  c.forEach((f,i)=>[-4,4].forEach(dt=>{const o=au.createOscillator(),g=au.createGain(),lp=au.createBiquadFilter();o.type=i?'triangle':'sine';o.frequency.value=f;o.detune.value=dt;
+    lp.type='lowpass';lp.frequency.value=700;const v=(i?.028:.06);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+6);g.gain.setValueAtTime(v,t+D-2);g.gain.linearRampToValueAtTime(0,t+D+5);
+    o.connect(lp).connect(g);g.connect(MU.out);g.connect(MU.rev);o.start(t);o.stop(t+D+5.2)}));return D}
+function musChime(t){const f=PENTA[Math.random()*5|0]*(Math.random()<.6?2:4),v=.05+Math.random()*.04;
+  [[1,1],[2.76,.25],[5.4,.08]].forEach(([k,a])=>{const o=au.createOscillator(),g=au.createGain();o.type='sine';o.frequency.value=f*k;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+4.5/k);o.connect(g);g.connect(MU.rev);g.connect(MU.out);o.start(t);o.stop(t+4.6)})}
+function musBowl(t){const f=PENTA[Math.random()*3|0];[[f,1],[f*1.008,.7],[f*2.71,.35],[f*5.1,.12]].forEach(([q,a])=>{const o=au.createOscillator(),g=au.createGain();o.type='sine';o.frequency.value=q;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07*a,t+.03);g.gain.exponentialRampToValueAtTime(.0005,t+9);o.connect(g);g.connect(MU.rev);g.connect(MU.out);o.start(t);o.stop(t+9.1)})}
+function musTick(){if(!MU.run)return;const t=au.currentTime,h=t+1,n=MU.next;
+  if(n.pad<h)n.pad+=musPad(Math.max(n.pad,t));
+  while(n.chime<h){musChime(Math.max(n.chime,t));if(Math.random()<.3)musChime(Math.max(n.chime,t)+.35);n.chime+=2+Math.random()*4}
+  if(n.bowl<h){musBowl(Math.max(n.bowl,t));n.bowl+=20+Math.random()*15}}
+function musStop(){if(!MU.run)return;MU.run=0;clearInterval(MU.tm);const o=MU.out,ns=MU.nodes,t=au.currentTime;
+  o.gain.cancelScheduledValues(t);o.gain.setValueAtTime(o.gain.value,t);o.gain.linearRampToValueAtTime(0,t+1.5);
+  setTimeout(()=>{ns.forEach(x=>{try{x.stop()}catch(e){}});o.disconnect()},1700)}
+function musSync(){try{musSync0()}catch(e){}}
+function musSync0(){const want=MU.on&&au&&au.state==='running'&&!document.hidden&&!$('home').hidden;if(want)musStart();else musStop();
+  const b=$('musb');if(b){b.classList.toggle('off',!MU.on);b.setAttribute('aria-label',MU.on?'Couper la musique':'Mettre la musique')}}
+addEventListener('pointerdown',()=>{unlockAudio();if(au&&au.state!=='running')au.resume().then(musSync,()=>{});else setTimeout(musSync,0)},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&au)au.resume().catch(()=>{});setTimeout(musSync,50)});
+$('musb').addEventListener('click',()=>{MU.on=!MU.on;localStorage.setItem('hk_mus',MU.on?'1':'0');musSync()});
 /* ---------- Récompenses ---------- */
 function bowl(){try{if(!au)return;const t=au.currentTime,m=au.createGain();m.gain.value=.22;m.connect(au.destination);
   [[196,1],[197.6,.7],[529,.4],[531,.3],[1002,.15]].forEach(([f,v])=>{const o=au.createOscillator(),g=au.createGain();o.type='sine';o.frequency.value=f;
