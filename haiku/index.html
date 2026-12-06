@@ -349,7 +349,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=26;
+const APPV=27;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -495,7 +495,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function mergeP(a,b){const n=(a.ts||0)>=(b.ts||0)?{...b,...a}:{...a,...b};
   const mx=(x,y)=>{const o={...(x||{})};for(const k in (y||{}))o[k]=Math.max(o[k]||0,y[k]||0);return o};
   n.s=mx(a.s,b.s);n.d=mx(a.d,b.d);n.v={...(b.v||{}),...(a.v||{})};n.seen={...(b.seen||{}),...(a.seen||{})};n.aw=Math.max(a.aw||0,b.aw||0);n.n=30;
-  n.opt=Object.assign({son:1,pet:1,voix:1,ciel:1,aura:1,fond:'zen'},n.opt||{});return n}
+  n.opt=Object.assign({son:1,pet:1,voix:1,ciel:1,aura:1,fond:'zen',mus:localStorage.getItem('hk_mus')==='0'?0:1},n.opt||{});return n}
 const newId=()=>{const a=new Uint8Array(8);crypto.getRandomValues(a);return 'j'+[...a].map(x=>x.toString(36).slice(-1)).join('')+Date.now().toString(36).slice(-3)};
 function freshP(name,ts){const p=JSON.parse(P0);p.name=name;p.ts=ts==null?Date.now():ts;return p}
 function storePL(){SJ('hk_pl',PL);SJ('hk_del',DEL)}
@@ -907,7 +907,7 @@ document.addEventListener('keydown',e=>{if(!G||$('game').hidden||e.ctrlKey||e.me
   if(e.key==='Backspace')press('⌫');else{const k=norm(e.key);if(/^[A-Z]$/.test(k))press(k)}});
 
 /* ---------- Musique zen : accueil et une ambiance par chapitre (synthèse WebAudio, rien à télécharger) ---------- */
-const MU=window.MU={on:localStorage.getItem('hk_mus')!=='0',s:null,ir:null,nb:null};
+const MU=window.MU={get on(){return !!(P&&P.opt&&P.opt.mus!==0)},s:null,ir:null,nb:null};
 const mf=m=>440*Math.pow(2,(m-69)/12),rnd=(a,b)=>a+Math.random()*(b-a);
 // sc = gamme (midi), ch = accords (midi), pad, ci = notes (t: bell / box / pluck, a-b secondes, o octaves, mel = mélodie qui avance pas à pas), bowl, wind, x = textures
 const AMB={
@@ -989,7 +989,10 @@ function musSync0(){const k=musKey();if(MU.s&&MU.s.k!==k){ambStop(MU.s);MU.s=nul
   const b=$('musb');if(b){b.classList.toggle('off',!MU.on);b.setAttribute('aria-label',MU.on?'Couper la musique':'Mettre la musique')}}
 addEventListener('pointerdown',()=>{unlockAudio();if(au&&au.state!=='running')au.resume().then(musSync,()=>{});else setTimeout(musSync,0)},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&au)au.resume().catch(()=>{});setTimeout(musSync,50)});
-$('musb').addEventListener('click',()=>{MU.on=!MU.on;localStorage.setItem('hk_mus',MU.on?'1':'0');musSync()});
+$('musb').addEventListener('click',()=>{P.opt.mus=MU.on?0:1;save();musSync()});
+// au lancement : on essaie de démarrer le son tout de suite (autorisé dans l'APK et l'appli installée), sinon au premier toucher
+function musBoot(){unlockAudio();if(!au)return;au.onstatechange=musSync;if(au.state!=='running')au.resume().then(musSync,()=>{});musSync()}
+setTimeout(musBoot,300);
 /* ---------- Récompenses ---------- */
 function bowl(){try{if(!au)return;const t=au.currentTime,m=au.createGain();m.gain.value=.22;m.connect(au.destination);
   [[196,1],[197.6,.7],[529,.4],[531,.3],[1002,.15]].forEach(([f,v])=>{const o=au.createOscillator(),g=au.createGain();o.type='sine';o.frequency.value=f;
