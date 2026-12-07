@@ -349,7 +349,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=32;
+const APPV=33;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -855,21 +855,22 @@ function initCroise(){G.cw=cwLayout((G.i<15?CW:CW2)[G.ci]);G.fill={};G.ok=new Se
 const locked=i=>G.cw.words.some((o,k)=>G.ok.has(k)&&o.cells.includes(i));
 function drawCroise(){const cw=G.cw,sw=cw.words[G.sw];let h=`<div class="clue">${sw.c}</div><div class="panel"><div class="cwg" id="cwg" style="grid-template-columns:repeat(${cw.w},var(--t))">`;
   for(let i=0;i<cw.w*cw.h;i++){if(!cw.cells[i]){h+='<div class="void"></div>';continue}
-    h+=`<div class="cw${locked(i)?' c':''}${sw.cells.includes(i)?' hl':''}${i===G.cp?' sel':''}" data-i="${i}">${G.fill[i]||''}</div>`}
+    h+=`<div class="cw${locked(i)&&G.fill[i]===cw.cells[i]?' c':''}${sw.cells.includes(i)?' hl':''}${i===G.cp?' sel':''}" data-i="${i}">${G.fill[i]||''}</div>`}
   return h+'</div></div>'}
-function cwClick(i){const ws=G.cw.words.map((o,k)=>o.cells.includes(i)?k:-1).filter(k=>k>=0);if(!ws.length)return;
+function cwClick(i){const ws=G.cw.words.map((o,k)=>o.cells.includes(i)?k:-1).filter(k=>k>=0);if(!ws.length)return;const sw0=G.sw;
   if(i===G.cp&&ws.length>1)G.sw=ws.find(k=>k!==G.sw)??ws[0];else if(!ws.includes(G.sw))G.sw=ws.find(k=>!G.ok.has(k))??ws[0];
-  const o=G.cw.words[G.sw];G.cp=locked(i)?(o.cells.find(c=>!locked(c))??i):i;draw()}
-function cwNextWord(){const k=G.cw.words.findIndex((o,k)=>!G.ok.has(k));if(k<0)return;G.sw=k;const o=G.cw.words[k];G.cp=o.cells.find(c=>!G.fill[c])??o.cells[0]}
-function pressCroise(k){const o=G.cw.words[G.sw];if(k!=='⌫'&&locked(G.cp)){const f=o.cells.slice(o.cells.indexOf(G.cp)).find(c=>!locked(c))??o.cells.find(c=>!locked(c));if(f===undefined)return;G.cp=f}const j=o.cells.indexOf(G.cp);
-  if(k==='⌫'){if(G.fill[G.cp]&&!locked(G.cp))delete G.fill[G.cp];else if(j>0){G.cp=o.cells[j-1];if(!locked(G.cp))delete G.fill[G.cp]}draw();return}
-  if(!locked(G.cp))G.fill[G.cp]=k;
-  const nx=o.cells.slice(j+1).find(c=>!locked(c));if(nx!==undefined)G.cp=nx;
+  if(G.sw!==sw0)cwFix();G.cp=i;draw()}
+// cases des mots déjà trouvés : on peut y passer et les retaper ; en changeant de mot ou après une erreur, elles reprennent leur bonne lettre
+function cwFix(){for(let i=0;i<G.cw.w*G.cw.h;i++)if(G.cw.cells[i]&&locked(i))G.fill[i]=G.cw.cells[i]}
+function cwNextWord(){const k=G.cw.words.findIndex((o,k)=>!G.ok.has(k));if(k<0)return;G.sw=k;cwFix();G.cp=G.cw.words[k].cells[0]}
+function pressCroise(k){const o=G.cw.words[G.sw];if(!o.cells.includes(G.cp))G.cp=o.cells[0];const j=o.cells.indexOf(G.cp);
+  if(k==='⌫'){if(G.fill[G.cp])delete G.fill[G.cp];else if(j>0){G.cp=o.cells[j-1];delete G.fill[G.cp]}draw();return}
+  G.fill[G.cp]=k;if(j<o.cells.length-1)G.cp=o.cells[j+1];
   if(o.cells.every(c=>G.fill[c])){
     if(o.cells.every(c=>G.fill[c]===G.cw.cells[c])){G.ok.add(G.sw);G.cw.words.forEach((w,k)=>{if(w.cells.every(c=>G.fill[c]===G.cw.cells[c]))G.ok.add(k)});
       if(G.ok.size===G.cw.words.length){G.over=true;draw();setTimeout(()=>finish(true),500);return}cwNextWord()}
     else{G.err++;draw();const g=$('cwg');o.cells.forEach(c=>{const e=g.querySelector(`[data-i="${c}"]`);e&&e.classList.add('bad')});G.lock=1;
-      setTimeout(()=>{G.lock=0;o.cells.forEach(c=>{if(!locked(c))delete G.fill[c]});G.cp=o.cells.find(c=>!locked(c));draw()},650);return}}
+      setTimeout(()=>{G.lock=0;o.cells.forEach(c=>{if(!locked(c))delete G.fill[c]});cwFix();G.cp=o.cells[0];draw()},650);return}}
   draw()}
 
 /* --- Commun --- */
