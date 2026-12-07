@@ -349,7 +349,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=31;
+const APPV=32;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -781,20 +781,21 @@ function dicLoad(L){if(!DIC[L])DIC[L]=fetch(`mots/${L}.txt`).then(r=>r.ok?r.text
 const isWord=g=>KNOWN.has(g)?Promise.resolve(true):dicLoad(g.length).then(S=>S?S.has(g):null);
 function noDic(){shake('r'+G.rows.length);dialog('<h3>Dictionnaire pas encore chargé</h3><p>Il faut internet une première fois pour vérifier les mots. Vérifie la connexion, puis réessaie.</p><div class="btns"><button class="btn" data-a="dicretry">Réessayer</button></div>')}
 function badWord(){const id='r'+G.rows.length,r=$(id);if(r)r.classList.add('bad');shake(id);G.lock=1;const G0=G;
-  setTimeout(()=>{if(G!==G0||G.over)return;G.lock=0;const L=G.w.length;G.cur=(G.kn||Array(L).fill('')).slice();G.pos=Math.max(0,G.cur.indexOf(''));draw()},650)}
+  setTimeout(()=>{if(G!==G0||G.over)return;G.lock=0;const L=G.w.length;G.cur=(G.kn||Array(L).fill('')).slice();G.pos=0;draw()},650)}
 const isKn=k=>G.kn&&G.kn[k]&&G.cur[k]===G.kn[k];
 function pressMotus(k){const L=G.w.length;
-  if(k==='⌫'){if(G.cur[G.pos])G.cur[G.pos]='';else{let j=G.pos-1;while(j>=0&&(!G.cur[j]||isKn(j)))j--;if(j>=0){G.cur[j]='';G.pos=j}}draw();return}
+  if(k==='⌫'){if(G.cur[G.pos])G.cur[G.pos]='';else if(G.pos>0){G.pos--;G.cur[G.pos]=''}draw();return}
   if(k==='⏎'){
     if(G.cur.includes('')){shake('r'+G.rows.length);return}
     if(!G.ok){const g=G.cur.join('');if(g!==G.w){const G0=G;G.lock=1;isWord(g).then(v=>{if(G!==G0||G.over)return;G.lock=0;if(v){G.ok=1;pressMotus('⏎');G.ok=0}else if(v===null)noDic();else badWord()});return}}
     const g=G.cur.join(''),ev=evalW(g,G.w);G.rows.push([g,ev]);G.rv=G.rows.length-1;
-    G.kn=Array(L).fill('');G.rows.forEach(([x,e])=>e.forEach((st,i)=>{if(st==='c')G.kn[i]=x[i]}));G.cur=G.kn.slice();G.pos=Math.max(0,G.cur.indexOf(''));
+    G.kn=Array(L).fill('');G.rows.forEach(([x,e])=>e.forEach((st,i)=>{if(st==='c')G.kn[i]=x[i]}));G.cur=G.kn.slice();G.pos=0;
     if(g===G.w){G.over=true;draw();setTimeout(()=>finish(true),L*80+500);return}
     if(G.rows.length>=G.max){G.over=true;draw();setTimeout(()=>finish(false,'Presque'),L*80+500);return}
     draw();return}
-  G.cur[G.pos]=k;let n=-1;for(let j=1;j<=L;j++){const q=(G.pos+j)%L;if(!G.cur[q]){n=q;break}}
-  if(n>=0)G.pos=n;draw();if(n<0){G.lock=1;setTimeout(()=>{G.lock=0;press('⏎')},220)}}
+  // toutes les cases prennent le focus dans l'ordre, y compris les lettres vertes (qu'on peut retaper)
+  G.cur[G.pos]=k;const last=G.pos===L-1;if(!last)G.pos++;draw();
+  if(last&&!G.cur.includes('')){G.lock=1;setTimeout(()=>{G.lock=0;press('⏎')},220)}}
 
 /* --- Anagramme --- */
 function initAna(){const r=rng(hash(G.w+G.g));let a=[...G.w];
