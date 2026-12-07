@@ -349,7 +349,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=30;
+const APPV=31;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -923,7 +923,20 @@ const AMB={
  c8:{sc:[48,50,52,55,57],ch:[[36,43,48,52],[45,52,57,60],[41,48,53,57],[43,50,55,59]],pad:{w:'triangle',lp:900},ci:{t:'box',a:1.5,b:3,o:[12,24],mel:1},x:['harp']},// Musique
  c9:{sc:[50,52,54,56,59],ch:[[38,45,50,54],[40,47,52,56],[35,42,47,50]],pad:{w:'sine',lp:1500,D:24},ci:{t:'bell',a:3,b:7,o:[24,36]},x:['shimmer']},// Cosmos
  c10:{sc:[53,55,57,60,62],ch:[[41,48,53,57],[36,43,48,52],[38,45,50,53],[46,53,58,62]],pad:{w:'triangle',lp:900},ci:{t:'box',a:3,b:6,o:[12,24]},x:['harp']},// Arts : harpe
- c11:{sc:[50,52,53,57,58],ch:[[38,45,50,57],[33,40,45,52]],pad:{w:'sine',lp:400,D:26},ci:{t:'bell',a:6,b:12,o:[12,24]},bowl:[10,18],bv:1.3,wind:.025}// Sagesse : bols
+ c11:{sc:[50,52,53,57,58],ch:[[38,45,50,57],[33,40,45,52]],pad:{w:'sine',lp:400,D:26},ci:{t:'bell',a:6,b:12,o:[12,24]},bowl:[10,18],bv:1.3,wind:.025},// Sagesse : bols
+ // moitiés II : même couleur que la moitié I, autres instruments
+ c0b:{sc:[55,57,58,62,63],ch:[[43,50,55,62],[41,48,53,60]],pad:{w:'sine',lp:900,D:22},ci:{t:'bell',a:7,b:13,o:[24]},wind:.04,wf:1400,x:['flute']},// Zen II : flûte de bambou, bruissement, cloche de temple
+ c1b:{sc:[52,55,57,59,62],ch:[[40,47,52,55],[36,43,48,52],[38,45,50,54]],pad:{w:'sawtooth',lp:380,v:1.2},ci:{t:'bell',a:5,b:9,o:[0,12]},bowl:[18,28],wind:.08,wf:300,x:['waves','rumble']},// Éléments II : vent et houle
+ c2b:{sc:[48,50,52,55,57],ch:[[36,43,48,52],[45,52,57,60],[40,47,52,55]],pad:{w:'sine',lp:1300,D:22},ci:{t:'bell',a:2.5,b:5,o:[24,36]},wind:.03,wf:900,x:['shimmer']},// Saisons II : hiver, cristaux
+ c3b:{sc:[53,55,57,60,62],ch:[[41,48,53,57],[46,53,58,62],[36,43,48,52]],pad:{w:'triangle',lp:800},ci:{t:'box',a:2.5,b:5,o:[12,24],mel:1},x:['drops','birds']},// Jardin II
+ c4b:{sc:[57,59,61,64,66],ch:[[45,52,57,61],[42,49,54,57],[38,45,50,54],[40,47,52,56]],pad:{w:'triangle',lp:1000,v:1.2},ci:{t:'pluck',a:3,b:6,o:[12,24],mel:1},x:['harp']},// Sentiments II : harpe
+ c5b:{sc:[50,52,53,57,60],ch:[[38,45,50,53],[34,41,46,50],[36,43,48,52]],pad:{w:'sine',lp:450,D:24},ci:{t:'bell',a:6,b:11,o:[0,12]},bowl:[20,30],x:['waves','shimmer']},// Océan II : grand large, profondeurs
+ c6b:{sc:[55,57,59,62,64],ch:[[43,50,55,59],[36,43,48,52],[40,47,52,55],[38,45,50,54]],pad:{w:'triangle',lp:1100},ci:{t:'box',a:2,b:4,o:[12,24],mel:1},x:['harp']},// Saveurs II
+ c7b:{sc:[50,52,54,57,59],ch:[[38,45,50,54],[43,50,55,59],[45,52,57,61]],pad:{w:'triangle',lp:700},ci:{t:'bell',a:4,b:8,o:[12,24]},wind:.04,x:['flute','birds']},// Voyage II : flûte et oiseaux
+ c8b:{sc:[50,52,54,57,59],ch:[[38,45,50,54],[47,54,59,62],[43,50,55,59],[45,52,57,61]],pad:{w:'triangle',lp:900},ci:{t:'pluck',a:1.5,b:3,o:[12,24],mel:1},x:['harp']},// Musique II : marimba et harpe
+ c9b:{sc:[52,54,56,58,61],ch:[[40,47,52,56],[42,49,54,58],[37,44,49,52]],pad:{w:'sine',lp:1800,D:26},ci:{t:'bell',a:5,b:10,o:[24,36]},bowl:[22,34],x:['shimmer']},// Cosmos II : espace profond
+ c10b:{sc:[55,57,59,62,64],ch:[[43,50,55,59],[40,47,52,55],[36,43,48,52],[38,45,50,54]],pad:{w:'triangle',lp:900},ci:{t:'pluck',a:2,b:4,o:[12,24],mel:1},x:['shimmer']},// Arts II
+ c11b:{sc:[45,47,48,52,53],ch:[[33,40,45,52],[29,36,41,48]],pad:{w:'sine',lp:350,D:28},ci:{t:'bell',a:8,b:14,o:[12,24]},bowl:[12,20],bv:1.2,wind:.02,x:['flute']}// Sagesse II : bols et flûte grave
 };
 const PARTS={bell:[[1,1,4.5],[2.76,.25,1.6],[5.4,.08,.8]],box:[[1,1,2.2],[2,.3,1],[3,.12,.6]],pluck:[[1,1,1.3],[3.93,.18,.25],[2,.1,.6]]};
 const CV={bell:.07,box:.06,pluck:.09};
@@ -983,7 +996,7 @@ function ambStop(S){clearInterval(S.tm);const o=S.out,t=au.currentTime;o.gain.ca
   setTimeout(()=>{S.nodes.forEach(x=>{try{x.stop()}catch(e){}});o.disconnect()},1700)}
 MU.test=k=>{if(MU.s)ambStop(MU.s);MU.s=ambStart(k)};
 function musKey(){if(!MU.on||!au||au.state!=='running'||document.hidden)return null;if(!$('home').hidden)return 'home';
-  if(!$('game').hidden&&G)return G.daily?'home':'c'+G.ci;
+  if(!$('game').hidden&&G)return G.daily?'home':'c'+G.ci+(G.i>=15?'b':'');
   if(!$('map').hidden||!$('chk').hidden)return MU.s?MU.s.k:'home';return null}
 function musSync(){try{musSync0()}catch(e){}}
 function musSync0(){const k=musKey();if(MU.s&&MU.s.k!==k){ambStop(MU.s);MU.s=null}if(k&&!MU.s)MU.s=ambStart(k);
