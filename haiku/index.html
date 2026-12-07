@@ -349,9 +349,9 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=28;
+const APPV=29;
 const CH=[
-['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen'],
+['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
 ['Saisons','#c08a1c','hiver avril frimas cerise muguet lilas soleil pomme gelée verger saison glaçon pollen flocon plage gland courge paille bonnet gants patins dégel sieste météo melon seigle avoine averse gerbe flaque','saisons'],
 ['Jardin','#4c8a58','rosier jasmin tulipe lierre menthe graine racine pétale persil sillon dahlia bassin cactus mimosa oignon tomate céleri crocus azalée limace frelon râteau tuteur greffe zinnia réséda origan cassis sureau arceau','jardin'],
@@ -689,7 +689,7 @@ function renderMap(){
     const H=50+(H15-1)*100+50;let pd='',pt='';
     for(let i=1;i<H15;i++){const [x0,y0]=pt2[i-1],[x1,y1]=pt2[i];
       const seg=`M${x0} ${y0}C${x0} ${y0+50} ${x1} ${y1-50} ${x1} ${y1}`;if(isDone(base+i))pd+=seg;else pt+=seg}
-    h+=`<section class="chap${locked?' locked':''}" style="--a:${c[1]}"><header>${hf===0&&c[3]?`<div class="ban" style="background-image:url(bg/${c[3]}.jpg)"><h2>${c[0]} <span class="rom">I</span></h2></div>`:`<h2>${c[0]} <span class="rom">${hf?'II':'I'}</span></h2>`}</header>
+    h+=`<section class="chap${locked?' locked':''}" style="--a:${c[1]}"><header>${c[3+hf]?`<div class="ban" style="background-image:url(bg/${c[3+hf]}.jpg)"><h2>${c[0]} <span class="rom">${hf?'II':'I'}</span></h2></div>`:`<h2>${c[0]} <span class="rom">${hf?'II':'I'}</span></h2>`}</header>
     <div class="trail" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path class="pt" d="${pt}"/><path class="pd" d="${pd}"/></svg>`;
     pt2.forEach(([x,y],j)=>{const i=hf*15+j,g=base+j,sp=spOf(i),st=isDone(g)?'done s'+Math.min(3,P.s[g]):g===cur?'cur':'lock';
       h+=`<button class="node ${st}${sp?' sp':''}" style="left:${x}%;top:${y}px" data-g="${g}" aria-label="${c[0]} étape ${i+1}">${sp?IC[sp]:MI[modeOf(i)]?MI[modeOf(i)].ic:i+1}${isDone(g)?`<span class="st">${CK(P.s[g])}</span>`:''}</button>`});
@@ -712,7 +712,7 @@ function renderChk(){
   h+='<div class="chs">';
   for(let i=CHK.length-1;i>=0;i--){const c=CHK[i],on=i<a;
     let ctl='';
-    if(on&&c.o==='fond'){const cur=curIdx();ctl=`<div class="fonds">${CH.filter((x,ci)=>x[3]&&ci*N<=cur).map(x=>`<button class="fd${P.opt.fond===x[3]?' sel':''}" data-f="${x[3]}" style="background-image:url(bg/${x[3]}.jpg)" aria-label="${x[0]}"></button>`).join('')}</div>`}
+    if(on&&c.o==='fond'){const cur=curIdx();ctl=`<div class="fonds">${CH.flatMap((x,ci)=>[[x,x[3],ci*N],[x,x[4],ci*N+15]]).filter(([x,f,g])=>f&&g<=cur).map(([x,f])=>`<button class="fd${P.opt.fond===f?' sel':''}" data-f="${f}" style="background-image:url(bg/${f}.jpg)" aria-label="${x[0]}"></button>`).join('')}</div>`}
     else if(on&&c.o)ctl=`<button class="sw${P.opt[c.o]?' on':''}" data-o="${c.o}" aria-label="${c.r}"></button>`;
     h+=`<div class="chr${on?' on':''}" style="--c:${c.c}"><i class="corb${on?' on':''}"></i><div class="cx"><b>${c.n}</b><span>${on?c.r:c.at+' points'}</span>${on?`<small>${c.x}</small>`:''}</div>${c.o==='fond'?'':ctl}${c.o==='fond'?ctl:''}</div>`}
   $('chk').innerHTML=h+'</div><div class="foot"></div>';
@@ -742,7 +742,7 @@ function start(g,test){
   const ci=Math.floor(g/N),i=g%N,sp=spOf(i),mode=modeOf(i);
   let e=wordFor(g);if(test){const all=W[ci].map(x=>x.d);const d=all[Math.floor(Math.random()*all.length)];e={d,w:norm(d)}}
   G={test:test?1:0,g,ci,i,w:e.w,d:e.d,sp,mode,max:sp==='sommet'?4:6,rows:[],cur:Array(e.w.length).fill(''),pos:0,over:false,end:0,rv:-1,err:0};
-  setGame(CH[ci][0],CH[ci][1],CH[ci][3]);
+  setGame(CH[ci][0],CH[ci][1],(i>=15&&CH[ci][4])||CH[ci][3]);
   if(mode==='motus')dicLoad(e.w.length);if(mode==='ana')initAna();else if(mode==='pet')initPet();else if(mode==='cache')initCache();else if(mode==='croise')initCroise();
   $('timer').hidden=sp!=='vitesse';$('timer').classList.remove('low');$('timer').firstElementChild.style.width='100%';
   show('game');draw();fit();
