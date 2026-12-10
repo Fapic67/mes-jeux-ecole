@@ -287,6 +287,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Qui joue ? */
 [hidden]{display:none!important}
+.def{margin:4px 0 6px;font-size:16px;line-height:1.4;color:var(--ink2);font-style:italic;max-height:120px;overflow:auto}.def small{display:block;margin-top:4px;font-size:11px;font-style:normal;opacity:.6}
 .hintb{display:flex;align-items:center;gap:5px;margin-left:auto;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--gb);background:var(--gl2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);font:inherit;font-size:16px;font-weight:600;box-shadow:var(--gsh)}
 .hintb svg{width:20px;height:20px}.hintb .orb{width:12px;height:12px}.hintb.off{opacity:.5}.gh .bal{display:flex;justify-content:flex-end}
 #flame{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-left:6px}
@@ -354,7 +355,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=36;
+const APPV=37;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -1048,13 +1049,14 @@ function celebrate(){if(hasO('son'))bowl();if(hasO('pet'))petals();if(hasO('voix
 
 function score(){const m=G.mode,e=G.err;if(m==='motus'){const t=G.rows.length,mx=G.max;return t<=Math.ceil(mx/2)?3:t<mx?2:1}
   if(m==='pet'){const l=7-G.pet;return l<=1?3:l<=3?2:1}if(m==='ana')return e===0?3:e===1?2:1;if(m==='cache')return e<=2?3:e<=5?2:1;return e===0?3:e<=2?2:1}
+const DEFP='<p class="def" id="def" hidden></p>';
 function finish(win,why){
   clearInterval(tick);G.over=true;
   if(G.test){const tb='<button class="btn" data-a="retry">Rejouer</button><button class="lnk" data-a="test">Mode test</button>';
-    if(win){celebrate();dialog(`${G.d?`<div class="word">${G.d}</div>`:'<h3>Tout est trouvé</h3>'}<div class="cks">${CK(score())}</div><p>Mode test : rien n\'est enregistré.</p><div class="btns">${tb}</div>`)}
-    else dialog(`<h3>${why}</h3><p>Le mot était</p><div class="word">${G.d}</div><div class="btns">${tb}</div>`);return}
+    if(win){celebrate();dialog(`${G.d?`<div class="word">${G.d}</div>${DEFP}`:'<h3>Tout est trouvé</h3>'}<div class="cks">${CK(score())}</div><p>Mode test : rien n\'est enregistré.</p><div class="btns">${tb}</div>`);showDef(G.d)}
+    else dialog(`<h3>${why}</h3><p>Le mot était</p><div class="word">${G.d}</div>${DEFP}<div class="btns">${tb}</div>`);showDef(G.d);return}
   const back=G.daily?'<button class="lnk" data-a="home">Accueil</button>':'<button class="lnk" data-a="map">La Voie</button>';
-  if(!win){dialog(`<h3>${why}</h3><p>Le mot était</p><div class="word">${G.d}</div><div class="btns"><button class="btn" data-a="retry">Recommencer</button>${back}</div>`);return}
+  if(!win){dialog(`<h3>${why}</h3><p>Le mot était</p><div class="word">${G.d}</div>${DEFP}<div class="btns"><button class="btn" data-a="retry">Recommencer</button>${back}</div>`);showDef(G.d);return}
   const s=score();let best;
   if(G.daily){const k=today();P.d[k]=Math.max(P.d[k]||0,s);best=P.d[k]}
   else{P.s[G.g]=Math.max(P.s[G.g]||0,s);best=P.s[G.g]}
@@ -1062,7 +1064,26 @@ function finish(win,why){
   const aw=newAwake();
   let next='';
   if(!G.daily&&G.g+1<TOTAL){const endCh=G.i===N-1;next=`<button class="btn" data-a="next">${endCh?CH[G.ci+1][0]+' ›':'Suivant'}</button>`}
-  dialog(`${G.d?`<div class="word">${G.d}</div>`:'<h3>Tout est trouvé</h3>'}<div class="cks">${CK(best)}</div>${best>s?'<p>Ton record reste acquis.</p>':''}${aw}<div class="btns">${next}${back}</div>`)}
+  dialog(`${G.d?`<div class="word">${G.d}</div>${DEFP}`:'<h3>Tout est trouvé</h3>'}<div class="cks">${CK(best)}</div>${best>s?'<p>Ton record reste acquis.</p>':''}${aw}<div class="btns">${next}${back}</div>`);showDef(G.d)}
+/* ---------- Définition du mot (Wiktionnaire, gardée sur le téléphone) ---------- */
+function wikiDef(txt){const fr=txt.split(/\n?==\s*\{\{langue\|fr\}\}\s*==/)[1];if(!fr)return '';const sec=fr.split(/\n==[^=]/)[0];
+  const parts=sec.split(/\n===\s*/).slice(1);let best='',fb='';
+  for(const p of parts){const head=p.split('\n')[0];if(!/\{\{S\|/.test(head)||/\{\{S\|(étymologie|prononciation|voir aussi|références|traductions|synonymes|antonymes|dérivés|apparentés|vocabulaire|anagrammes|hyperonymes|hyponymes|holonymes|méronymes|variantes|homophones|paronymes|attestations)/.test(head))continue;
+    const fl=/flexion/.test(head);for(const l of p.split('\n')){if(!/^#[^*:#]/.test(l))continue;const d=defClean(l.slice(1));if(d.length>2){if(fl){fb=fb||d}else{best=d}break}}if(best)break}
+  return best||fb}
+function defClean(t){t=t.replace(/<ref[^>]*\/>|<ref[\s\S]*?<\/ref>/g,'').replace(/<[^>]+>/g,'');
+  for(let k=0;k<12&&/\{\{[^{}]*\}\}/.test(t);k++)t=t.replace(/\{\{([^{}]*)\}\}/g,(m,x)=>{const a=x.split('|').map(y=>y.trim()),n=a[0].toLowerCase();
+    if(['lien','l','w','lien web','smcp','petites capitales','nom w pc','pc'].includes(n))return a[1]||'';if(n==='e'||n==='er')return n;return ''});
+  t=t.replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g,'$1').replace(/\[\[([^\]]*)\]\]/g,'$1').replace(/'{2,}/g,'').replace(/\(\s*\)/g,'').replace(/\s+/g,' ').replace(/^[\s,.;:)]+/,'').trim();
+  return t?t[0].toUpperCase()+t.slice(1):''}
+const DEFS=LJ('hk_def',{});
+function showDef(w){const el=$('def');if(!el||!w)return;const k=w.toLowerCase();
+  const put=d=>{const e=$('def');if(!e)return;if(d){e.innerHTML=`${esc(d)}<small>Wiktionnaire</small>`;e.hidden=false}else e.hidden=true};
+  if(DEFS[k]!==undefined){put(DEFS[k]);return}el.innerHTML='<i>…</i>';el.hidden=false;
+  const c=new AbortController();setTimeout(()=>c.abort(),7000);
+  fetch('https://fr.wiktionary.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=revisions&rvprop=content&rvslots=main&redirects=1&titles='+encodeURIComponent(k),{signal:c.signal})
+    .then(r=>r.json()).then(j=>{const pg=j.query&&j.query.pages&&j.query.pages[0];const txt=pg&&pg.revisions?pg.revisions[0].slots.main.content:'';let d=txt?wikiDef(txt):'';
+      if(d.length>220)d=d.slice(0,d.lastIndexOf(' ',215))+'…';if(d)DEFS[k]=d;try{localStorage.setItem('hk_def',JSON.stringify(DEFS))}catch(e){}put(d)}).catch(()=>put(''))}
 function dialog(h){$('popc').innerHTML=h.replace('<svg','<svg class="ic"');$('pop').hidden=false}
 function hide(){$('pop').hidden=true}
 $('pop').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
