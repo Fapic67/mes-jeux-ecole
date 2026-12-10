@@ -287,6 +287,8 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Qui joue ? */
 [hidden]{display:none!important}
+.hintb{display:flex;align-items:center;gap:5px;margin-left:auto;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--gb);background:var(--gl2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);font:inherit;font-size:16px;font-weight:600;box-shadow:var(--gsh)}
+.hintb svg{width:20px;height:20px}.hintb .orb{width:12px;height:12px}.hintb.off{opacity:.5}.gh .bal{display:flex;justify-content:flex-end}
 #flame{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-left:6px}
 .flx{width:44px;height:58px;margin:0 auto;filter:drop-shadow(0 0 10px rgba(143,108,242,.6))}
 .pvp{display:flex;align-items:center;justify-content:center;gap:10px;font-size:30px;font-weight:600;margin:4px 0 2px}.pvp .orb{width:26px;height:26px}
@@ -340,7 +342,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
   <div class="gh">
     <button class="ghost" id="back" aria-label="Retour"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="gt"><b id="gname"></b></div>
-    <span class="bal"></span>
+    <span class="bal"><button class="hintb" id="hint" hidden aria-label="Découvrir une lettre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><i class="orb"></i>5</button></span>
   </div>
   <div id="timer" hidden><i></i></div>
   <div id="board"><div class="grid" id="grid"></div></div>
@@ -352,7 +354,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=34;
+const APPV=35;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -470,8 +472,11 @@ const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
 const dn=s=>{if(!s)return -1e6;const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
-const pts=()=>sum(P.s)+sum(P.d)+P.bonus;
-const awake=()=>CHK.filter(c=>pts()>=c.at).length;
+// earned = tous les points gagnés (éveil des chakras) ; pts = solde à dépenser (moins les lettres achetées dans Brume)
+const earned=()=>sum(P.s)+sum(P.d)+P.bonus;
+const pts=()=>Math.max(0,earned()-(P.spent||0));
+const HINTC=5,HINTMAX=2;
+const awake=()=>CHK.filter(c=>earned()>=c.at).length;
 const CK=n=>`<span class="ck">${[0,1,2].map(i=>`<i${i<n?' class="on"':''}></i>`).join('')}</span>`;
 // mot d'une étape : tiré au hasard pour chaque joueur (graine = joueur + étape, donc stable et identique sur tous ses téléphones), même longueur que le mot prévu
 const wordFor=g=>{const ci=Math.floor(g/N),e=W[ci][g%N];if(P.v&&P.v[g]){const d=P.v[g];return {d,w:norm(d)}}
@@ -589,6 +594,7 @@ $('pop').addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
   else if(a==='me')meDialog();
   else if(a==='who')toWho();
   else if(a==='photo'){hide();$('phin').click()}
+  else if(a==='hintok')hintDo();
   else if(a==='phok')cropSave();
   else if(a==='phno')cropEnd();
   else if(a==='ren')nameDialog(1);
@@ -709,8 +715,8 @@ function toMap(){clearInterval(tick);G=null;document.documentElement.style.remov
 
 /* ---------- Chakras ---------- */
 function renderChk(){
-  const p=pts(),a=awake(),nx=CHK[a];
-  let h=`<div class="top"><button class="mb" data-a="home" aria-label="Accueil">${BACK}</button><h1>Chakras</h1><span class="sc"><i class="orb"></i>${p}</span></div>`;
+  const p=earned(),a=awake(),nx=CHK[a];
+  let h=`<div class="top"><button class="mb" data-a="home" aria-label="Accueil">${BACK}</button><h1>Chakras</h1><span class="sc"><i class="orb"></i>${pts()}</span></div>`;
   if(nx){const prev=a?CHK[a-1].at:0;h+=`<div class="next glass2"><span>Prochain éveil : <b>${nx.n}</b></span><div class="bar"><i style="width:${(p-prev)/(nx.at-prev)*100}%;background:${nx.c}"></i></div><small>${p} / ${nx.at}</small></div>`}
   h+='<div class="chs">';
   for(let i=CHK.length-1;i>=0;i--){const c=CHK[i],on=i<a;
@@ -792,7 +798,7 @@ function pressMotus(k){const L=G.w.length;
     if(G.cur.includes('')){shake('r'+G.rows.length);return}
     if(!G.ok){const g=G.cur.join('');if(g!==G.w){const G0=G;G.lock=1;isWord(g).then(v=>{if(G!==G0||G.over)return;G.lock=0;if(v){G.ok=1;pressMotus('⏎');G.ok=0}else if(v===null)noDic();else badWord()});return}}
     const g=G.cur.join(''),ev=evalW(g,G.w);G.rows.push([g,ev]);G.rv=G.rows.length-1;
-    G.kn=Array(L).fill('');G.rows.forEach(([x,e])=>e.forEach((st,i)=>{if(st==='c')G.kn[i]=x[i]}));G.cur=G.kn.slice();G.pos=0;
+    G.kn=Array(L).fill('');G.rows.forEach(([x,e])=>e.forEach((st,i)=>{if(st==='c')G.kn[i]=x[i]}));(G.rev||[]).forEach(i=>G.kn[i]=G.w[i]);G.cur=G.kn.slice();G.pos=0;
     if(g===G.w){G.over=true;draw();setTimeout(()=>finish(true),L*80+500);return}
     if(G.rows.length>=G.max){G.over=true;draw();setTimeout(()=>finish(false,'Presque'),L*80+500);return}
     draw();return}
@@ -800,6 +806,16 @@ function pressMotus(k){const L=G.w.length;
   G.cur[G.pos]=k;const last=G.pos===L-1;if(!last)G.pos++;draw();
   if(last&&!G.cur.includes('')){G.lock=1;setTimeout(()=>{G.lock=0;press('⏎')},220)}}
 
+/* --- Brume : découvrir une lettre (verte) contre des points de chakra --- */
+function hintCand(){const L=G.w.length,r=[];for(let i=0;i<L;i++)if(!(G.kn&&G.kn[i])&&!(G.rev||[]).includes(i))r.push(i);return r}
+function hintUpd(){const b=$('hint');b.hidden=!(G&&G.mode==='motus'&&G.sp==='brume'&&!G.test&&!G.over&&(G.rev||[]).length<HINTMAX&&hintCand().length>1);b.classList.toggle('off',pts()<HINTC)}
+function hintAsk(){if(!G||G.lock||G.over)return;const n=HINTMAX-(G.rev||[]).length,p=pts();
+  if(p<HINTC){dialog(`<h3>Pas assez de points</h3><p>Il faut ${HINTC} points de chakra pour découvrir une lettre. Tu en as ${p}.</p><div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`);return}
+  dialog(`<h3>Découvrir une lettre ?</h3><div class="pvp"><i class="orb"></i>${HINTC}</div><p>Une lettre bien placée apparaît en vert. Il te restera ${p-HINTC} points.${n>1?'':' C\'est la dernière lettre possible pour ce mot.'}</p><div class="btns"><button class="btn" data-a="hintok">Découvrir</button><button class="lnk" data-a="hide">Annuler</button></div>`)}
+function hintDo(){hide();if(!G||G.over||pts()<HINTC)return;const c=hintCand();if(!c.length)return;const i=c[Math.random()*c.length|0],L=G.w.length;
+  G.rev=G.rev||[];G.rev.push(i);G.kn=G.kn||Array(L).fill('');G.kn[i]=G.w[i];G.cur[i]=G.w[i];P.spent=(P.spent||0)+HINTC;save();
+  if(hasO('son')&&au)bowl();draw();const t=$('r'+G.rows.length);const e=t&&t.children[i];if(e){e.classList.add('rv')}}
+$('hint').addEventListener('click',()=>{unlockAudio();hintAsk()});
 /* --- Anagramme --- */
 function initAna(){const r=rng(hash(G.w+G.g));let a=[...G.w];
   for(let t=0;t<20;t++){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.join('')!==G.w)break}
@@ -878,7 +894,7 @@ function pressCroise(k){const o=G.cw.words[G.sw];if(!o.cells.includes(G.cp))G.cp
 
 /* --- Commun --- */
 function shake(id){const r=$(id);if(!r)return;r.classList.add('shake');setTimeout(()=>r.classList.remove('shake'),400)}
-function draw(){const m=G.mode,gr=$('grid');gr.className='grid m-'+m;
+function draw(){const m=G.mode,gr=$('grid');gr.className='grid m-'+m;hintUpd();
   gr.innerHTML=m==='motus'?drawMotus():m==='ana'?drawAna():m==='pet'?drawPet():m==='cache'?drawCache():drawCroise();
   const kb=$('kb');kb.hidden=m==='ana'||m==='cache';if(kb.hidden)return;
   const best=m==='motus'?motusKeys():m==='pet'?Object.fromEntries(G.tried.map(l=>[l,G.w.includes(l)?'c':'a'])):{};
