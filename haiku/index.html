@@ -289,7 +289,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 [hidden]{display:none!important}
 .node.duel{width:50px;height:50px;color:#fff;background:radial-gradient(circle at 35% 30%,#ff7a7a,#c8323c 70%);border:2px solid #ffb3b3;animation:dpulse 1.4s ease-in-out infinite;z-index:3;cursor:pointer}.node.duel svg{width:26px;height:26px}
 @keyframes dpulse{0%,100%{box-shadow:0 0 0 0 rgba(220,50,60,.6),0 0 14px 2px rgba(220,50,60,.5)}50%{box-shadow:0 0 0 14px rgba(220,50,60,0),0 0 26px 7px rgba(220,50,60,.8)}}
-.tr{display:flex;align-items:center;gap:12px}.dub{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff7a7a,#c8323c 70%);border:1.5px solid #ffb3b3;box-shadow:0 0 12px rgba(220,50,60,.45)}.dub svg{width:22px;height:22px}
+.tr{display:flex;align-items:center;gap:12px}.dub{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff7a7a,#c8323c 70%);border:1.5px solid #ffb3b3;box-shadow:0 0 12px rgba(220,50,60,.45)}.dub svg{width:22px;height:22px}.dub.big{width:58px;height:58px;margin:10px auto 0;animation:dpulse 1.4s ease-in-out infinite}.dub.big svg,.card .dub.big svg.ic{width:30px;height:30px;color:#fff}
 .btn.red{background:linear-gradient(#e0484f,#b8262f);color:#fff;border-color:#ffb3b3}.flx.dz{color:#c8323c;width:52px;height:52px;filter:drop-shadow(0 0 10px rgba(220,50,60,.55))}.flx.dz svg{width:52px;height:52px}.dav{border:3px solid #c8323c}.pvp.dl{color:#c8323c}
 .tile.sh{background:color-mix(in srgb,#c8323c 82%,transparent);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.25)}
 .omb{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;color:#c8323c;margin-bottom:6px}.omb img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #c8323c}
@@ -362,7 +362,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=39;
+const APPV=40;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -371,7 +371,7 @@ const CH=[
 ['Sentiments','#c2507a','espoir colère fierté regret bonheur passion amitié chagrin courage douceur gaieté ferveur pudeur rancune extase audace trouble candeur ardeur fougue dégoût estime respect stupeur effroi terreur rêverie liesse entrain soupçon','sentiments'],
 ['Océan','#23799a','requin dauphin baleine corail lagune méduse tortue voilier horizon rivage embrun mouette homard poulpe abysse calmar seiche hareng marlin narval phoque otarie manchot pélican huître anémone pirate frégate matelot sextant','ocean'],
 ['Saveurs','#b5612f','vanille caramel poivron abricot praline muscade brioche fromage compote oseille piquant acidulé girofle tartine bouquet biscuit agrumes galette curcuma badiane anchois romarin kumquat griotte sucette velouté risotto lasagne ravioli chutney'],
-['Voyage','#3a6aa8','bagages aventure boussole caravane voyageur aéroport sentier gondole auberge escapade panorama pèlerin tropique montagne souvenir pirogue chameau glacier cascade toundra archipel camping jumelles château remparts scooter tramway navette escalade trekking'],
+['Voyage','#3a6aa8','bagages aventure boussole caravane voyageur aéroport sentier gondole auberge escapade panorama pèlerin tropique montagne souvenir pirogue chameau glacier cascade toundra archipel camping jumelles château remparts scooter tramway navette escalade trekking','voyage'],
 ['Musique','#7656a8','mélodie harmonie guitare refrain tambour cantate concerto ballade chanson berceuse cadence nocturne soprano fanfare choriste flûtiste harpiste batterie cymbale timbale triangle ukulélé trombone prélude opérette oratorio madrigal scherzo allegro andante'],
 ['Cosmos','#3d4a94','galaxie univers gravité éclipse météore planète zodiaque solstice mercure saturne neptune astronef équinoxe cratère lumière capsule station périgée antarès polaire callisto ganymède encelade lunette coupole antenne neutron électron éternité sidéral','cosmos'],
 ['Arts','#b23a3a','peinture sculpture aquarelle chevalet portrait mosaïque esquisse céramique sanguine broderie joaillier comédien ébéniste danseuse vernissage enluminure ferronnier cinéaste scénariste violoniste romancier dramaturge poétesse architecte maquette nuancier vermillon outremer symétrie silhouette'],
@@ -715,7 +715,7 @@ function giftDialog(){
 /* ---------- Carte ---------- */
 function renderMap(){
   RACE=race();const cur=curIdx();
-  let h=`<div class="top"><button class="mb" data-a="home" aria-label="Accueil">${BACK}</button><h1>La Voie</h1><span class="tr"><button class="dub" data-a="duel" aria-label="Duel Karmique">${SWORD}</button><span class="sc"><i class="orb"></i>${pts()}</span></span></div>`;
+  let h=`<div class="top"><button class="mb" data-a="home" aria-label="Accueil">${BACK}</button><h1>La Voie</h1><span class="sc"><i class="orb"></i>${pts()}</span></div>`;
   const DU=activeDuel();
   CH.forEach((c,ci)=>{for(let hf=0;hf<2;hf++){
     const base=ci*N+hf*15,locked=base>cur,H15=15;
@@ -734,9 +734,9 @@ function renderMap(){
   $('map').innerHTML=h+'<div class="foot"></div>';fillProfiles($('map'));
 }
 $('map').addEventListener('click',e=>{if(e.target.closest('[data-a=home]')){toHome();return}
-    if(e.target.closest('[data-a=duel]')){duelAsk();return}if(e.target.closest('[data-duel]')){startDuel();return}
+if(e.target.closest('[data-duel]')){startDuel();return}
     const av=e.target.closest('.pav');if(av){const r=RACE[av.dataset.id];if(!r)return;
-    dialog(`<img class="bigav" src="${phOf(PL[av.dataset.id])}" alt=""><h3>${esc(r.name)}</h3><div class="pvp"><i class="orb"></i>${r.pts}</div><div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`);return}const b=e.target.closest('.node');if(!b||b.classList.contains('lock'))return;start(+b.dataset.g)});
+    dialog(`<img class="bigav" src="${phOf(PL[av.dataset.id])}" alt=""><h3>${esc(r.name)}</h3><div class="pvp"><i class="orb"></i>${r.pts}</div>${av.dataset.id!==ACT?`<button class="dub big" data-a="dueltg" data-id="${esc(av.dataset.id)}" aria-label="Duel Karmique">${SWORD}</button>`:''}<div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`);return}const b=e.target.closest('.node');if(!b||b.classList.contains('lock'))return;start(+b.dataset.g)});
 function toMap(){clearInterval(tick);G=null;document.documentElement.style.removeProperty('--a');show('map');renderMap();
   const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'})}
 
@@ -1110,21 +1110,20 @@ function showDef(w){const el=$('def');if(!el||!w)return;const k=w.toLowerCase();
 const SWORD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></svg>';
 const OMBS=5;
 const deN=n=>(/^[aeiouyàâéèêëîïôûh]/i.test(n)?'d\u2019':'de ')+n;
-function duelList(){const r=[],res=P.dres||{};for(const id in PL){if(id===ACT)continue;(PL[id].duels||[]).forEach(du=>{if(res[du.id]===undefined)r.push({...du,by:id})})}
+function duelList(){const r=[],res=P.dres||{};for(const id in PL){if(id===ACT)continue;(PL[id].duels||[]).forEach(du=>{if(res[du.id]===undefined&&(!du.to||du.to===ACT))r.push({...du,by:id})})}
   return r.sort((a,b)=>a.ts-b.ts)}
 function activeDuel(){const D=duelList()[0];if(!D)return null;P.dpos=P.dpos||{};
   if(P.dpos[D.id]==null){P.dpos[D.id]=Math.min(curIdx(),TOTAL-1);save()}D.a=P.dpos[D.id];return D}
 const duelBlock=g=>{const D=activeDuel();return !!D&&g>D.a};
-function duelAsk(){const others=Object.keys(PL).filter(id=>id!==ACT),p=pts();
-  if(!others.length){dialog(`<div class="flx dz">${SWORD}</div><h3>Duel Karmique</h3><p>Il n'y a personne à défier pour l'instant.</p><div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`);return}
-  const nm=others.map(id=>esc(PL[id].name||'Joueur')).join(', ').replace(/, ([^,]*)$/,' et $1');
-  dialog(`<div class="flx dz">${SWORD}</div><h3>Duel Karmique</h3><p>Défie ${nm}. Le duel se dresse en rouge sur ${others.length>1?'leur':'sa'} Voie, avant ${others.length>1?'leur':'sa'} prochaine épreuve.</p>
+// un duel vise un seul joueur : on le lance depuis sa carte (toucher son portrait sur La Voie)
+function duelAsk(to){const q=PL[to];if(!q||to===ACT)return;const p=pts(),nm=esc(q.name||'Joueur');
+  dialog(`<img class="bigav dav" src="${phOf(q)}" alt=""><h3>Duel Karmique</h3><p>Défie ${nm}. Le duel se dresse en rouge sur sa Voie, avant sa prochaine épreuve.</p>
   <p>Vainqueur : +${DUELW}. Vaincu : −${DUELL}, et ces ${DUELL} points sont pour toi.</p><div class="pvp"><i class="orb"></i>${DUELC}</div>
-  ${p<DUELC?`<p>Il te faut ${DUELC} points, tu en as ${p}.</p><div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`:`<div class="btns"><button class="btn red" data-a="duelgo">Lancer le duel</button><button class="lnk" data-a="hide">Annuler</button></div>`}`)}
-function duelLaunch(){if(pts()<DUELC){hide();return}const used=new Set([...Object.values(P.v||{}),...(P.duels||[]).map(x=>x.d)].map(norm));
+  ${p<DUELC?`<p>Il te faut ${DUELC} points, tu en as ${p}.</p><div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`:`<div class="btns"><button class="btn red" data-a="duelgo" data-id="${esc(to)}">Lancer le duel</button><button class="lnk" data-a="hide">Annuler</button></div>`}`)}
+function duelLaunch(to){if(pts()<DUELC||!PL[to]||to===ACT){hide();return}const used=new Set([...Object.values(P.v||{}),...(P.duels||[]).map(x=>x.d)].map(norm));
   const b=[...(REST[6]||[]),...(REST[7]||[])].filter(d=>!used.has(norm(d)));const d=b[Math.random()*b.length|0];
-  const a=new Uint8Array(4);crypto.getRandomValues(a);P.duels=(P.duels||[]).concat({id:'d'+Date.now().toString(36)+[...a].map(x=>x.toString(36).slice(-1)).join(''),ts:Date.now(),d});
-  save();cloudPush(1);dialog(`<div class="flx dz">${SWORD}</div><h3>Le défi est lancé</h3><p>Tu sauras qui l'a relevé.</p><div class="btns"><button class="btn" data-a="hide">OK</button></div>`);refresh()}
+  const a=new Uint8Array(4);crypto.getRandomValues(a);P.duels=(P.duels||[]).concat({id:'d'+Date.now().toString(36)+[...a].map(x=>x.toString(36).slice(-1)).join(''),ts:Date.now(),d,to});
+  save();cloudPush(1);dialog(`<div class="flx dz">${SWORD}</div><h3>Le défi est lancé</h3><p>Tu sauras si ${esc(PL[to].name||'ton rival')} l'a relevé.</p><div class="btns"><button class="btn" data-a="hide">OK</button></div>`);refresh()}
 // annonces à l'accueil : nouveau défi reçu, résultats de mes défis
 function duelNews(){if(!ACT||!$('pop').hidden||$('home').hidden)return false;P.dsn=P.dsn||{};let h='',ch=0;
   const D=activeDuel();if(D&&!P.dsn['n'+D.id]){P.dsn['n'+D.id]=1;ch=1;
@@ -1168,7 +1167,8 @@ function dialog(h){$('popc').innerHTML=h.replace('<svg','<svg class="ic"');$('po
 function hide(){$('pop').hidden=true}
 $('pop').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='go')go();
-  else if(a==='duelgo')duelLaunch();
+  else if(a==='duelgo')duelLaunch(b.dataset.id);
+  else if(a==='dueltg')duelAsk(b.dataset.id);
   else if(a==='duelplay'){hide();startDuel()}
   else if(a==='ombgo')ombGo();
   else if(a==='next'){hide();start(G.g+1)}
