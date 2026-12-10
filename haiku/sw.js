@@ -1,7 +1,7 @@
 /* Hors-ligne : changer VERSION à chaque mise à jour. */
 const VERSION='haiku-v40';
 const MOTS='hkmots-2'; // cache du dictionnaire : changer seulement si mots/ change
-const FILES=['./','index.html','manifest.webmanifest','icon.svg','icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','bg/zen.jpg','bg/elements.jpg','bg/saisons.jpg','bg/jardin.jpg','bg/ocean.jpg','bg/cosmos.jpg','bg/zen2.jpg','bg/sentiments.jpg'];
+const FILES=['./','index.html','manifest.webmanifest','icon.svg','icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','bg/zen.jpg','bg/elements.jpg','bg/saisons.jpg','bg/jardin.jpg','bg/ocean.jpg','bg/cosmos.jpg','bg/zen2.jpg','bg/sentiments.jpg','bg/voyage.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k!==VERSION&&k.startsWith('haiku-'))||(k!==MOTS&&k.startsWith('hkmots-'))).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
