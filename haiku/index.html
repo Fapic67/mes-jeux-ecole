@@ -362,7 +362,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=38;
+const APPV=39;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -484,9 +484,11 @@ const dn=s=>{if(!s)return -1e6;const [y,m,d]=s.split('-').map(Number);return Mat
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 // earned = tous les points gagnés (éveil des chakras) ; pts = solde à dépenser (moins les lettres achetées dans Brume)
 const DUELC=10,DUELW=10,DUELL=5;
+// dG = duels que j'ai lancés et qu'un adversaire a perdus : je gagne ses 5 points
+const dG=()=>{const my=new Set((P.duels||[]).map(x=>x.id));if(!my.size)return 0;let n=0;for(const id in PL){const q=PL[id];if(q===P)continue;for(const k in (q.dres||{}))if(q.dres[k]===-1&&my.has(k))n++}return n};
 const dW=()=>Object.values(P.dres||{}).filter(v=>v===1).length,dL=()=>Object.values(P.dres||{}).filter(v=>v<=0).length;
 // duels : +10 par duel gagné (compte pour l'éveil), −5 par duel perdu et −10 par duel lancé (solde seulement)
-const earned=()=>sum(P.s)+sum(P.d)+P.bonus+DUELW*dW();
+const earned=()=>sum(P.s)+sum(P.d)+P.bonus+DUELW*dW()+DUELL*dG();
 const pts=()=>Math.max(0,earned()-(P.spent||0)-DUELC*(P.duels||[]).length-DUELL*dL());
 const HINTC=5,HINTMAX=2;
 const awake=()=>CHK.filter(c=>earned()>=c.at).length;
@@ -1117,7 +1119,7 @@ function duelAsk(){const others=Object.keys(PL).filter(id=>id!==ACT),p=pts();
   if(!others.length){dialog(`<div class="flx dz">${SWORD}</div><h3>Duel Karmique</h3><p>Il n'y a personne à défier pour l'instant.</p><div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`);return}
   const nm=others.map(id=>esc(PL[id].name||'Joueur')).join(', ').replace(/, ([^,]*)$/,' et $1');
   dialog(`<div class="flx dz">${SWORD}</div><h3>Duel Karmique</h3><p>Défie ${nm}. Le duel se dresse en rouge sur ${others.length>1?'leur':'sa'} Voie, avant ${others.length>1?'leur':'sa'} prochaine épreuve.</p>
-  <p>Vainqueur : +${DUELW}. Vaincu : −${DUELL}.</p><div class="pvp"><i class="orb"></i>${DUELC}</div>
+  <p>Vainqueur : +${DUELW}. Vaincu : −${DUELL}, et ces ${DUELL} points sont pour toi.</p><div class="pvp"><i class="orb"></i>${DUELC}</div>
   ${p<DUELC?`<p>Il te faut ${DUELC} points, tu en as ${p}.</p><div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`:`<div class="btns"><button class="btn red" data-a="duelgo">Lancer le duel</button><button class="lnk" data-a="hide">Annuler</button></div>`}`)}
 function duelLaunch(){if(pts()<DUELC){hide();return}const used=new Set([...Object.values(P.v||{}),...(P.duels||[]).map(x=>x.d)].map(norm));
   const b=[...(REST[6]||[]),...(REST[7]||[])].filter(d=>!used.has(norm(d)));const d=b[Math.random()*b.length|0];
@@ -1128,7 +1130,7 @@ function duelNews(){if(!ACT||!$('pop').hidden||$('home').hidden)return false;P.d
   const D=activeDuel();if(D&&!P.dsn['n'+D.id]){P.dsn['n'+D.id]=1;ch=1;
     h+=`<img class="bigav dav" src="${phOf(PL[D.by])}" alt=""><h3>${esc(PL[D.by].name||'Un joueur')} te lance un Duel Karmique</h3><p>Il t'attend en rouge sur La Voie, avant ta prochaine épreuve.</p>`}
   const res=[];(P.duels||[]).forEach(du=>{for(const id in PL){if(id===ACT)continue;const r=(PL[id].dres||{})[du.id];const k=du.id+':'+id;
-    if((r===1||r===-1)&&!P.dsn[k]){P.dsn[k]=1;ch=1;res.push(`<p class="dres ${r>0?'w':'l'}"><b>${esc(PL[id].name||'Joueur')}</b> ${r>0?`a relevé ton duel (+${DUELW})`:`a perdu ton duel (−${DUELL})`}</p>`)}}});
+    if((r===1||r===-1)&&!P.dsn[k]){P.dsn[k]=1;ch=1;res.push(`<p class="dres ${r>0?'w':'l'}"><b>${esc(PL[id].name||'Joueur')}</b> ${r>0?`a relevé ton duel (+${DUELW})`:`a perdu ton duel : +${DUELL} pour toi`}</p>`)}}});
   if(res.length)h+=(h?'':`<div class="flx dz">${SWORD}</div><h3>Duel Karmique</h3>`)+res.join('');
   if(ch)save();if(!h)return false;
   dialog(h+`<div class="btns">${D&&h.includes('te lance')?'<button class="btn red" data-a="duelplay">Relever le défi</button>':''}<button class="lnk" data-a="hide">Plus tard</button></div>`);return true}
