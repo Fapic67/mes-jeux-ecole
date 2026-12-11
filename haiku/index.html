@@ -291,7 +291,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 @keyframes dpulse{0%,100%{box-shadow:0 0 0 0 rgba(220,50,60,.6),0 0 14px 2px rgba(220,50,60,.5)}50%{box-shadow:0 0 0 14px rgba(220,50,60,0),0 0 26px 7px rgba(220,50,60,.8)}}
 .tr{display:flex;align-items:center;gap:12px}.dub{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff7a7a,#c8323c 70%);border:1.5px solid #ffb3b3;box-shadow:0 0 12px rgba(220,50,60,.45)}.dub svg{width:22px;height:22px}.dub.big{width:58px;height:58px;margin:10px auto 0;animation:dpulse 1.4s ease-in-out infinite}.dub.big svg,.card .dub.big svg.ic{width:30px;height:30px;color:#fff}
 .btn.red{background:linear-gradient(#e0484f,#b8262f);color:#fff;border-color:#ffb3b3}.flx.dz{color:#c8323c;width:52px;height:52px;filter:drop-shadow(0 0 10px rgba(220,50,60,.55))}.flx.dz svg{width:52px;height:52px}.dav{border:3px solid #c8323c}.pvp.dl{color:#c8323c}
-.tile.sh{background:color-mix(in srgb,#c8323c 82%,transparent);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.25)}
+.tile.kr{color:#c8323c;background:color-mix(in srgb,#c8323c 14%,var(--gl2))}.tile.sh{background:color-mix(in srgb,#c8323c 82%,transparent);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.25)}
 .omb{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;color:#c8323c;margin-bottom:6px}.omb img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #c8323c}
 .dres{margin:6px 0}.dres.w b{color:#3fae6a}.dres.l b{color:#c8323c}
 .def{margin:4px 0 6px;font-size:16px;line-height:1.4;color:var(--ink2);font-style:italic;max-height:120px;overflow:auto}.def small{display:block;margin-top:4px;font-size:11px;font-style:normal;opacity:.6}
@@ -362,7 +362,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=42;
+const APPV=43;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -1147,17 +1147,25 @@ function ombGo(){hide();if(!G||G.mode!=='ombre')return;P.dres=P.dres||{};P.dres[
 function ombTick(){if(!G||G.mode!=='ombre'||G.over){clearInterval(tick);return}const left=G.nx-Date.now();
   $('timer').firstElementChild.style.width=Math.max(0,left/(OMBS*1000)*100)+'%';$('timer').classList.toggle('low',G.rev.length>=G.w.length-2);
   while(G.nx<=Date.now()&&!G.over){ombSteal();G.nx+=OMBS*1000}}
-function ombSteal(){const c=[...G.w].map((_,i)=>i).filter(i=>!G.rev.includes(i));if(!c.length)return;G.rev.push(c[Math.random()*c.length|0]);draw();
-  const t=$('ro');const e=t&&t.children[G.rev[G.rev.length-1]];if(e)e.classList.add('rv');
+// lettre de la ligne du joueur : ce qu'il a tapé, sinon la lettre déjà dévoilée par l'ombre (pas besoin de la retaper)
+const ombComp=()=>G.cur.map((l,i)=>l||(G.rev.includes(i)?G.w[i]:''));
+function ombWin(){G.over=true;clearInterval(tick);const L=G.w.length;G.cur=[...G.w];draw();
+  $('rme').querySelectorAll('.tile').forEach((x,i)=>{x.classList.add('c','rv');x.style.animationDelay=i*70+'ms'});setTimeout(()=>duelEnd(true),L*70+500)}
+function ombSteal(){const c=[...G.w].map((_,i)=>i).filter(i=>!G.rev.includes(i));if(!c.length)return;G.rev.push(c[Math.random()*c.length|0]);
+  // mot complété par le joueur et la lettre que l'ombre vient de dévoiler : gagné (sauf si l'ombre a tout dévoilé)
+  if(!G.lock&&G.rev.length<G.w.length&&ombComp().join('')===G.w){ombWin();return}
+  draw();const t=$('ro');const e=t&&t.children[G.rev[G.rev.length-1]];if(e)e.classList.add('rv');
   if(G.rev.length>=G.w.length){G.over=true;clearInterval(tick);setTimeout(()=>duelEnd(false),700)}}
 function drawOmbre(){const D=G.duel;return `<div class="omb"><img src="${phOf(PL[D.by])}" alt=""><span>L'ombre ${deN(esc(PL[D.by]&&PL[D.by].name||'Joueur'))}</span></div>
   <div class="row" id="ro">${[...G.w].map((l,k)=>G.rev.includes(k)?`<div class="tile sh">${l}</div>`:'<div class="tile n"></div>').join('')}</div>
-  <div class="row" id="rme">${G.cur.map((l,k)=>`<div class="tile live${l?' f':''}${k===G.pos&&!G.over?' sel':''}" data-c="${k}">${l}</div>`).join('')}</div>`}
+  <div class="row" id="rme">${G.cur.map((l,k)=>{const r=!l&&G.rev.includes(k);return `<div class="tile live${l?' f':''}${r?' kr':''}${k===G.pos&&!G.over?' sel':''}" data-c="${k}">${l||(r?G.w[k]:'')}</div>`}).join('')}</div>`}
 function pressOmbre(k){if(!G.on)return;const L=G.w.length;
   if(k==='⌫'){if(G.cur[G.pos])G.cur[G.pos]='';else if(G.pos>0){G.pos--;G.cur[G.pos]=''}draw();return}
-  G.cur[G.pos]=k;const last=G.pos===L-1;if(!last)G.pos++;draw();if(!last||G.cur.includes(''))return;
-  const g=G.cur.join(''),G0=G;
-  if(g===G.w){G.over=true;clearInterval(tick);$('rme').querySelectorAll('.tile').forEach((x,i)=>{x.classList.add('c','rv');x.style.animationDelay=i*70+'ms'});setTimeout(()=>duelEnd(true),L*70+500);return}
+  G.cur[G.pos]=k;if(G.pos<L-1)G.pos++;
+  const c=ombComp();if(c.includes('')){draw();return}
+  const g=c.join(''),G0=G;
+  if(g===G.w){ombWin();return}
+  draw();
   G.lock=1;isWord(g).then(v=>{if(G!==G0||G.over)return;if(v===null){G.lock=0;noDic();return}
     const r=$('rme');if(r)r.classList.add('bad');shake('rme');if(v){G.err++;ombSteal()}
     setTimeout(()=>{if(G!==G0||G.over)return;G.lock=0;G.cur=Array(L).fill('');G.pos=0;draw()},550)})}
