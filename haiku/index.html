@@ -361,7 +361,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=45;
+const APPV=46;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -530,7 +530,7 @@ function mergeP(a,b){const n=(a.ts||0)>=(b.ts||0)?{...b,...a}:{...a,...b};
 const newId=()=>{const a=new Uint8Array(8);crypto.getRandomValues(a);return 'j'+[...a].map(x=>x.toString(36).slice(-1)).join('')+Date.now().toString(36).slice(-3)};
 function freshP(name,ts){const p=JSON.parse(P0);p.name=name;p.ts=ts==null?Date.now():ts;return p}
 function storePL(){SJ('hk_pl',PL);SJ('hk_del',DEL)}
-function setPlayer(id){ACT=id;localStorage.setItem('hk_act',id);P=PL[id];if(!P.aw)P.aw=awake();cleanV();localStorage.setItem('hk_me',String(P.name||'').trim().toLowerCase())}
+function setPlayer(id){ACT=id;localStorage.setItem('hk_act',id);P=PL[id];if(!P.aw)P.aw=awake();cleanV();duelStale();localStorage.setItem('hk_me',String(P.name||'').trim().toLowerCase())}
 // un seul joueur par téléphone : on retrouve toujours le sien (même id, sinon même nom, sinon le seul joueur) ; « Qui joue ? » seulement au tout premier lancement
 function findMe(){if(ACT&&PL[ACT])return ACT;const me=localStorage.getItem('hk_me')||'',ids=Object.keys(PL);
   if(me){const id=ids.find(i=>String(PL[i].name||'').trim().toLowerCase()===me);if(id)return id}return ids.length===1?ids[0]:''}
@@ -1117,7 +1117,9 @@ const duelBlock=g=>{const D=activeDuel();return !!D&&g>D.a};
 // un duel vise un seul joueur : on le lance depuis sa carte (toucher son portrait sur La Voie)
 // un joueur ne peut avoir qu'un duel en attente à la fois (quel que soit le joueur qui l'a lancé)
 function duelBusy(to){const q=PL[to];if(!q)return false;const res=q.dres||{};
-  for(const id in PL){if(id===to)continue;for(const du of (PL[id].duels||[]))if((!du.to||du.to===to)&&res[du.id]!==1&&res[du.id]!==-1)return true}return false}
+  for(const id in PL){if(id===to)continue;for(const du of (PL[id].duels||[]))if((!du.to||du.to===to)&&res[du.id]===undefined)return true}return false}
+// duel commencé puis abandonné (appli fermée pendant la montée) : il reste « en cours » (0) ; hors partie, il compte comme perdu
+function duelStale(){const r=P.dres||{};let ch=0;for(const k in r)if(r[k]===0&&!(G&&G.duel&&G.duel.id===k)){r[k]=-1;ch=1}if(ch)save()}
 function duelAsk(to){const q=PL[to];if(!q||to===ACT)return;const p=pts(),nm=esc(q.name||'Joueur');
   if(duelBusy(to)){dialog(`<img class="bigav dav" src="${phOf(q)}" alt=""><h3>Duel Karmique</h3><p>${nm} a déjà un duel en attente. Attends qu'il soit joué pour en lancer un autre.</p><div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`);return}
   dialog(`<img class="bigav dav" src="${phOf(q)}" alt=""><h3>Duel Karmique</h3><p>Défie ${nm}. Le duel se dresse en rouge sur sa Voie, avant sa prochaine épreuve.</p>
