@@ -384,6 +384,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 .gh .ghost#back:active{transform:scale(.92)}
 .gh .gt b{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
 .top:has(.mb),body.aura .top:has(.mb){box-shadow:none;border:0}
+.ascg{margin:2px 0 0;color:#2f9e62;font-weight:700}
 /* chakras ajoutés (v85) */
 img.gold,.pav img.gold{border:3px solid #e8c25a!important;box-shadow:0 0 0 2px rgba(255,226,150,.35),0 0 14px rgba(240,196,80,.8)!important}
 html.night #home::before{filter:brightness(.5) saturate(.85)}
@@ -462,7 +463,7 @@ html.tl-verre .tile:not(.c):not(.p):not(.a):not(.n),.ts.t-verre{background:linea
 
 <script>
 {
-const APPV=85;
+const APPV=86;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements','elements2'],
@@ -1443,7 +1444,7 @@ function ascWords(id){const r=rng(hash('asc'+id)),out=[];for(const L of ASCL){co
 function startDuel(){const D=activeDuel();if(!D){toMap();return}const ci=Math.floor(D.a/N),hf=D.a%N>=15;
   G={duel:D,asc:{k:0,left:ASCN,ws:ascWords(D.id)},mode:'motus',sp:null,ci,i:D.a%N,rows:[],over:false,lock:0,err:0,rv:-1};ascWord();
   setGame('Ascension','#c8323c',(hf&&CH[ci][4])||CH[ci][3]);$('timer').hidden=true;show('game');draw();fit();
-  dialog(`<img class="bigav dav" src="${phOf(PL[D.by])}" alt=""><h3>Duel Karmique</h3><p>${esc(PL[D.by].name||'Un joueur')} te défie à l'Ascension : ${ASCL.length} mots mystères, de ${ASCL[0]} à ${ASCL[ASCL.length-1]} lettres, et ${ASCN} essais pour toute la montée.</p>
+  dialog(`<img class="bigav dav" src="${phOf(PL[D.by])}" alt=""><h3>Duel Karmique</h3><p>${esc(PL[D.by].name||'Un joueur')} te défie à l'Ascension : ${ASCL.length} mots mystères, de ${ASCL[0]} à ${ASCL[ASCL.length-1]} lettres, et ${ASCN} essais pour toute la montée. Chaque mot trouvé te rend un essai.</p>
   <p>Un mot non trouvé ou plus d'essais : perdu. Gagné : +${DUELW}. Perdu : −${DUELL}. Fuir, c'est perdre.</p><div class="btns"><button class="btn red" data-a="ascgo">Commencer la montée</button>${shieldBtn()}<button class="lnk" data-a="map">Plus tard</button></div>`)}
 function ascWord(){const a=G.asc,d=a.ws[a.k],w=norm(d);Object.assign(G,{w,d,max:Math.min(6,a.left),rows:[],cur:Array(w.length).fill(''),pos:0,kn:null,rev:[],over:false,lock:0});dicLoad(w.length)}
 function ascGo(){hide();if(!G||!G.asc)return;P.dres=P.dres||{};P.dres[G.duel.id]=0;save();G.on=1}
@@ -1453,8 +1454,8 @@ function ascStep(win){const a=G.asc;a.left-=G.rows.length;G.over=true;
   if(!win){duelEnd(false,a.left<=0?'Plus d\'essais':'Le mot résiste');return}
   if(a.k>=ASCL.length-1){duelEnd(true);return}
   if(hasO('son'))bowl();if(hasO('voix'))speak(G.d);
-  if(a.left<=0){duelEnd(false,'Plus d\'essais');return}
-  dialog(`<div class="word">${G.d}</div>${DEFP}<div class="ascb big">${ASCL.map((L,k)=>`<i class="${k<=a.k?'ok':k===a.k+1?'now':''}">${L}</i>`).join('')}</div><p>Encore ${ASCL.length-1-a.k} mot${ASCL.length-2-a.k?'s':''}, il te reste ${a.left} essai${a.left>1?'s':''}.</p><div class="btns"><button class="btn red" data-a="ascnext">Mot suivant</button></div>`);showDef(G.d)}
+  a.left++; // chaque mot trouvé rend un essai à la réserve
+  dialog(`<div class="word">${G.d}</div>${DEFP}<div class="ascb big">${ASCL.map((L,k)=>`<i class="${k<=a.k?'ok':k===a.k+1?'now':''}">${L}</i>`).join('')}</div><p class="ascg">+1 essai</p><p>Encore ${ASCL.length-1-a.k} mot${ASCL.length-2-a.k?'s':''}, il te reste ${a.left} essai${a.left>1?'s':''}.</p><div class="btns"><button class="btn red" data-a="ascnext">Mot suivant</button></div>`);showDef(G.d)}
 function ascNext(){hide();if(!G||!G.asc)return;G.asc.k++;ascWord();draw();fit()}
 function duelEnd(win,why){clearInterval(tick);if(!G||!G.duel)return;G.over=true;P.dres=P.dres||{};P.dres[G.duel.id]=win?1:-1;save();cloudPush(1);
   if(win)celebrate();
