@@ -17,17 +17,17 @@ Vertical 9:16 minimalist flat vector illustration of an old stone archway covere
 Vertical 9:16 minimalist flat vector illustration of a hilltop oak tree with a wooden swing, a crescent moon, a few glowing fireflies, a path of small lanterns leading to a cozy cottage, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of deep blue, lavender, soft rose and candle gold, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Océan II (`ocean2`) · manquante
+## [x] Océan II (`ocean2`) · manquante
 ```
 Vertical 9:16 minimalist flat vector illustration of a calm sea at sunset with a lighthouse on a distant rock, and below the waterline simple coral shapes, seaweed and a sea turtle, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of turquoise, deep blue, coral and peach, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Saveurs I (`saveurs`) · manquante
+## [x] Saveurs I (`saveurs`) · manquante
 ```
 Vertical 9:16 minimalist flat vector illustration of a terraced orchard with round apricot trees, a small wooden table with a teapot and a bowl of fruit, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of apricot, honey, terracotta and sage green, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Saveurs II (`saveurs2`) · manquante
+## [x] Saveurs II (`saveurs2`) · manquante
 ```
 Vertical 9:16 minimalist flat vector illustration of a small village market square with striped awnings, fruit stalls and a string of warm lights, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of berry red, butter yellow, olive green and amber, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
