@@ -32,7 +32,7 @@ Vertical 9:16 minimalist flat vector illustration of a terraced orchard with rou
 Vertical 9:16 minimalist flat vector illustration of a small village market square with striped awnings, fruit stalls and a string of warm lights, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of berry red, butter yellow, olive green and amber, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Voyage II (`voyage2`) · manquante
+## [x] Voyage II (`voyage2`) · manquante
 ```
 Vertical 9:16 minimalist flat vector illustration of a small steam train crossing a stone viaduct over a green valley, a winding river, a harbor town far away, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of sunset orange, teal, ochre and soft violet, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
@@ -62,17 +62,17 @@ Vertical 9:16 minimalist flat vector illustration of a sunny artist studio openi
 Vertical 9:16 minimalist flat vector illustration of a calm lake at sunrise with a pink lotus flower, smooth round stones, distant misty mountains, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of peach, lavender, rose and soft blue, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Zen II (`zen2`) · à refaire
+## [x] Zen II (`zen2`) · à refaire
 ```
 Vertical 9:16 minimalist flat vector illustration of a bamboo forest path with a stone lantern and a small red torii gate in the mist, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of sage green, mist white, soft red and pale gold, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Éléments I (`elements`) · à refaire
+## [x] Éléments I (`elements`) · à refaire
 ```
 Vertical 9:16 minimalist flat vector illustration of gentle rain over rolling hills, distant storm clouds with a warm glow, a small winding river, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of storm blue, grey, moss green and amber, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Saisons I (`saisons`) · à refaire
+## [x] Saisons I (`saisons`) · à refaire
 ```
 Vertical 9:16 minimalist flat vector illustration of a misty forest in autumn with an orange maple tree, a few falling leaves and soft sunbeams, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of orange, warm green, soft pink and cream, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
@@ -82,12 +82,12 @@ Vertical 9:16 minimalist flat vector illustration of a misty forest in autumn wi
 Vertical 9:16 minimalist flat vector illustration of a snowy lakeside log cabin with a small wooden pier, snow-covered pine trees and mountains at sunset, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of peach, lavender, snow white and pale blue, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Jardin I (`jardin`) · à refaire
+## [x] Jardin I (`jardin`) · à refaire
 ```
 Vertical 9:16 minimalist flat vector illustration of a flower garden with a small wooden gate, a lily pond and a few butterflies, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of fresh green, pink, buttercup yellow and sky blue, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Sentiments I (`sentiments`) · à refaire
+## [x] Sentiments I (`sentiments`) · à refaire
 ```
 Vertical 9:16 minimalist flat vector illustration of two trees whose branches intertwine on a gentle hill at sunset, a few soft clouds, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of rose, peach, lilac and warm gold, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
