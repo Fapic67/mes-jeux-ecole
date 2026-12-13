@@ -181,7 +181,8 @@ button.pill{font-family:inherit;line-height:inherit;cursor:pointer}button.pill:a
 @keyframes flick{50%{transform:scaleY(1.06) skewX(-2deg)}}
 .cd{display:flex;align-items:center;gap:2px;font-size:15px;opacity:.9;margin-left:4px}.cd svg{width:18px;height:18px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#home #voie{position:relative;min-height:96px;overflow:hidden;padding:0;color:#fff;background:linear-gradient(90deg,rgba(12,20,44,.62),rgba(12,20,44,.12) 70%),var(--vb,url(bg/zen.jpg)) center 60%/cover;border:1px solid rgba(255,255,255,.55)}
+#home #voie{position:relative;min-height:96px;overflow:hidden;padding:0;color:#fff;background:rgba(12,20,44,.3);border:1px solid rgba(255,255,255,.55);isolation:isolate}
+#voie::before{content:"";position:absolute;inset:-14px;z-index:-1;background:linear-gradient(90deg,rgba(12,20,44,.55),rgba(12,20,44,.1) 70%),var(--vb,url(bg/zen.jpg)) center 60%/cover;filter:blur(5px) saturate(1.15)}
 #voie svg{position:absolute;right:0;top:0;height:100%;width:62%}
 #voie .vt{position:absolute;left:18px;top:50%;transform:translateY(-50%);text-align:left;pointer-events:none}
 #voie .vt b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:25px;line-height:1.1;text-shadow:0 2px 10px rgba(0,0,0,.55)}
@@ -381,7 +382,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=52;
+const APPV=53;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
