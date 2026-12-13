@@ -287,6 +287,9 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Qui joue ? */
 [hidden]{display:none!important}
+.pav.on img{border:3px solid #8f6cf2;animation:onp 1.8s ease-in-out infinite}
+@keyframes onp{0%,100%{box-shadow:0 0 0 0 rgba(143,108,242,.75)}50%{box-shadow:0 0 0 6px rgba(143,108,242,0),0 0 12px 3px rgba(143,108,242,.6)}}
+.onl{display:flex;align-items:center;justify-content:center;gap:7px;margin:2px 0 4px;color:#6a4fd6;font-weight:600}.onl i{width:9px;height:9px;border-radius:50%;background:#8f6cf2;animation:onp 1.8s ease-in-out infinite}
 .node.duel{width:50px;height:50px;color:#fff;background:radial-gradient(circle at 35% 30%,#ff7a7a,#c8323c 70%);border:2px solid #ffb3b3;animation:dpulse 1.4s ease-in-out infinite;z-index:3;cursor:pointer}.node.duel svg{width:26px;height:26px}
 @keyframes dpulse{0%,100%{box-shadow:0 0 0 0 rgba(220,50,60,.6),0 0 14px 2px rgba(220,50,60,.5)}50%{box-shadow:0 0 0 14px rgba(220,50,60,0),0 0 26px 7px rgba(220,50,60,.8)}}
 .tr{display:flex;align-items:center;gap:12px}.dub{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff7a7a,#c8323c 70%);border:1.5px solid #ffb3b3;box-shadow:0 0 12px rgba(220,50,60,.45)}.dub svg{width:22px;height:22px}.dub.big{width:58px;height:58px;margin:10px auto 0;animation:dpulse 1.4s ease-in-out infinite}.dub.big svg,.card .dub.big svg.ic{width:30px;height:30px;color:#fff}
@@ -361,7 +364,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=47;
+const APPV=48;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -566,10 +569,16 @@ function applyN(N){let ch=false;
   if(ch){storePL();const me=findMe();if(me)setPlayer(me);else{ACT='';localStorage.removeItem('hk_act')}}
   return ch}
 async function syncNow(){if(!GRP||SYN.busy)return false;SYN.busy=1;let ch=false;
-  try{const N=await pull(GRP);ch=applyN(N);const body=JSON.stringify({v:1,app:'haiku',pl:PL,del:DEL});
-    if(body!==SYN.h){await push(GRP,body);SYN.h=body}SYN.last=Date.now();localStorage.setItem('hk_last',SYN.last);SYN.err='';return true}
-  catch(e){SYN.err=String(e&&e.message||e);return false}
-  finally{SYN.busy=0;if(ch&&!ACT&&$('who').hidden&&$('game').hidden)toWho();else if(ch||!$('who').hidden)refresh();if(!$('pop').hidden&&$('gst'))$('gst').textContent=grpState()}}
+  try{const N=await pull(GRP);ch=applyN(N);onlineOf(N);const body=JSON.stringify({v:1,app:'haiku',pl:PL,del:DEL}),vis=document.hidden?0:1;
+    // présence : chaque téléphone visible republie toutes les 40 s (joueur actif + heure) ; en arrière-plan, il se déclare absent
+    if(body!==SYN.h||vis!==SYN.vis||(vis&&Date.now()-(SYN.pt||0)>40000)){await push(GRP,body.slice(0,-1)+`,"me":${JSON.stringify(ACT||'')},"at":${Date.now()},"vis":${vis}}`);SYN.h=body;SYN.vis=vis;SYN.pt=Date.now()}SYN.last=Date.now();localStorage.setItem('hk_last',SYN.last);SYN.err='';return true}
+  catch(e){SYN.err=String(e&&e.message||e);ONL={};return false}
+  finally{SYN.busy=0;const ok=onKey()!==SYN.ok;SYN.ok=onKey();if(ch&&!ACT&&$('who').hidden&&$('game').hidden)toWho();else if(ch||ok||!$('who').hidden)refresh();if(!$('pop').hidden&&$('gst'))$('gst').textContent=grpState()}}
+// joueurs connectés (autres téléphones dont l'appli est ouverte) : ONL = {joueur: heure du dernier signe}
+let ONL={};
+function onlineOf(N){const o={};for(const u in N){const d=N[u];if(d&&d.me&&d.vis&&Math.abs(Date.now()-(+d.at||0))<100000)o[d.me]=+d.at}ONL=o}
+const isOn=id=>id!==ACT&&!!ONL[id]&&Math.abs(Date.now()-ONL[id])<100000;
+const onKey=()=>Object.keys(PL).filter(isOn).sort().join(',');
 function cloudPush(now){if(!GRP)return;clearTimeout(pushT);pushT=setTimeout(syncNow,now?50:1500)}
 setInterval(()=>{if(GRP&&!document.hidden)syncNow()},45000);
 document.addEventListener('visibilitychange',()=>{if(GRP)syncNow()});
@@ -728,14 +737,14 @@ function renderMap(){
       h+=`<button class="node ${st}${sp?' sp':''}" style="left:${x}%;top:${y}px" data-g="${g}" aria-label="${c[0]} étape ${i+1}">${sp?IC[sp]:MI[modeOf(i)]?MI[modeOf(i)].ic:i+1}${isDone(g)?`<span class="st">${CK(P.s[g])}</span>`:''}</button>`});
     if(DU&&DU.a>=base&&DU.a<base+H15){const j=DU.a-base,[x0,y0]=pt2[j],[x1,y1]=j<H15-1?pt2[j+1]:[x0,y0+90];const xm=(x0+x1)/2,sd=x0>55?'+':'-';h+=`<button class="node duel" data-duel="1" style="left:calc(${xm}% ${sd} 30px);top:${(y0+y1)/2+8}px" aria-label="Duel Karmique">${SWORD}</button>`}
     const here={};for(const id in RACE){const c=RACE[id].cur;if(c>=base&&c<base+H15)(here[c]=here[c]||[]).push(id)}
-    for(const c in here)here[c].forEach((id,k)=>{const [x,y]=pt2[c-base];const l=x>55;h+=`<span class="pav${l?' l':''}" data-id="${esc(id)}" style="left:calc(${x}% ${l?'-':'+'} 38px);top:${y-22+k*44}px"><img data-u="${esc(id)}" alt=""><b><i class="orb"></i>${RACE[id].pts}</b></span>`});
+    for(const c in here)here[c].forEach((id,k)=>{const [x,y]=pt2[c-base];const l=x>55;h+=`<span class="pav${l?' l':''}${isOn(id)?' on':''}" data-id="${esc(id)}" style="left:calc(${x}% ${l?'-':'+'} 38px);top:${y-22+k*44}px"><img data-u="${esc(id)}" alt=""><b><i class="orb"></i>${RACE[id].pts}</b></span>`});
     h+='</div></section>'}});
   $('map').innerHTML=h+'<div class="foot"></div>';fillProfiles($('map'));
 }
 $('map').addEventListener('click',e=>{if(e.target.closest('[data-a=home]')){toHome();return}
 if(e.target.closest('[data-duel]')){startDuel();return}
     const av=e.target.closest('.pav');if(av){const r=RACE[av.dataset.id];if(!r)return;
-    dialog(`<img class="bigav" src="${phOf(PL[av.dataset.id])}" alt=""><h3>${esc(r.name)}</h3><div class="pvp"><i class="orb"></i>${r.pts}</div>${av.dataset.id!==ACT?`<button class="dub big" data-a="dueltg" data-id="${esc(av.dataset.id)}" aria-label="Duel Karmique">${SWORD}</button>`:''}<div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`);return}const b=e.target.closest('.node');if(!b||b.classList.contains('lock'))return;start(+b.dataset.g)});
+    dialog(`<img class="bigav" src="${phOf(PL[av.dataset.id])}" alt=""><h3>${esc(r.name)}</h3>${isOn(av.dataset.id)?'<p class="onl"><i></i>Connecté</p>':''}<div class="pvp"><i class="orb"></i>${r.pts}</div>${av.dataset.id!==ACT?`<button class="dub big" data-a="dueltg" data-id="${esc(av.dataset.id)}" aria-label="Duel Karmique">${SWORD}</button>`:''}<div class="btns"><button class="lnk" data-a="hide">Fermer</button></div>`);return}const b=e.target.closest('.node');if(!b||b.classList.contains('lock'))return;start(+b.dataset.g)});
 function toMap(){clearInterval(tick);G=null;document.documentElement.style.removeProperty('--a');show('map');renderMap();
   const c=document.querySelector('.node.cur');if(c)c.scrollIntoView({block:'center'})}
 
