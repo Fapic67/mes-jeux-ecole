@@ -49,3 +49,6 @@ Sur La Voie, toucher le portrait d'un autre joueur ouvre sa carte avec le bouton
 ## Recueil et Cycles
 - **Recueil** (bouton de l'accueil, écran `#rec`, `renderRec`) : mots trouvés par chapitre (`P.rec = {chapitre: [mots], j: [mots du jour]}`, `recWin` à chaque réussite, `recBuild` reconstruit d'après les étapes réussies au premier passage), « ? » pour les étapes restantes du cycle, toucher un mot = sa définition ; chapitre terminé = son haïku (`HAIKU`, 12 haïkus 5-7-5 écrits pour l'appli, `P.hk`).
 - **Cycles** : La Voie terminée, « Renaître » (accueil ou bas de La Voie) remet les étapes à zéro avec de nouveaux mots (`P.cyc`, points des étapes passées gardés dans `P.ks`) ; épreuves plus dures (`hd()` : un essai de moins au cycle II, deux ensuite ; Sommet 3 essais ; Vitesse −15 % puis −30 %). Badge du cycle (II, III…) sur le portrait de La Voie. Synchronisation : le cycle le plus avancé fait foi pour les étapes (`mergeP`).
+
+## Méditation (v50)
+Bouton « Méditation » de l'accueil : mots de 5 à 7 lettres à l'infini, 6 essais chacun, sans points ni flamme. Une série s'arrête au premier mot perdu ; record de mots enchaînés par joueur (`P.med`, synchronisé, maximum). Les mots trouvés entrent dans la section « Méditation » du Recueil.
