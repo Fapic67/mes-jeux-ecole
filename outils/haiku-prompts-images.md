@@ -1,59 +1,124 @@
-# Haïku : prompts des images de chapitre qui manquent
+# Haïku : prompts des images de chapitre (style épuré)
 
-Dans l'ordre de La Voie. Une image est faite quand `haiku/bg/<clé>.jpg` existe et que le chapitre la cite dans `CH` (`haiku/index.html`). Image reçue : 900 px de large, JPEG q82, puis ajout à `CH`, à `FILES` de `haiku/sw.js`, nouvelle version.
+Nouveau style choisi par l'utilisateur (exemple Saisons II, fait avec Nano Banana) : illustration vectorielle plate et minimaliste, dégradés pastel, formes simples, beaucoup de ciel vide. Ordre : d'abord les images qui manquent sur La Voie, puis les images actuelles (très détaillées) à refaire dans ce style. `[x]` = image dans ce style intégrée (`haiku/bg/<clé>.jpg`, 900 px de large, JPEG q82, citée dans `CH` de `haiku/index.html` et dans `FILES` de `haiku/sw.js`, nouvelle version).
 
-## Éléments II (`elements2`)
+## [ ] Éléments II (`elements2`) · manquante
 ```
-Vertical 9:16 dreamy windswept coastline at dusk, dramatic sea cliffs of dark volcanic rock, powerful turquoise waves crashing into white foam, a distant volcano breathing a soft plume of smoke under glowing clouds, wild grasses bending in the wind, a small lighthouse on the headland, palette of storm blue, slate grey, ember orange and sea-foam white, powerful yet calm mood, painterly digital art, soft focus, large open sky in the upper third, no people, no text, no watermark
-```
-
-## Jardin II (`jardin2`)
-```
-Vertical 9:16 dreamy secret garden at golden hour, an old stone archway covered in climbing roses and wisteria, a small fountain with a stone basin, a winding gravel path between lush flower beds of peonies, foxgloves and lavender, butterflies and bees in the warm light, a wooden watering can on a bench, palette of rose, violet, fresh green and honey gold, peaceful and blooming mood, painterly digital art, soft focus, large open sky in the upper third, no people, no text, no watermark
+Vertical 9:16 minimalist flat vector illustration of a rocky sea cliff with a small lighthouse, rolling waves with soft white foam, a distant volcano with a gentle plume of smoke, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of slate blue, sea green, soft coral and warm grey, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## Sentiments II (`sentiments2`)
+## [ ] Jardin II (`jardin2`) · manquante
 ```
-Vertical 9:16 dreamy landscape at blue hour, a quiet hilltop with a single old swing hanging from a large oak tree, a field of glowing fireflies, a soft crescent moon and first stars, a small path lined with lanterns leading to a cozy cottage, gentle mist in the valley below, palette of deep blue, soft rose, lavender and candle gold, tender and nostalgic mood, painterly digital art, soft focus, large open sky in the upper third, no people, no text, no watermark
-```
-
-## Océan II (`ocean2`)
-```
-Vertical 9:16 dreamy seascape split view, calm turquoise sea surface at sunset in the upper part with a distant lighthouse, and below the waterline a luminous underwater world with coral reefs, swaying seaweed, schools of small fish, a sea turtle and soft rays of light piercing the water, palette of turquoise, deep blue, coral pink and sunset gold, mysterious and peaceful mood, painterly digital art, soft focus, no people, no text, no watermark
+Vertical 9:16 minimalist flat vector illustration of an old stone archway covered in climbing roses, a small round fountain, a gravel path between rounded flower beds, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of dusty rose, sage green, lavender and honey, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## Saveurs I (`saveurs`)
+## [ ] Sentiments II (`sentiments2`) · manquante
 ```
-Vertical 9:16 dreamy landscape at golden hour, a peaceful orchard and terraced hillside with orange and apricot trees heavy with ripe fruit, a small rustic wooden table under a tree with a ceramic teapot, a bowl of fresh fruit, honey jar and a few spices, steam rising gently from the tea, warm palette of apricot, honey gold, terracotta and soft sage green, cozy and delicious mood, painterly digital art, soft focus, large open sky in the upper third, no people, no text, no watermark
-```
-
-## Saveurs II (`saveurs2`)
-```
-Vertical 9:16 dreamy village scene at early evening, a cobblestone market square with small stalls of colorful fruits, vegetables, cheeses and fresh bread under striped awnings, string lights glowing above, a bakery window with pastries, herbs and flowers in pots, warm light from the houses, palette of berry red, butter yellow, olive green and warm amber, cheerful and appetizing mood, painterly digital art, soft focus, large open sky in the upper third, no people, no text, no watermark
+Vertical 9:16 minimalist flat vector illustration of a hilltop oak tree with a wooden swing, a crescent moon, a few glowing fireflies, a path of small lanterns leading to a cozy cottage, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of deep blue, lavender, soft rose and candle gold, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## Voyage II (`voyage2`)
+## [ ] Océan II (`ocean2`) · manquante
 ```
-Vertical 9:16 dreamy landscape at sunset, an old steam train crossing a high stone viaduct over a green valley, a river winding below, a small harbor town with colorful houses in the distance, a flock of birds flying toward golden clouds, a vintage suitcase and map resting on a rock in the foreground, palette of sunset orange, teal, warm ochre and soft violet, adventurous and nostalgic mood, painterly digital art, soft focus, large open sky in the upper third, no people, no text, no watermark
-```
-
-## Musique II (`musique2`)
-```
-Vertical 9:16 dreamy landscape at night, an open-air wooden stage in a forest clearing lit by lanterns and fairy lights, a harp and a cello resting on the stage, glowing musical notes floating up toward a starry sky, fireflies dancing among the trees, a calm stream reflecting the lights, palette of midnight blue, warm gold, emerald and soft magenta, enchanting and melodious mood, painterly digital art, soft focus, large open sky in the upper third with stars, no people, no text, no watermark
+Vertical 9:16 minimalist flat vector illustration of a calm sea at sunset with a lighthouse on a distant rock, and below the waterline simple coral shapes, seaweed and a sea turtle, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of turquoise, deep blue, coral and peach, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## Cosmos II (`cosmos2`)
+## [ ] Saveurs I (`saveurs`) · manquante
 ```
-Vertical 9:16 dreamy deep space scene, a vast colorful nebula in pink, violet and teal, a glowing spiral galaxy, a ringed planet and its small moons in the foreground, scattered bright stars and a gentle comet trail, soft cosmic dust clouds, palette of deep indigo, magenta, turquoise and starlight white, awe-inspiring and peaceful mood, painterly digital art, soft focus, no people, no text, no watermark
-```
-
-## Arts I (`arts`)
-```
-Vertical 9:16 dreamy landscape in soft morning light, a painter's wooden easel with a half-finished canvas on a flowering hilltop, a palette of bright paints and brushes in a jar beside it, a small sculpture and a stack of sketchbooks on a stone wall, ribbons of colorful paint swirling softly through the air like a rainbow, a village of pastel houses in the valley below, palette of turquoise, coral, buttercup yellow and lilac, joyful and creative mood, painterly digital art, soft focus, large open sky in the upper third, no people, no text, no watermark
+Vertical 9:16 minimalist flat vector illustration of a terraced orchard with round apricot trees, a small wooden table with a teapot and a bowl of fruit, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of apricot, honey, terracotta and sage green, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## Arts II (`arts2`)
+## [ ] Saveurs II (`saveurs2`) · manquante
 ```
-Vertical 9:16 dreamy scene at golden hour, a sunlit artist's studio opening onto a garden, tall windows, a potter's wheel with a clay vase, a sculpture under a cloth, colorful paintings leaning against the walls, a typewriter and an old camera on a wooden table, dust motes glowing in the light, climbing vines at the window, palette of warm ochre, sage green, rose and cream, inspired and calm mood, painterly digital art, soft focus, no people, no text, no watermark
+Vertical 9:16 minimalist flat vector illustration of a small village market square with striped awnings, fruit stalls and a string of warm lights, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of berry red, butter yellow, olive green and amber, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Voyage II (`voyage2`) · manquante
+```
+Vertical 9:16 minimalist flat vector illustration of a small steam train crossing a stone viaduct over a green valley, a winding river, a harbor town far away, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of sunset orange, teal, ochre and soft violet, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Musique II (`musique2`) · manquante
+```
+Vertical 9:16 minimalist flat vector illustration of a small wooden stage in a forest clearing lit by lanterns, a harp, a few musical notes floating up toward a starry sky, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of midnight blue, warm gold, emerald and soft magenta, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Cosmos II (`cosmos2`) · manquante
+```
+Vertical 9:16 minimalist flat vector illustration of a ringed planet with two small moons, a soft nebula, scattered stars and a gentle comet, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of indigo, magenta, turquoise and starlight white, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Arts I (`arts`) · manquante
+```
+Vertical 9:16 minimalist flat vector illustration of a painter's easel with a canvas on a flowering hilltop, soft ribbons of color in the sky, a pastel village in the valley, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of turquoise, coral, buttercup yellow and lilac, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Arts II (`arts2`) · manquante
+```
+Vertical 9:16 minimalist flat vector illustration of a sunny artist studio opening onto a garden, a potter's wheel with a vase, paintings leaning against the wall, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of warm ochre, sage green, rose and cream, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Zen I (`zen`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of a calm lake at sunrise with a pink lotus flower, smooth round stones, distant misty mountains, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of peach, lavender, rose and soft blue, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Zen II (`zen2`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of a bamboo forest path with a stone lantern and a small red torii gate in the mist, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of sage green, mist white, soft red and pale gold, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Éléments I (`elements`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of gentle rain over rolling hills, distant storm clouds with a warm glow, a small winding river, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of storm blue, grey, moss green and amber, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Saisons I (`saisons`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of a misty forest in autumn with an orange maple tree, a few falling leaves and soft sunbeams, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of orange, warm green, soft pink and cream, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [x] Saisons II (`saisons2`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of a snowy lakeside log cabin with a small wooden pier, snow-covered pine trees and mountains at sunset, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of peach, lavender, snow white and pale blue, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Jardin I (`jardin`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of a flower garden with a small wooden gate, a lily pond and a few butterflies, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of fresh green, pink, buttercup yellow and sky blue, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Sentiments I (`sentiments`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of two trees whose branches intertwine on a gentle hill at sunset, a few soft clouds, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of rose, peach, lilac and warm gold, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Océan I (`ocean`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of a quiet sandy beach with a palm tree, gentle waves and a small sailboat on the horizon, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of turquoise, sand, coral and sky blue, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Voyage I (`voyage`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of a winding road through green mountains toward the horizon, a few hot air balloons in the sky, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of teal, ochre, sky blue and soft orange, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Musique I (`musique`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of a grand piano on a lakeside wooden pier at dusk, a few musical notes floating over the water, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of violet, rose, gold and deep blue, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Cosmos I (`cosmos`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of a night sky over rolling hills with the Milky Way, a crescent moon and a small observatory dome, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of indigo, violet, silver and soft teal, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Sagesse I (`sagesse`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of an ancient stone library ruin on a misty mountain ledge, an old tree and a calm owl on a branch, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of misty blue, stone grey, moss green and soft gold, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
+```
+
+## [ ] Sagesse II (`sagesse2`) · à refaire
+```
+Vertical 9:16 minimalist flat vector illustration of a mountain summit above a sea of clouds, a simple stone bench, a glowing lantern and the first stars, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of deep violet, rose, silver and lantern gold, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
