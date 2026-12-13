@@ -51,7 +51,7 @@ button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 .chap p{margin:4px 0 0;color:var(--ink2);font-size:15px}
 .chap.locked{opacity:.5}
 .chap.cbg{position:relative;isolation:isolate;overflow:hidden}
-.chap.cbg::before{content:"";position:absolute;inset:-8px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(10,14,32,.12),rgba(10,14,32,.4)),var(--cb) center/cover;filter:blur(3px) saturate(1.1)}
+.chap.cbg::before{content:"";position:absolute;inset:-40px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(10,14,32,.3),rgba(10,14,32,.55)),var(--cb) center/cover;filter:blur(16px) saturate(1.15)}
 .fbk{position:fixed;left:8px;top:50%;z-index:30;width:46px;height:46px;margin-top:-23px;border-radius:50%;display:grid;place-items:center;padding:0;color:#fff;background:rgba(20,24,50,.38);border:1px solid rgba(255,255,255,.5);
  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;transform:translateX(-12px);pointer-events:none;transition:opacity .25s,transform .25s}
 .fbk.on{opacity:1;transform:none;pointer-events:auto}.fbk:active{transform:scale(.92)}
@@ -411,7 +411,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=71;
+const APPV=72;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements','elements2'],
