@@ -92,7 +92,7 @@ Vertical 9:16 minimalist flat vector illustration of a flower garden with a smal
 Vertical 9:16 minimalist flat vector illustration of two trees whose branches intertwine on a gentle hill at sunset, a few soft clouds, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of rose, peach, lilac and warm gold, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Océan I (`ocean`) · à refaire
+## [x] Océan I (`ocean`) · à refaire
 ```
 Vertical 9:16 minimalist flat vector illustration of a quiet sandy beach with a palm tree, gentle waves and a small sailboat on the horizon, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of turquoise, sand, coral and sky blue, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
