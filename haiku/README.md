@@ -52,3 +52,6 @@ Sur La Voie, toucher le portrait d'un autre joueur ouvre sa carte avec le bouton
 
 ## Méditation (v50)
 Bouton « Méditation » de l'accueil : mots de 5 à 7 lettres à l'infini, 6 essais chacun, sans points ni flamme. Une série s'arrête au premier mot perdu ; record de mots enchaînés par joueur (`P.med`, synchronisé, maximum). Les mots trouvés entrent dans la section « Méditation » du Recueil.
+
+## Musiques (v54)
+25 morceaux générés en WebAudio (`AMB`), un par moitié de chapitre + l'accueil, chacun avec un titre (`MT`), affiché quelques secondes en bas de l'écran quand il commence (`#mtl`). Style chillout varié : nappes et cloches, et pour la plupart une rythmique douce (`bpm`, `bt` = lofi, down, dub, soft, bossa, trip), une basse (`bs`), un piano électrique (`ky`) ou un arpège (`ar`). Récompense du chakra Plexus solaire « Fond et musique d'accueil » : choix de la musique de l'accueil (`P.opt.hm`) parmi les morceaux débloqués sur La Voie (`musList`).
