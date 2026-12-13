@@ -405,7 +405,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=56;
+const APPV=57;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements'],
@@ -1309,7 +1309,7 @@ function duelNews(){if(!ACT||!$('pop').hidden||$('home').hidden)return false;P.d
   dialog(h+`<div class="btns">${D&&h.includes('te lance')?'<button class="btn red" data-a="duelplay">Relever le défi</button>':''}<button class="lnk" data-a="hide">Plus tard</button></div>`);return true}
 /* --- L'Ascension : 5 mots mystères de 5 à 9 lettres, une seule réserve de 20 essais pour toute la montée ---
    Mots tirés à partir de l'identifiant du duel (les mêmes sur tous les téléphones). Un mot non trouvé en 6 essais, ou la réserve vide : perdu. */
-const ASCN=20,ASCL=[5,6,7,8,9];
+const ASCN=20,ASCL=[5,5,6,6,6];
 function ascWords(id){const r=rng(hash('asc'+id)),out=[];for(const L of ASCL){const b=(REST[L]||[]).filter(d=>!out.includes(d));out.push(b.length?b[Math.floor(r()*b.length)]:W[0][0].d)}return out}
 function startDuel(){const D=activeDuel();if(!D){toMap();return}const ci=Math.floor(D.a/N),hf=D.a%N>=15;
   G={duel:D,asc:{k:0,left:ASCN,ws:ascWords(D.id)},mode:'motus',sp:null,ci,i:D.a%N,rows:[],over:false,lock:0,err:0,rv:-1};ascWord();
