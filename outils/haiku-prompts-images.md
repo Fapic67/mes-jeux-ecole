@@ -2,17 +2,17 @@
 
 Nouveau style choisi par l'utilisateur (exemple Saisons II, fait avec Nano Banana) : illustration vectorielle plate et minimaliste, dégradés pastel, formes simples, beaucoup de ciel vide. Ordre : d'abord les images qui manquent sur La Voie, puis les images actuelles (très détaillées) à refaire dans ce style. `[x]` = image dans ce style intégrée (`haiku/bg/<clé>.jpg`, 900 px de large, JPEG q82, citée dans `CH` de `haiku/index.html` et dans `FILES` de `haiku/sw.js`, nouvelle version).
 
-## [ ] Éléments II (`elements2`) · manquante
+## [x] Éléments II (`elements2`) · manquante
 ```
 Vertical 9:16 minimalist flat vector illustration of a rocky sea cliff with a small lighthouse, rolling waves with soft white foam, a distant volcano with a gentle plume of smoke, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of slate blue, sea green, soft coral and warm grey, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Jardin II (`jardin2`) · manquante
+## [x] Jardin II (`jardin2`) · manquante
 ```
 Vertical 9:16 minimalist flat vector illustration of an old stone archway covered in climbing roses, a small round fountain, a gravel path between rounded flower beds, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of dusty rose, sage green, lavender and honey, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Sentiments II (`sentiments2`) · manquante
+## [x] Sentiments II (`sentiments2`) · manquante
 ```
 Vertical 9:16 minimalist flat vector illustration of a hilltop oak tree with a wooden swing, a crescent moon, a few glowing fireflies, a path of small lanterns leading to a cozy cottage, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of deep blue, lavender, soft rose and candle gold, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
