@@ -182,6 +182,11 @@ background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(10,20,40,.35)),url(b
 .hs{display:flex;justify-content:center;align-items:center;gap:8px;color:#fff;font-size:20px;font-weight:600;margin-bottom:28px;text-shadow:0 1px 8px rgba(0,0,0,.3)}
 .hb{display:grid;gap:12px}
 .btn.big{min-height:60px;font-size:20px;border-radius:22px}
+.gm{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px;max-height:42vh;overflow:auto;text-align:left}
+.gmi{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:18px;background:rgba(127,127,127,.1)}.gmi.me{background:rgba(122,98,216,.14)}
+.gav{position:relative;flex:none}.gav img{width:42px;height:42px;border-radius:50%;object-fit:cover;display:block}.gav .on{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#3fbf6a;border:2px solid #fff}
+.gmi .wx{flex:1;min-width:0;display:flex;flex-direction:column}.gmi .wx b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gmi .wx em{font-style:normal;font-weight:400;opacity:.6}.gmi .wx>span{font-size:13px;opacity:.7}
+.gmi .sc{display:flex;align-items:center;gap:5px;font-weight:600}
 .qr{display:flex;justify-content:center;gap:16px;margin-top:8px}.qr button{min-width:72px}#cont>i{background:rgba(110,92,214,.72);border-color:rgba(255,255,255,.7)}#cont>i svg{margin-left:3px}
 .qr button{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:#fff;font:500 14px Outfit,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.4);padding:0;cursor:pointer}
 .qr button>i{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);box-shadow:0 6px 18px rgba(0,0,0,.18)}
@@ -410,7 +415,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=75;
+const APPV=76;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements','elements2'],
@@ -665,7 +670,9 @@ function meDialog(){dialog(`<img class="bigav" src="${phOf(P)}" alt=""><h3>${esc
   <button class="lnk" data-a="hide">Fermer</button></div>`)}
 function nameDialog(ren){dialog(`<h3>${ren?'Ton nom':'Nouveau joueur'}</h3><input class="inp" id="nm" maxlength="24" autocomplete="off" value="${ren?esc(P.name||''):''}" placeholder="Prénom"><div class="btns"><button class="btn" data-a="${ren?'renok':'newok'}">${ren?'Valider':'Créer'}</button><button class="lnk" data-a="${ren?'me':'hide'}">Annuler</button></div>`);
   setTimeout(()=>$('nm').focus(),50)}
-function grpDialog(msg){dialog(GRP?`<h3>Groupe</h3><div class="word gc">${fmtCode(GRP)}</div><p id="gst">${grpState()}</p><div class="btns">
+function grpMem(){RACE=race();const ids=Object.keys(PL).sort((x,y)=>(RACE[y].cy-RACE[x].cy)||(RACE[y].cur-RACE[x].cur)||String(PL[x].name).localeCompare(String(PL[y].name)));
+  return `<div class="gm">${ids.map(id=>{const r=RACE[id];return `<div class="gmi${id===ACT?' me':''}"><span class="gav"><img src="${phOf(PL[id])}" alt="">${isOn(id)?'<i class="on"></i>':''}</span><span class="wx"><b>${esc(r.name)}${id===ACT?' <em>(toi)</em>':''}</b><span>${esc(stageLabel(r.cur))}</span></span><span class="sc"><i class="orb"></i>${r.pts}</span></div>`}).join('')}</div>`}
+function grpDialog(msg){dialog(GRP?`<h3>Groupe</h3><div class="word gc">${fmtCode(GRP)}</div><p id="gst">${grpState()}</p>${grpMem()}<div class="btns">
   <button class="btn" data-a="gshare">Partager le code</button><button class="btn alt" data-a="gsync">Synchroniser</button><button class="lnk" data-a="gleave">Quitter le groupe</button><button class="lnk" data-a="hide">Fermer</button></div>`
   :`<h3>Groupe</h3>${msg?`<p>${msg}</p>`:''}<div class="btns"><button class="btn" data-a="gcreate">Créer un groupe</button></div>
   <input class="inp" id="gcode" maxlength="16" autocomplete="off" autocapitalize="characters" placeholder="Code du groupe"><div class="btns"><button class="btn alt" data-a="gjoin">Rejoindre</button><button class="lnk" data-a="hide">Fermer</button></div>`)}
