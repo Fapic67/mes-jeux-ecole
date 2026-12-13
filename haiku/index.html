@@ -182,7 +182,7 @@ background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(10,20,40,.35)),url(b
 .hs{display:flex;justify-content:center;align-items:center;gap:8px;color:#fff;font-size:20px;font-weight:600;margin-bottom:28px;text-shadow:0 1px 8px rgba(0,0,0,.3)}
 .hb{display:grid;gap:12px}
 .btn.big{min-height:60px;font-size:20px;border-radius:22px}
-.qr{display:flex;justify-content:center;gap:26px;margin-top:8px}
+.qr{display:flex;justify-content:center;gap:16px;margin-top:8px}.qr button{min-width:72px}#cont>i{background:rgba(110,92,214,.72);border-color:rgba(255,255,255,.7)}#cont>i svg{margin-left:3px}
 .qr button{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:#fff;font:500 14px Outfit,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.4);padding:0;cursor:pointer}
 .qr button>i{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .qr button>i svg{width:28px;height:28px}.qr button:active>i{transform:scale(.94)}
@@ -382,9 +382,8 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
   <div class="hw">
     <h1>Haïku</h1><p class="hi" id="hi"></p>
     <div class="hb">
-      <button class="btn big" id="cont">Continuer</button>
       <button class="btn alt big" id="voie">La Voie</button>
-      <div class="qr"><button id="daily"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9.5 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 14.5 8 12 8z"/></svg></i>Mot du jour</button><button id="recb"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg></i>Recueil</button><button id="medb"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 4c2.2 2.4 3 5 3 7.5S13.8 16 12 18c-1.8-2-3-4-3-6.5S9.8 6.4 12 4z"/><path d="M12 18c-3.5 0-7-1.8-8.5-5.5 2.6-.4 5 .3 6.6 2M12 18c3.5 0 7-1.8 8.5-5.5-2.6-.4-5 .3-6.6 2"/></svg></i>Méditation</button></div>
+      <div class="qr"><button id="cont"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.6v12.8c0 .8.9 1.3 1.6.8l9.4-6.4c.6-.4.6-1.2 0-1.6l-9.4-6.4c-.7-.5-1.6 0-1.6.8z"/></svg></i><span id="contl">Continuer</span></button><button id="daily"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9.5 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 14.5 8 12 8z"/></svg></i>Mot du jour</button><button id="recb"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg></i>Recueil</button><button id="medb"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 4c2.2 2.4 3 5 3 7.5S13.8 16 12 18c-1.8-2-3-4-3-6.5S9.8 6.4 12 4z"/><path d="M12 18c-3.5 0-7-1.8-8.5-5.5 2.6-.4 5 .3 6.6 2M12 18c3.5 0 7-1.8 8.5-5.5-2.6-.4-5 .3-6.6 2"/></svg></i>Méditation</button></div>
       <div class="hfoot"><button class="lnk tl" id="updh">Mettre à jour · v<span class="apv"></span></button><button class="musb" id="musb" aria-label="Couper la musique"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button></div>
     </div>
   </div>
@@ -411,7 +410,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=73;
+const APPV=74;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements','elements2'],
@@ -723,7 +722,7 @@ function renderHome(){
   $('hpts').textContent=pts();
   const f=flameNow(),lit=P.last===today();
   $('flame').innerHTML=`<span class="fl${lit?'':' off'}" style="--s:${1+Math.min(f,30)/50}">${IC.flame}</span><b>${f}</b>${P.candles?`<span class="cd">${IC.candle}${P.candles}</span>`:''}`;
-  $('cont').textContent=curIdx()>=TOTAL?'Renaître':Object.keys(P.s).length?'Continuer':'Commencer';
+  $('contl').textContent=curIdx()>=TOTAL?'Renaître':Object.keys(P.s).length?'Continuer':'Commencer';
   $('daily').classList.toggle('todo',!P.d[today()]);
   $('daily').querySelector('.ok')?.remove();if(P.d[today()])$('daily').insertAdjacentHTML('beforeend',`<span class="ok">${CK(P.d[today()])}</span>`);
   voieBtn();
