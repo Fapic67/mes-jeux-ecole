@@ -37,12 +37,12 @@ Vertical 9:16 minimalist flat vector illustration of a small village market squa
 Vertical 9:16 minimalist flat vector illustration of a small steam train crossing a stone viaduct over a green valley, a winding river, a harbor town far away, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of sunset orange, teal, ochre and soft violet, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Musique II (`musique2`) · manquante
+## [x] Musique II (`musique2`) · manquante
 ```
 Vertical 9:16 minimalist flat vector illustration of a small wooden stage in a forest clearing lit by lanterns, a harp, a few musical notes floating up toward a starry sky, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of midnight blue, warm gold, emerald and soft magenta, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Cosmos II (`cosmos2`) · manquante
+## [x] Cosmos II (`cosmos2`) · manquante
 ```
 Vertical 9:16 minimalist flat vector illustration of a ringed planet with two small moons, a soft nebula, scattered stars and a gentle comet, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of indigo, magenta, turquoise and starlight white, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
