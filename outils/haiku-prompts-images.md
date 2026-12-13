@@ -47,17 +47,17 @@ Vertical 9:16 minimalist flat vector illustration of a small wooden stage in a f
 Vertical 9:16 minimalist flat vector illustration of a ringed planet with two small moons, a soft nebula, scattered stars and a gentle comet, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of indigo, magenta, turquoise and starlight white, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Arts I (`arts`) · manquante
+## [x] Arts I (`arts`) · manquante
 ```
 Vertical 9:16 minimalist flat vector illustration of a painter's easel with a canvas on a flowering hilltop, soft ribbons of color in the sky, a pastel village in the valley, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of turquoise, coral, buttercup yellow and lilac, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Arts II (`arts2`) · manquante
+## [x] Arts II (`arts2`) · manquante
 ```
 Vertical 9:16 minimalist flat vector illustration of a sunny artist studio opening onto a garden, a potter's wheel with a vase, paintings leaning against the wall, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of warm ochre, sage green, rose and cream, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
 
-## [ ] Zen I (`zen`) · à refaire
+## [x] Zen I (`zen`) · à refaire
 ```
 Vertical 9:16 minimalist flat vector illustration of a calm lake at sunrise with a pink lotus flower, smooth round stones, distant misty mountains, soft pastel gradient sky, simple layered shapes with smooth clean edges, gentle subtle shading, limited harmonious palette of peach, lavender, rose and soft blue, lots of calm negative space, large plain sky in the upper third, no texture, no fine details, no sparkles, no people, no text, no watermark
 ```
