@@ -194,7 +194,12 @@ background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(10,20,40,.35)),url(b
 #home .btn{--a:#6a5bd0}#home .btn.alt{color:#fff;background:rgba(255,255,255,.2)}
 .top h1{flex:1}.mb{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;padding:0;margin-left:-10px;color:var(--ink);align-self:center}
 .top{align-items:center}
-#home{background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(10,20,40,.35)),var(--hb,url(bg/zen.jpg)) center/cover}
+#home{background:#141a33;isolation:isolate;overflow:hidden}
+#home::before{content:"";position:absolute;inset:-8%;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(10,20,40,.35)),var(--hb,url(bg/zen.jpg)) center/cover;translate:calc(var(--px,0)*-18px) calc(var(--py,0)*-14px);animation:hdrift 48s ease-in-out infinite alternate}
+@keyframes hdrift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.06) translate(-1.5%,1%)}100%{transform:scale(1.03) translate(1.5%,-1%)}}
+#home .sky{inset:-30px;translate:calc(var(--px,0)*-32px) calc(var(--py,0)*-24px)}
+#home .hw{translate:calc(var(--px,0)*7px) calc(var(--py,0)*6px);animation:hfloat 9s ease-in-out infinite}
+@keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .hbar{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;z-index:1}
 .pill{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:24px;color:#fff;font-size:20px;font-weight:600;background:rgba(255,255,255,.18);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.45);box-shadow:var(--gsh);text-shadow:0 1px 6px rgba(0,0,0,.25)}
 button.pill{font-family:inherit;line-height:inherit;cursor:pointer}button.pill:active{transform:scale(.96)}
@@ -415,7 +420,7 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 
 <script>
 {
-const APPV=77;
+const APPV=78;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements','elements2'],
@@ -723,7 +728,16 @@ function newAwake(){const a=awake();let h='';
 function show(id){for(const s of ['who','home','map','chk','rec','tst','game'])$(s).hidden=s!==id;window.scrollTo(0,0);if(typeof musSync==='function')musSync()}
 function toHome(){clearInterval(tick);G=null;document.documentElement.style.setProperty('--a','#7a62d8');show('home');renderHome();
   if(P.gift.last!==today())setTimeout(giftDialog,350);else setTimeout(duelNews,400)}
-function renderHome(){
+/* accueil : le fond dérive lentement ; parallaxe selon l'inclinaison du téléphone (sinon une lente orbite) : fond, étoiles et menu à des profondeurs différentes */
+const PX={x:0,y:0,tx:0,ty:0,s:0,b:null,g:null,raf:0};
+addEventListener('deviceorientation',e=>{if(e.gamma==null||e.beta==null)return;if(PX.b==null){PX.b=e.beta;PX.g=e.gamma}
+  PX.b+=(e.beta-PX.b)*.004;PX.g+=(e.gamma-PX.g)*.004;PX.s=1;const c=v=>Math.max(-1,Math.min(1,v));PX.tx=c((e.gamma-PX.g)/20);PX.ty=c((e.beta-PX.b)/20)});
+function pxLoop(t){const h=$('home');if(h.hidden||document.hidden){PX.raf=0;return}
+  if(!PX.s){PX.tx=Math.sin(t/9000)*.7;PX.ty=Math.cos(t/12000)*.6}PX.x+=(PX.tx-PX.x)*.06;PX.y+=(PX.ty-PX.y)*.06;
+  h.style.setProperty('--px',PX.x.toFixed(3));h.style.setProperty('--py',PX.y.toFixed(3));PX.raf=requestAnimationFrame(pxLoop)}
+function pxStart(){if(!PX.raf&&!matchMedia('(prefers-reduced-motion:reduce)').matches)PX.raf=requestAnimationFrame(pxLoop)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('home').hidden)pxStart()});
+function renderHome(){pxStart();
   document.body.classList.toggle('aura',!!hasO('aura'));
   $('home').style.setProperty('--hb',`url(bg/${hasO('fond')?P.opt.fond:'zen'}.jpg)`);
   $('hpts').textContent=pts();
