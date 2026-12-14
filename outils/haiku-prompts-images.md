@@ -109,22 +109,22 @@ Vertical 9:16 paper craft and 3D origami illustration of a quiet sandy beach wit
 Vertical 9:16 paper craft and 3D origami illustration of a winding road through green mountains toward the horizon, layered wavy pastel paper bands in the sky with soft shadows, faceted folded paper terrain, folded paper hot air balloons and clouds, harmonious palette of sage green, teal, ochre, cream, peach and soft sky blue, clean folded edges, calm negative space in the upper third, no people, no text, no watermark.
 ```
 
-## [ ] Musique I (`musique`) · à refaire
+## [x] Musique I (`musique`) · à refaire
 ```
 Vertical 9:16 paper craft and 3D origami illustration of a grand piano on a lakeside wooden pier at dusk, a few musical notes floating over the water, layered wavy pastel paper bands in the sky with soft shadows, faceted folded paper terrain, folded paper clouds, harmonious palette of violet, rose, gold and deep blue, clean folded edges, calm negative space in the upper third, no people, no text, no watermark.
 ```
 
-## [ ] Cosmos I (`cosmos`) · à refaire
+## [x] Cosmos I (`cosmos`) · à refaire
 ```
 Vertical 9:16 paper craft and 3D origami illustration of a night sky over rolling hills with the Milky Way, a crescent moon and a small observatory dome, layered wavy pastel paper bands in the sky with soft shadows, faceted folded paper terrain, folded paper clouds, harmonious palette of indigo, violet, silver and soft teal, clean folded edges, calm negative space in the upper third, no people, no text, no watermark.
 ```
 
-## [ ] Sagesse I (`sagesse`) · à refaire
+## [x] Sagesse I (`sagesse`) · à refaire
 ```
 Vertical 9:16 paper craft and 3D origami illustration of an ancient stone library ruin on a misty mountain ledge, an old tree and a calm owl on a branch, layered wavy pastel paper bands in the sky with soft shadows, faceted folded paper terrain, folded paper clouds, harmonious palette of misty blue, stone grey, moss green and soft gold, clean folded edges, calm negative space in the upper third, no people, no text, no watermark.
 ```
 
-## [ ] Sagesse II (`sagesse2`) · à refaire
+## [x] Sagesse II (`sagesse2`) · à refaire
 ```
 Vertical 9:16 paper craft and 3D origami illustration of a mountain summit above a sea of clouds, a simple stone bench, a glowing lantern and the first stars, layered wavy pastel paper bands in the sky with soft shadows, faceted folded paper terrain, folded paper clouds, harmonious palette of deep violet, rose, silver and lantern gold, clean folded edges, calm negative space in the upper third, no people, no text, no watermark.
 ```
