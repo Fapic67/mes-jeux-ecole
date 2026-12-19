@@ -31,20 +31,20 @@ header{display:flex;align-items:center;gap:8px}
 #pizza.cooked{filter:sepia(.28) saturate(1.25) brightness(.94) drop-shadow(0 6px 0 rgba(0,0,0,.12))}
 /* four à pizza */
 #oven{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:var(--bg)}
-.ovb{position:relative;width:min(90vw,360px);aspect-ratio:640/550;background:url(jeux/img/pizza/four.webp) center/contain no-repeat}
+.ovb{position:relative;width:min(96vw,480px);aspect-ratio:800/561;background:url(jeux/img/pizza/fourfille.webp) center/contain no-repeat}
 .ovm{position:absolute;inset:0}
 /* lueur du feu dans la bouche du four */
-.ovg{position:absolute;left:28%;right:27.7%;top:46%;bottom:26%;border-radius:50% 50% 0 0/80% 80% 0 0;background:radial-gradient(ellipse at 50% 85%,rgba(255,170,60,.75),rgba(255,120,30,.25) 55%,transparent 75%);mix-blend-mode:screen;opacity:0;transition:opacity .6s}
+.ovg{position:absolute;left:21%;right:57%;top:37%;bottom:26%;border-radius:50% 50% 0 0/80% 80% 0 0;background:radial-gradient(ellipse at 50% 85%,rgba(255,170,60,.75),rgba(255,120,30,.25) 55%,transparent 75%);mix-blend-mode:screen;opacity:0;transition:opacity .6s}
 .ovm.hot .ovg{opacity:1;animation:glow .45s infinite alternate}
 @keyframes glow{to{filter:brightness(1.5)}}
-.ovp{position:absolute;left:50%;bottom:24.5%;width:36%;aspect-ratio:1;background:url(jeux/img/pizza/base.webp) center/contain no-repeat;transform:translate(-50%,0) scaleY(.36);transform-origin:50% 100%;transition:left .7s ease-in-out}
+.ovp{position:absolute;left:39%;bottom:28.5%;width:25%;aspect-ratio:1;background:url(jeux/img/pizza/base.webp) center/contain no-repeat;transform:translate(-50%,0) scaleY(.36);transform-origin:50% 100%;transition:left .7s ease-in-out}
 .ovp span{position:absolute;width:20px;height:20px;transform:translate(-50%,-50%)}.ovp img{width:100%;height:100%;object-fit:contain}
 .ovp.out{left:-60%}
 .ovp.ck{filter:sepia(.3) saturate(1.25) brightness(.92)}
 /* fumée de la cheminée */
-.smk{position:absolute;left:50%;top:2%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(3px);animation:smoke 2.4s infinite ease-out;opacity:0}
+.smk{position:absolute;left:35.3%;top:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(3px);animation:smoke 2.4s infinite ease-out;opacity:0}
 @keyframes smoke{0%{transform:translate(0,0) scale(.5);opacity:.8}100%{transform:translate(22px,-90px) scale(2.2);opacity:0}}
-.ovt{position:absolute;left:0;right:0;top:-22%;font-size:28px!important;text-align:center;color:var(--fg);font-size:24px;font-weight:700;text-shadow:none}
+.ovt{position:absolute;left:0;right:0;top:-34%;font-size:28px!important;text-align:center;color:var(--fg);font-size:24px;font-weight:700;text-shadow:none}
 #pizza.small{width:min(52vw,200px)}#pizza.small span{width:32px;height:32px}
 #size{display:flex;gap:12px;align-items:flex-end;justify-content:center;padding:10px 0}
 #size button{display:flex;flex-direction:column;align-items:center;gap:8px;border:3px solid var(--bd);background:var(--card);border-radius:22px;padding:14px 16px;font-size:20px;font-weight:700;flex:1;max-width:200px}
@@ -170,7 +170,7 @@ $("serve").onclick=function(){if(lock)return;var bad=order.filter(function(o){re
   $("msg").textContent=extra?"Oups, il y a un ingrédient que je n'ai pas demandé !":"Compte bien les "+t.u[1]+" : j'en voudrais "+(o.q===1&&t.f?"une":o.q)+".";return}
  lock=true;bake(function(){$("pizza").classList.add("cooked","served");[523,659,784].forEach(function(f,k){tone(f,k*.1,.2,.18)});
  if(LV[level].ch){setTimeout(till,900)}else win("Miam ! Merci !")})};
-// passage au four (dessin Nano Banana four.webp) : la pizza entre, cuit 3 s avec le bruit du feu, ressort dorée
+// passage au four (dessin Nano Banana fourfille.webp : la pizzaïola attend à côté du four) : la pizza entre, cuit 3 s avec le bruit du feu, ressort dorée
 function bake(done){var m=$("ovm"),fl="";for(var i=0;i<3;i++)fl+='<i class="smk" style="animation-delay:'+(i*.8)+'s"></i>';
  m.innerHTML=fl+'<div class="ovg"></div>'+'<div class="ovp out" id="ovp">'+$("pizza").innerHTML+"</div>";m.className="ovm";$("ovt").textContent="Au four !";$("oven").hidden=false;$("pizza").style.visibility="hidden";say("Au four !");
  setTimeout(function(){$("ovp").className="ovp";m.className="ovm hot";fire(3)},250);
