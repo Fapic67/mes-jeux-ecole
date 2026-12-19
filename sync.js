@@ -36,18 +36,22 @@ var ADDF=["st","ok","tot","sec","learn","play","ps"];
 /* --- part de ce téléphone --- */
 var LOCALP=["stars","econ","shopBought","shopPend","shopLog","shopGiven"]; // la photo du profil est synchronisée (demande de l'utilisateur) // champs d'un profil qui ne sont pas des « réglages »
 function settingsOf(p){var o={};Object.keys(p).forEach(function(k){if(LOCALP.indexOf(k)<0)o[k]=p[k]});if(o.path){o.path=clone(o.path);delete o.path.prog}return o}
+function skeys(id,so){var r={},pre=id+"|";Object.keys(so).forEach(function(k){if(k!=="id")r[k]=1});Object.keys(SY.mt).forEach(function(k){if(k.indexOf(pre)===0)r[k.slice(pre.length)]=1});return Object.keys(r)}
 function addPart(p){var E=p.econ||{},days={},best={};Object.keys(E.days||{}).forEach(function(d){var x=E.days[d],y={};ADDF.forEach(function(f){if(x[f])y[f]=x[f]});days[d]=y;if(x.best)best[d]=x.best});
  return{add:{stars:p.stars||0,days:days,bought:p.shopBought||{}},best:best}}
 function gkeys(){var r=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k==="shop"||k==="rw_cfg"||k==="gain_cfg"||k==="bonus_cfg"||k==="lvl_cfg"||k==="de_words"||/^de_off@/.test(k))r.push(k)}return r}
 function lvkeys(){var r=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/_(lvl|best)(_[a-z0-9]+)?@/.test(k))r.push(k)}return r}
 function touch(){ // horodate ce qui a changé ici depuis la dernière fois
- var now=Date.now(),ch=false;PR.list.forEach(function(p){var h=hash(JSON.stringify(settingsOf(p)));if(SY.h[p.id]!==h){SY.h[p.id]=h;SY.mt[p.id]=now;ch=true}});
+ var now=Date.now(),ch=false;PR.list.forEach(function(p){var so=settingsOf(p),h=hash(JSON.stringify(so));if(SY.h[p.id]!==h){SY.h[p.id]=h;SY.mt[p.id]=now;ch=true}
+  // horodatage réglage par réglage : un réglage changé sur un téléphone n'écrase plus les autres réglages changés ailleurs
+  skeys(p.id,so).forEach(function(k){var hk=p.id+"|"+k,v=hash(k in so?JSON.stringify(so[k]):"∅");if(SY.h[hk]!==v){if(SY.h[hk]!==undefined||SY.mt[hk]===undefined)SY.mt[hk]=SY.h[hk]===undefined?(SY.mt[p.id]||now):now;SY.h[hk]=v;ch=true}})});
  gkeys().forEach(function(k){var h=hash(localStorage.getItem(k)||"");if(SY.h["g:"+k]!==h){SY.h["g:"+k]=h;SY.mt["g:"+k]=now;ch=true}});
  if(ch){S("sync_h",SY.h);S("sync_mt",SY.mt)}}
 function peerSum(sel){var r;Object.keys(SY.peers).forEach(function(d){var v=sel(SY.peers[d]);if(v!=null)r=add(r,v,1)});return r}
 function own(){touch();var o={v:1,p:{},st:{},g:{},lv:{},del:PR.del||{}};
  PR.list.forEach(function(p){ensureShop(p);var a=addPart(p),oth=peerSum(function(x){return x.p&&x.p[p.id]&&x.p[p.id].add});
-  o.p[p.id]={s:settingsOf(p),mt:SY.mt[p.id]||0,add:oth?add(clone(a.add),oth,-1):a.add,best:a.best,
+  var so=settingsOf(p),km={};skeys(p.id,so).forEach(function(k){km[k]=SY.mt[p.id+"|"+k]||0});
+  o.p[p.id]={s:so,mt:SY.mt[p.id]||0,km:km,add:oth?add(clone(a.add),oth,-1):a.add,best:a.best,
    pend:p.shopPend,given:p.shopGiven||[],log:p.shopLog,prog:p.path&&p.path.prog||null};
   var stt=clone(st(p.id)),so=peerSum(function(x){return x.st&&x.st[p.id]});o.st[p.id]=so?add(stt,so,-1):stt});
  gkeys().forEach(function(k){o.g[k]={v:localStorage.getItem(k),t:SY.mt["g:"+k]||0}});
@@ -61,8 +65,12 @@ function apply(N){touch();var P=SY.peers,devs=Object.keys(N);
  Object.keys(ids).forEach(function(id){if(del[id])return;var p=PR.list.filter(function(x){return x.id===id})[0],nw=!p;
   if(nw){p={id:id,stars:0};PR.list.push(p)}ensureShop(p);ensureEcon(p);
   // réglages : le plus récent
-  var bm=nw?-1:(SY.mt[id]||0),bs=null;devs.forEach(function(d){var x=N[d].p&&N[d].p[id];if(x&&x.mt>bm){bm=x.mt;bs=x.s}});
-  if(bs){Object.keys(p).forEach(function(k){if(LOCALP.indexOf(k)<0&&k!=="id")delete p[k]});var prog=p.path&&p.path.prog;Object.keys(bs).forEach(function(k){p[k]=clone(bs[k])});if(prog&&p.path)p.path.prog=prog;SY.mt[id]=bm}
+  // réglages : le plus récent, réglage par réglage (km) ; un téléphone d'une version plus ancienne (sans km) date tous ses réglages de mt
+  var ks={},best={};devs.forEach(function(d){var x=N[d].p&&N[d].p[id];if(x)Object.keys(x.km||x.s||{}).forEach(function(k){ks[k]=1})});
+  Object.keys(ks).forEach(function(k){if(k==="id"||LOCALP.indexOf(k)>=0)return;var bm=nw?-1:(SY.mt[id+"|"+k]!==undefined?SY.mt[id+"|"+k]:(SY.mt[id]||0)),bx=null;
+   devs.forEach(function(d){var x=N[d].p&&N[d].p[id];if(!x)return;var t=x.km?x.km[k]:x.mt;if(t!=null&&t>bm){bm=t;bx=x}});
+   if(bx){if(k in bx.s){var prog=k==="path"&&p.path&&p.path.prog;p[k]=clone(bx.s[k]);if(prog)p.path.prog=prog}else delete p[k];
+    SY.mt[id+"|"+k]=bm;SY.h[id+"|"+k]=hash(k in bx.s?JSON.stringify(bx.s[k]):"∅");SY.mt[id]=Math.max(SY.mt[id]||0,bm)}})
   // compteurs : + nouvelles parts − anciennes parts
   var sel=function(x){return x&&x.p&&x.p[id]&&x.p[id].add},nn=null,oo=null;devs.forEach(function(d){nn=add(nn,sel(N[d]),1)});Object.keys(P).forEach(function(d){oo=add(oo,sel(P[d]),1)});
   var cur={stars:p.stars||0,days:{},bought:p.shopBought};Object.keys(p.econ.days).forEach(function(d){var x=p.econ.days[d],y={};ADDF.forEach(function(f){y[f]=x[f]||0});cur.days[d]=y});
