@@ -42,7 +42,7 @@ header{display:flex;align-items:center;gap:8px}
 .ovp.out{left:-60%}
 .ovp.ck{filter:sepia(.3) saturate(1.25) brightness(.92)}
 /* fumée de la cheminée */
-.sm{position:absolute;left:50%;top:2%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(3px);animation:smoke 2.4s infinite ease-out;opacity:0}
+.smk{position:absolute;left:50%;top:2%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(3px);animation:smoke 2.4s infinite ease-out;opacity:0}
 @keyframes smoke{0%{transform:translate(0,0) scale(.5);opacity:.8}100%{transform:translate(22px,-90px) scale(2.2);opacity:0}}
 .ovt{position:absolute;left:0;right:0;top:-22%;font-size:28px!important;text-align:center;color:#fff;font-size:24px;font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 #pizza.small{width:min(52vw,200px)}#pizza.small span{width:32px;height:32px}
@@ -171,7 +171,7 @@ $("serve").onclick=function(){if(lock)return;var bad=order.filter(function(o){re
  lock=true;bake(function(){$("pizza").classList.add("cooked","served");[523,659,784].forEach(function(f,k){tone(f,k*.1,.2,.18)});
  if(LV[level].ch){setTimeout(till,900)}else win("Miam ! Merci !")})};
 // passage au four (dessin Nano Banana four.webp) : la pizza entre, cuit 3 s avec le bruit du feu, ressort dorée
-function bake(done){var m=$("ovm"),fl="";for(var i=0;i<3;i++)fl+='<i class="sm" style="animation-delay:'+(i*.8)+'s"></i>';
+function bake(done){var m=$("ovm"),fl="";for(var i=0;i<3;i++)fl+='<i class="smk" style="animation-delay:'+(i*.8)+'s"></i>';
  m.innerHTML=fl+'<div class="ovg"></div>'+'<div class="ovp out" id="ovp">'+$("pizza").innerHTML+"</div>";m.className="ovm";$("ovt").textContent="Au four !";$("oven").hidden=false;$("pizza").style.visibility="hidden";say("Au four !");
  setTimeout(function(){$("ovp").className="ovp";m.className="ovm hot";fire(3)},250);
  setTimeout(function(){$("ovp").className="ovp ck";$("ovt").textContent="C'est cuit !";tone(1320,0,.15,.12);tone(1760,.18,.3,.12)},3300);
