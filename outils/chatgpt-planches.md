@@ -372,7 +372,7 @@ La pizza est vide, prête à être garnie : seulement la pâte et la sauce tomat
 Style : illustration douce aux crayons de couleur, couleurs chaudes mais douces, contour fin un peu plus foncé tout autour de la croûte, le même style que des icônes pour une appli éducative destinée à une enfant de 6 ans. Aucun texte. La sauce doit rester assez claire et unie pour que les petits ingrédients posés dessus (olives noires, tranches de tomate, feuilles de basilic) se voient bien.
 ```
 
-## Planche Pizzeria 2 (Z26-Z50, grille 5 × 5, Nano Banana) : 10 ingrédients + 15 clients de plus
+## Planche Pizzeria 2 (Z26-Z50, grille 5 × 5, Nano Banana) : 10 ingrédients + 15 clients de plus — FAITE (`c17`-`c31`), base de la pizza aussi
 
 Planche 1 (Z1-Z25) reçue avec un fond gris texturé, difficile à détourer : ici, fond blanc uni et contour foncé continu.
 

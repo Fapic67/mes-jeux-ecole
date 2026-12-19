@@ -22,8 +22,7 @@ header{display:flex;align-items:center;gap:8px}
 #bubble{flex:1;font-size:20px;font-weight:700;line-height:1.35}
 #bubble .q{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
 #ear{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--bd);background:var(--bg);font-size:24px}
-#pizza{position:relative;width:min(78vw,300px);transition:width .35s;aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#f6d27a 0 60%,#e9a94b 61% 68%,#d48a33 69%);box-shadow:0 8px 0 rgba(0,0,0,.12)}
-#pizza::before{content:"";position:absolute;inset:11%;border-radius:50%;background:radial-gradient(circle,#e8553b 0 70%,#d9472e 71%);opacity:.92}
+#pizza{position:relative;width:min(78vw,300px);transition:width .35s;aspect-ratio:1;margin:0 auto;border-radius:50%;background:url(jeux/img/pizza/base.webp) center/contain no-repeat;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}
 #pizza span{position:absolute;width:40px;height:40px;line-height:0;transform:translate(-50%,-50%);animation:plop .3s}
 #pizza img,#tops img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
 #bubble .q img{width:36px;height:36px;object-fit:contain;flex:none}
@@ -33,7 +32,7 @@ header{display:flex;align-items:center;gap:8px}
 #size{display:flex;gap:12px;align-items:flex-end;justify-content:center;padding:10px 0}
 #size button{display:flex;flex-direction:column;align-items:center;gap:8px;border:3px solid var(--bd);background:var(--card);border-radius:22px;padding:14px 16px;font-size:20px;font-weight:700;flex:1;max-width:200px}
 #size button:active{transform:scale(.95)}
-#size i{display:block;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e8553b 0 58%,#f6d27a 60% 74%,#d48a33 76%)}
+#size i{display:block;aspect-ratio:1;background:url(jeux/img/pizza/base.webp) center/contain no-repeat}
 #size .sm i{width:64px}#size .bg i{width:118px}
 #size button.no{animation:shake .4s;border-color:var(--bad)}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -52,6 +51,12 @@ header{display:flex;align-items:center;gap:8px}
 .c1{background:radial-gradient(circle at 35% 30%,#fff2b0,#e0b42c);color:#5a4300}
 .c2{background:radial-gradient(circle at 35% 30%,#f1f1f1,#b9b9b9);color:#333;outline:6px solid #e0b42c;outline-offset:-6px}
 .c5{width:74px;border-radius:10px;background:linear-gradient(135deg,#c9d7f2,#8fa9dc);color:#1b2b55}
+.c10{width:74px;border-radius:10px;background:linear-gradient(135deg,#f3c9c0,#d99a8a);color:#5a2318}
+.c20{width:74px;border-radius:10px;background:linear-gradient(135deg,#c8e6f4,#7fb6d6);color:#123a55}
+.tk{background:#fffdf6;color:#3a2416;border:2px dashed #d9c7a6;border-radius:10px;padding:8px 14px;font-size:18px;font-weight:600;font-family:inherit}
+.tk div{display:flex;justify-content:space-between;gap:12px;line-height:1.5}
+.tk .tot{border-top:2px solid #3a2416;margin-top:4px;padding-top:4px;font-weight:700;font-size:20px}
+#paidr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;font-size:18px;font-weight:700}
 #coins{display:flex;gap:10px;justify-content:center}
 .sheet{position:fixed;inset:0;background:rgba(40,20,10,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
 .panel{background:var(--bg);width:100%;max-width:520px;max-height:90%;overflow:auto;border-radius:28px 28px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
@@ -74,9 +79,9 @@ header{display:flex;align-items:center;gap:8px}
   <div class="acts" style="margin-top:10px"><button id="undo" aria-label="Enlever le dernier">⌫</button><button id="serve">🍕 Servir</button></div>
 </div>
 <div id="till" hidden>
-  <div class="t" id="tt"></div>
+  <div class="t" id="tt"></div><div id="paidr"></div>
   <div id="given"></div>
-  <div id="coins"><button class="coin c1" data-v="1">1 €</button><button class="coin c2" data-v="2">2 €</button><button class="coin c5" data-v="5">5 €</button></div>
+  <div id="coins"><button class="coin c1" data-v="1">1 €</button><button class="coin c2" data-v="2">2 €</button><button class="coin c5" data-v="5">5 €</button><button class="coin c10" data-v="10" id="b10">10 €</button></div>
   <div class="acts"><button id="cundo" style="flex:0 0 28%;background:var(--bd);color:var(--fg)">⌫</button><button id="pay" style="flex:1;background:var(--ok);color:#fff;box-shadow:0 5px 0 #17804a">💶 Rendre</button></div>
 </div>
 <div id="msg"></div>
@@ -103,13 +108,23 @@ var TOP=[
  {k:"mais",n:"maïs",u:["grain de maïs","grains de maïs"],s:0},
  {k:"ananas",u:["morceau d'ananas","morceaux d'ananas"],s:0},
  {k:"jambon",u:["tranche de jambon","tranches de jambon"],f:1,s:0},
- {k:"poivron",u:["morceau de poivron","morceaux de poivron"],s:0},
- {k:"basilic",u:["feuille de basilic","feuilles de basilic"],f:1,s:0}];
+ {k:"poivron",u:["morceau de poivron vert","morceaux de poivron vert"],s:0},
+ {k:"basilic",u:["feuille de basilic","feuilles de basilic"],f:1,s:0},
+ {k:"salami",u:["rondelle de salami","rondelles de salami"],f:1,s:0},
+ {k:"courgette",u:["rondelle de courgette","rondelles de courgette"],f:1,s:0},
+ {k:"oignon",u:["anneau d'oignon","anneaux d'oignon"],s:0},
+ {k:"crevette",u:["crevette","crevettes"],f:1,s:0},
+ {k:"oeuf",u:["moitié d'œuf","moitiés d'œuf"],f:1,s:0},
+ {k:"poivronj",u:["morceau de poivron jaune","morceaux de poivron jaune"],s:0},
+ {k:"artichaut",u:["quart d'artichaut","quarts d'artichaut"],s:0},
+ {k:"roquette",u:["feuille de roquette","feuilles de roquette"],f:1,s:0},
+ {k:"pdt",u:["rondelle de pomme de terre","rondelles de pomme de terre"],f:1,s:0},
+ {k:"poulet",u:["morceau de poulet","morceaux de poulet"],s:0}];
 var BY={};TOP.forEach(function(t){t.s='<img src="jeux/img/pizza/'+t.k+'.webp" alt="" draggable="false">';BY[t.k]=t});
 var NUM=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix"];
 function qty(q,t){return(q===1&&t.f?"une":NUM[q])+" "+t.u[q>1?1:0]}
 // clients variés (planche crayon Pizzeria) : âges, métiers, couleurs de peau, et quelques animaux
-var CLIENTS=[];for(var ci=1;ci<=16;ci++)CLIENTS.push('<img src="jeux/img/pizza/c'+(ci<10?"0":"")+ci+'.webp" alt="">');
+var CLIENTS=[];for(var ci=1;ci<=31;ci++)CLIENTS.push('<img src="jeux/img/pizza/c'+(ci<10?"0":"")+ci+'.webp" alt="">');
 var lastC=-1,SZ={p:"petite",g:"grande"};
 // 1. choisir la taille de la pizza demandée (petite ou grande), 2. la garnir
 $("size").onclick=function(e){var b=e.target.closest("[data-z]");if(!b||lock)return;
@@ -117,7 +132,7 @@ $("size").onclick=function(e){var b=e.target.closest("[data-z]");if(!b||lock)ret
  tone(660,0,.12,.15);$("msg").textContent="";$("size").hidden=true;$("kitchen").hidden=false};
 // niveaux : sortes d'ingrédients, quantité max, monnaie à rendre
 var LV=[null,{k:1,q:3,t:"1 ingrédient, jusqu'à 3"},{k:2,q:4,t:"2 ingrédients, jusqu'à 4"},{k:3,q:5,t:"3 ingrédients, jusqu'à 5"},
- {k:2,q:4,ch:1,t:"2 ingrédients + rendre la monnaie (sur 10 €)"},{k:3,q:5,ch:1,t:"3 ingrédients + monnaie (sur 10 €)"},{k:3,q:6,ch:2,t:"3 ingrédients + monnaie (sur 20 €)"}];
+ {k:2,q:4,ch:1,t:"2 ingrédients + ticket, payé avec un billet"},{k:3,q:5,ch:2,t:"3 ingrédients + payé avec un billet et des pièces"},{k:3,q:6,ch:3,t:"3 ingrédients + une boisson, payé jusqu'à 20 €"}];
 var MAXL=LV.length-1,GOAL=3;
 var level=Math.min(MAXL,Math.max(1,parseInt(ls("pizza_lvl"+PK))||1)),best=Math.min(MAXL,Math.max(level,parseInt(ls("pizza_best"+PK))||1));
 var order,put,price,paid,given,okRow=0,served=0,lock=false;
@@ -137,22 +152,41 @@ $("serve").onclick=function(){if(lock)return;var bad=order.filter(function(o){re
   $("msg").textContent=extra?"Oups, il y a un ingrédient que je n'ai pas demandé !":"Compte bien les "+t.u[1]+" : j'en voudrais "+(o.q===1&&t.f?"une":o.q)+".";return}
  lock=true;$("pizza").classList.add("served");[523,659,784].forEach(function(f,k){tone(f,k*.1,.2,.18)});
  if(LV[level].ch){setTimeout(till,700)}else win("Miam ! Merci !")};
-// caisse : la pizza coûte « price », le client paie « paid », on rend « paid − price »
-function till(){var L=LV[level];paid=L.ch===2?20:10;price=rnd(paid===10?3:8,paid-1);given=[];
- $("kitchen").hidden=true;$("size").hidden=true;$("till").hidden=false;$("tt").innerHTML="La pizza coûte <b>"+price+" €</b>.<br>Le client te donne <b>"+paid+" €</b>.<br>Rends-lui la monnaie !";drawGiven();
- say("La pizza coûte "+price+" euros. Le client te donne "+paid+" euros. Rends-lui la monnaie !")}
+// caisse : ticket (taille + 1 € par ingrédient, boisson au niveau 6), le client paie « paid » avec des billets et des pièces, on rend « paid − price »
+var DRINK=[["Limonade",2],["Jus d'orange",3],["Eau",1]];
+function coin(v){return'<span class="coin c'+v+'">'+v+" €</span>"}
+function till(){var L=LV[level],base=order.z==="p"?4:6,n=order.length,lines=[[(order.z==="p"?"Petite":"Grande")+" pizza",base],[n+" ingrédient"+(n>1?"s":""),n]];
+ if(L.ch===3){var d=DRINK[rnd(0,DRINK.length-1)];lines.push([d[0],d[1]])}
+ price=lines.reduce(function(a,l){return a+l[1]},0);
+ // le client donne un billet, et (niveaux 5-6) souvent une ou deux pièces en plus pour qu'on lui rende un compte rond
+ // (ex. 12 € pour 7 € → 5 €) ; jamais plus de 20 €
+ var note=price<10?10:20,ex=[];
+ if(L.ch>1){var c=[[],[1],[2],[2,1],[5]].filter(function(x){var t=note+x.reduce(function(a,b){return a+b},0);return t<=20&&t>price}),
+  r=c.filter(function(x){var m=note+x.reduce(function(a,b){return a+b},0)-price;return x.length&&(m===5||m===10)});
+  ex=r.length&&Math.random()<.6?r[rnd(0,r.length-1)]:c[rnd(0,c.length-1)]}
+ pieces=[note].concat(ex);paid=pieces.reduce(function(a,b){return a+b},0);given=[];
+ $("kitchen").hidden=true;$("size").hidden=true;$("till").hidden=false;$("b10").hidden=paid-price<10;
+ $("tt").innerHTML='<div class="tk">'+lines.map(function(l){return"<div><span>"+l[0]+"</span><b>"+l[1]+" €</b></div>"}).join("")+'<div class="tot"><span>Total</span><b>'+price+" €</b></div></div>";
+ $("paidr").innerHTML="Le client te donne "+pieces.map(coin).join(" ")+(pieces.length>1?" = "+paid+" €":"");drawGiven();
+ say("Ça fait "+price+" euros. Le client te donne "+paid+" euros. Rends-lui la monnaie !")}
+var pieces=[];
+// son de caisse enregistreuse : clac du tiroir puis « ding »
+function cash(){try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C()}var t=ac.currentTime,sr=ac.sampleRate,b=ac.createBuffer(1,sr*.12|0,sr),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+ var nz=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();nz.buffer=b;f.type="bandpass";f.frequency.value=1800;g.gain.value=.5;nz.connect(f);f.connect(g);g.connect(ac.destination);nz.start(t);
+ var o=ac.createOscillator(),og=ac.createGain();o.type="square";o.frequency.setValueAtTime(140,t+.1);o.frequency.exponentialRampToValueAtTime(60,t+.16);og.gain.setValueAtTime(.12,t+.1);og.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(og);og.connect(ac.destination);o.start(t+.1);o.stop(t+.22);
+ [[2637,.35],[3951,.18],[5274,.08]].forEach(function(p){var s=ac.createOscillator(),sg=ac.createGain();s.type="sine";s.frequency.value=p[0];sg.gain.setValueAtTime(.0001,t+.22);sg.gain.exponentialRampToValueAtTime(p[1]*.5,t+.23);sg.gain.exponentialRampToValueAtTime(.0001,t+1.3);s.connect(sg);sg.connect(ac.destination);s.start(t+.22);s.stop(t+1.35)})}catch(e){}}
 function drawGiven(){$("given").innerHTML=given.length?given.map(function(v){return'<span class="coin c'+v+'">'+v+" €</span>"}).join(""):'<span style="color:var(--mut);font-weight:600">Touche les pièces à rendre</span>'}
 $("coins").onclick=function(e){var b=e.target.closest("[data-v]");if(!b||given.length>=12)return;given.push(+b.dataset.v);tone(900,0,.05,.12);drawGiven()};
 $("cundo").onclick=function(){given.pop();drawGiven()};
 $("pay").onclick=function(){var s=given.reduce(function(a,b){return a+b},0),want=paid-price;
- if(s===want)win("Merci ! Tu as bien rendu "+want+" €.");
+ if(s===want){cash();win("Merci ! Tu as bien rendu "+want+" €.")}
  else{okRow=0;info();tone(200,0,.3,.2);$("msg").textContent=s<want?"Ce n'est pas assez : il faut rendre "+paid+" − "+price+".":"C'est trop ! Il faut rendre "+paid+" − "+price+"."}};
 function win(t){served++;okRow++;$("msg").textContent="😋 "+t;say(t);info();
  try{if(parent!==window)parent.postMessage({type:"roundEnd"},"*")}catch(e){}
  if(okRow>=GOAL&&level<MAXL){okRow=0;level++;best=Math.max(best,level);ls("pizza_lvl"+PK,level);ls("pizza_best"+PK,best);
   setTimeout(function(){$("msg").textContent="🎉 Niveau "+level+" : "+LV[level].t;say("Bravo ! Niveau "+level);info()},1300);setTimeout(newOrder,3600)}
  else setTimeout(newOrder,2300)}
-$("ear").onclick=function(){if(!$("till").hidden)say("La pizza coûte "+price+" euros. Le client te donne "+paid+" euros.");else speak()};
+$("ear").onclick=function(){if(!$("till").hidden)say("Ça fait "+price+" euros. Le client te donne "+paid+" euros.");else speak()};
 $("lvlb").onclick=function(){var h="";for(var i=1;i<=best;i++)h+='<button data-l="'+i+'" class="'+(i===level?"on":"")+'">Niveau '+i+"<small>"+LV[i].t+"</small></button>";$("lvls").innerHTML=h;$("sheet").hidden=false};
 $("lvls").onclick=function(e){var b=e.target.closest("[data-l]");if(!b)return;level=+b.dataset.l;okRow=0;ls("pizza_lvl"+PK,level);$("sheet").hidden=true;newOrder()};
 $("close").onclick=function(){$("sheet").hidden=true};
