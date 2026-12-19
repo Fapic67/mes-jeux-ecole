@@ -121,7 +121,7 @@ function ok(){if(busy||!val)return;var g=$("gap");
  var h="Essaie encore !";
  if(FP&&plain(val)===plain(cur.base))h=cur.k.indexOf("pluriel")>=0||cur.q1==="des"?"N'oublie pas la marque du pluriel !":"N'oublie pas la marque du féminin !";
  if(miss>=2){h="Recopie : "+cur.a;say(FP?fpText(cur):cur.a)}
- $("hint").textContent=h;busy=true;setTimeout(function(){val="";paint();busy=false},700)}
+ $("hint").textContent=h;busy=true;setTimeout(function(){busy=false},450)}
 function end(){KB.hide();document.body.classList.remove("withkb");
  $("app").innerHTML='<h1>🎉 Bravo !</h1><div class="big">'+good+" / "+deck.length+'</div><div class="cnt">du premier coup</div><button id="again">Encore</button>';
  $("again").onclick=start;[523,659,784,1047].forEach(function(f,k){tone(f,k*.1,.25)});say("Bravo ! "+good+" sur "+deck.length);

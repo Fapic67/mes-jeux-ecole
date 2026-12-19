@@ -165,7 +165,7 @@ function check(){if(busy||!val||!LV[level].w)return;var g=$("gap");
  var v=plain(val).replace(/^(der|die|das) /,"");if(NM(cur).a.some(function(a){return plain(a)===v})){g.className="gap ok";g.textContent=DE?NM(cur).n:NM(cur).a[0];KB.enable(false);win();return}
  if(!miss)answer(false);miss++;g.className="gap ko";tone(220,0,.25);busy=true;
  var t=miss>=2?T("Recopie : ","Schreib ab: ")+(DE?NM(cur).n:NM(cur).a[0]):T("Essaie encore !","Versuch es noch einmal!");$("msg").textContent=t;if(miss>=2)say(NM(cur).n);
- setTimeout(function(){val="";paint();busy=false},700)}
+ setTimeout(function(){busy=false},450)}
 function end(){$("ask").hidden=$("bw").hidden=$("cnt").hidden=$("msg").hidden=$("gapw").hidden=true;if(KB)KB.hide();document.body.classList.remove("withkb");
  $("end").hidden=false;$("score").textContent=good+" / "+deck.length+" du premier coup";cur=null;
  [523,659,784,1047].forEach(function(f,k){tone(f,k*.1,.25)});

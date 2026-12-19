@@ -92,7 +92,7 @@ function show3(){
       if(val===q.w){lock=true;KB.enable(false);if(!missed){good++;star(true,q)}gap.className="gap ok";gap.textContent=q.w;hint.textContent="Bravo !";
         say(q.full,function(){i++;i<deck.length?show3():end()})}
       else{if(!missed)star(false,q);missed=true;tries++;lock=true;gap.className="gap ko shake";hint.textContent="Essaie encore ! Écoute bien la phrase.";if(tries>=2)say(q.full);
-        setTimeout(function(){val="";paint();lock=false},700)}}
+        setTimeout(function(){gap.className="gap ko";lock=false},450)}}
   });
   say(q.full);
 }
@@ -117,7 +117,7 @@ function conjTable(){var tok=++cjTok,V=CONJ[cjSeq[cjI]],row=0,val="",lock=false,
    if(val===r[1]){lock=true;if(!missed){cjGood++;cjAnswer(true,cjSeq[cjI],r)}el(row).className="r ok";cjDone++;hint.textContent="Bravo !";
     say(full,function(){if(tok!==cjTok)return;lock=false;row++;if(row<V.r.length){hint.textContent="";activate()}else{cjI++;cjI<cjSeq.length?conjTable():conjEnd()}})}
    else{if(!missed)cjAnswer(false,cjSeq[cjI],r);missed=true;tries++;lock=true;el(row).className="r ko shake";hint.textContent="Essaie encore !";if(tries>=2)say(full);
-    setTimeout(function(){if(tok!==cjTok)return;val="";el(row).className="r on";paint();lock=false},700)}}});
+    setTimeout(function(){if(tok!==cjTok)return;el(row).className="r ko";lock=false},450)}}});
  activate()}
 function conjEnd(){nokb();try{if(parent!==window)parent.postMessage({type:"roundEnd"},"*")}catch(e){}var tot=cjSeq.length*6;
  app.innerHTML='<h1>Bravo !</h1><div class="big">'+cjGood+' / '+tot+'</div><div class="cnt">du premier coup</div><button class="btn" id="re">Encore</button><button class="btn btn2" id="mn">Autre verbe</button>';

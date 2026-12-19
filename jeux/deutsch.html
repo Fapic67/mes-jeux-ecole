@@ -144,7 +144,7 @@ function show3(){
       hint.textContent=w.a&&p.length===1&&p[0]===noun?"Le mot est juste : n'oublie pas l'article !":w.a&&p.length>1&&p.slice(1).join(" ")===noun?"Le mot est juste, mais pas l'article !":w.a&&p[0]===w.a?"Bon article ! Vérifie le mot.":"Essaie encore !";
       if(tries>=2)say(full);
       if(tries>=3)document.getElementById("copy").innerHTML="Recopie : <b>"+full+"</b>";
-      setTimeout(function(){lock=false;val="";paint()},900)}});
+      setTimeout(function(){lock=false;paint("ko")},450)}});
 }
 function end(){nokb();try{if(parent!==window)parent.postMessage({type:"roundEnd"},"*")}catch(e){}
   var n=Math.round(good/deck.length*10*2)/2,s=String(n).replace(".",",");
