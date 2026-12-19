@@ -360,7 +360,7 @@ Z24. Un renard orange avec une casquette.
 Z25. Un pingouin avec une écharpe rayée.
 ```
 
-## Pièces et billets (Nano Banana, M1-M5, une ligne de 5) : caisse de la pizzeria
+## Pièces et billets (Nano Banana, M1-M5, une ligne de 5) : caisse de la pizzeria — FAITE
 
 Sans chiffre : l'appli écrit la valeur par-dessus (une IA écrit mal les chiffres, et on évite de copier de vrais billets).
 

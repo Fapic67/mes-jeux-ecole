@@ -1,6 +1,6 @@
 // Service worker : fonctionnement hors ligne.
 // Pensez à changer VERSION à chaque mise à jour des fichiers pour que les téléphones la récupèrent.
-var VERSION = "v250";
+var VERSION = "v251";
 var CACHE = "jeux-ecole-" + VERSION;
 var FILES = [
   "./",
@@ -635,6 +635,9 @@ var FILES = [
   "jeux/img/drapeaux/va.webp",
   "jeux/img/pizza/ananas.webp",
   "jeux/img/pizza/artichaut.webp",
+  "jeux/img/pizza/b10.webp",
+  "jeux/img/pizza/b20.webp",
+  "jeux/img/pizza/b5.webp",
   "jeux/img/pizza/base.webp",
   "jeux/img/pizza/basilic.webp",
   "jeux/img/pizza/c01.webp",
@@ -677,6 +680,8 @@ var FILES = [
   "jeux/img/pizza/oeuf.webp",
   "jeux/img/pizza/oignon.webp",
   "jeux/img/pizza/olive.webp",
+  "jeux/img/pizza/p1.webp",
+  "jeux/img/pizza/p2.webp",
   "jeux/img/pizza/pdt.webp",
   "jeux/img/pizza/poivron.webp",
   "jeux/img/pizza/poivronj.webp",
