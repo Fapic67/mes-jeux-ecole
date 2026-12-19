@@ -360,6 +360,24 @@ Z24. Un renard orange avec une casquette.
 Z25. Un pingouin avec une écharpe rayée.
 ```
 
+## Pièces et billets (Nano Banana, M1-M5, une ligne de 5) : caisse de la pizzeria
+
+Sans chiffre : l'appli écrit la valeur par-dessus (une IA écrit mal les chiffres, et on évite de copier de vrais billets).
+
+```
+Génère une image large (format 16:9) : 5 illustrations alignées sur une seule ligne, régulièrement espacées, dans l'ordre de la liste (de gauche à droite), avec un grand espace vide entre elles pour qu'elles ne se touchent jamais.
+
+Fond : blanc pur, parfaitement uni, sans texture, sans grain, sans ombre, sans halo. Chaque objet est entouré d'un contour foncé fin et continu, fermé tout autour, pour pouvoir le découper facilement.
+
+Style : illustration douce aux crayons de couleur, couleurs douces, vu exactement de face et à plat, comme de l'argent de jeu pour une enfant de 6 ans. Ce ne sont PAS des copies de vrais billets ou de vraies pièces : dessins simplifiés, sans portrait, sans monument, sans drapeau, sans signature. AUCUN texte, AUCUN chiffre, AUCUN symbole € : le centre de chaque objet reste lisse et clair, car la valeur sera écrite par-dessus.
+
+M1. Une pièce ronde : centre argenté, large anneau doré tout autour, petit relief de petites étoiles sur l'anneau.
+M2. Une pièce ronde un peu plus grande : centre doré, large anneau argenté tout autour, petites étoiles sur l'anneau.
+M3. Un billet rectangulaire gris-bleu clair, bords arrondis, frise de vagues douces sur les côtés, grand rectangle clair au centre.
+M4. Un billet rectangulaire rose-orangé clair, même forme et même taille, frise de petites arches sur les côtés, grand rectangle clair au centre.
+M5. Un billet rectangulaire bleu clair, même forme et même taille, frise de petits vitraux sur les côtés, grand rectangle clair au centre.
+```
+
 ## Base de la pizza (Nano Banana, une seule image) : remplace la pizza dessinée en CSS
 
 ```
