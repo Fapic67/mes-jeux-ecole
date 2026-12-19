@@ -607,7 +607,7 @@ body.rw-shop #purse{display:none!important}
     </div>
     <div class="card">
       <h3>📊 Bilan</h3>
-      <select class="field" id="bl-per"><option value="1">Aujourd'hui</option><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option></select>
+      <select class="field" id="bl-per"><option value="1">Aujourd'hui</option><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option><option value="0">Depuis le début</option></select>
       <div id="p-bilan"></div>
       <button class="menuitem" data-page="results"><span class="ic">📈</span><span>Résultats par exercice</span></button>
     </div>
@@ -1742,8 +1742,12 @@ var BL={per:7,hi:null};
 var BL_LONG={code:1,robot:1,boucles:1,reparateur:1,courses:1};
 function blLuck(S,subj,from,to){var r=[];Object.keys(GAMES).forEach(function(g){if(GAMES[g].subj!==subj||!GAMES[g].luck||!S.g[g])return;var x=rSum(S.g[g],from,to);if(x.tot)r.push({t:GAMES[g].t,n:x.tot})});return r} // une réponse = une partie ou un niveau entier : compétence affichée dès 2 réponses (5 sinon) // hi = matière mise en avant (toucher la légende)
 function blTime(sec){var m=Math.round(sec/60);return m<60?m+" min":Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")}
-function renderBilan(p){var S=st(p.id),per=BL.per,to=dkey(),from=dayOff(per-1);
- $("bl-per").value=String(per);
+// « Depuis le début » (per 0) : du premier jour enregistré à aujourd'hui, points des courbes regroupés pour en avoir 12 au plus
+function blStart(S){var m=S.since||dkey();Object.keys(S.g).forEach(function(g){Object.keys(S.g[g].d||{}).forEach(function(d){if(d<m)m=d})});return m}
+function renderBilan(p){var S=st(p.id),per=BL.per,to=dkey(),all=!per,B0;
+ if(all){per=Math.max(1,Math.round((new Date(to+"T12:00:00")-new Date(blStart(S)+"T12:00:00"))/864e5)+1);B0=per<=7?1:per<=60?5:Math.ceil(per/12);per=Math.ceil(per/B0)*B0}
+ var from=dayOff(per-1);
+ $("bl-per").value=all?"0":String(per);
  // 1. temps par jeu
  var rows=Object.keys(GAMES).filter(function(g){return !isLockedPrize(g,p)}).map(function(g){var G=S.g[g];return{g:g,sec:G?rSum(G,from,to).sec:0}}).filter(function(r){return !GAMES[r.g].old||r.sec>0}).sort(function(a,b){return b.sec-a.sec});
  var tot=rows.reduce(function(a,r){return a+r.sec},0),mx=Math.max(60,rows[0]?rows[0].sec:0);
@@ -1751,14 +1755,14 @@ function renderBilan(p){var S=st(p.id),per=BL.per,to=dkey(),from=dayOff(per-1);
  h+='<div class="bl-bars">'+rows.map(function(r){var c=(SUBJC[GAMES[r.g].subj]||SUBJ[6])[2],ht=Math.round(r.sec/mx*110);
   return '<div class="bl-col" style="--c:'+c+'" title="'+esc(GAMES[r.g].t)+" : "+blTime(r.sec)+'"><span class="v">'+(r.sec>=30?blTime(r.sec):"")+'</span><span class="bar" style="height:'+ht+'px"></span><span class="base"></span><span class="ic">'+(GICON[r.g]||"🎮")+'</span><span class="n">'+esc(GAMES[r.g].t)+"</span></div>"}).join("")+"</div>";
  // 2. réussite par matière : points = périodes de 1 jour (7 j) ou 5 jours (30 j), affichés à partir de 3 réponses
- var B=per===7?1:5,nb=per/B,subs=SUBJ.filter(function(x){return x[0]!=="jeux"}),series=[];
+ var B=all?B0:per===7?1:5,nb=per/B,subs=SUBJ.filter(function(x){return x[0]!=="jeux"}),series=[];
  subs.forEach(function(x){var pts=[],any=false;for(var i=0;i<nb;i++){var f=dayOff(per-1-i*B),t=dayOff(per-B-i*B),o=0,n=0;
    Object.keys(GAMES).forEach(function(g){if(GAMES[g].subj!==x[0]||GAMES[g].luck||!S.g[g])return;var r=rSum(S.g[g],f,t);o+=r.ok;n+=r.tot});
    pts.push(n>=3?{v:o/n,o:o,n:n,f:f,t:t}:null);if(n>=3)any=true}
   if(any||blLuck(S,x[0],from,to).length)series.push({s:x,pts:pts,line:any})});
  h+='<div class="bl-h">📈 Réussite</div>';
  var lines=series.filter(function(x){return x.line});
- if(lines.length&&per!==1){var series0=series;series=lines;var mn=1;series.forEach(function(sr){sr.pts.forEach(function(q){if(q)mn=Math.min(mn,q.v)})});var lo=Math.min(.5,Math.floor(mn*10)/10); // axe resserré sur les valeurs
+ if(lines.length&&per!==1&&nb>1){var series0=series;series=lines;var mn=1;series.forEach(function(sr){sr.pts.forEach(function(q){if(q)mn=Math.min(mn,q.v)})});var lo=Math.min(.5,Math.floor(mn*10)/10); // axe resserré sur les valeurs
   var W=340,H=170,L=30,R=8,T=8,Bt=22,xw=(W-L-R)/Math.max(1,nb-1),Y=function(v){return T+(1-(v-lo)/(1-lo))*(H-T-Bt)};
   var svg='<svg class="bl-svg" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Réussite du premier coup par matière">';
   [lo,(lo+1)/2,1].forEach(function(v){svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="currentColor" stroke-opacity=".15"/><text x="'+(L-4)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+Math.round(v*100)+"%</text>"});
