@@ -1004,7 +1004,19 @@ var BONRAW=null,BONC={};function bonusCfg(){var r=localStorage.getItem("bonus_cf
 function bonusMigrate(){var B=bonusCfg(),ch=false;(PR.list||[]).forEach(function(p){var m=p.bonus||{};if(p.bonusG){p.bonusG.forEach(function(k){m[k]=+p.bonusX||2})}
   if(p.bonus||p.bonusG){Object.keys(m).forEach(function(k){if(+m[k]>1&&!(+B[k]>=+m[k]))B[k]=+m[k]});delete p.bonus;delete p.bonusG;delete p.bonusX;ch=true}});
  if(ch){ls("bonus_cfg",JSON.stringify(B));saveP()}}
-function bonusOf(p,k){var v=+bonusCfg()[k];return v>1?v:1}
+// bonus dynamique par profil (à la demande de l'utilisateur) : plus d'étoiles sur les exercices où l'enfant a des faiblesses ou qu'il joue rarement.
+// Calculé une fois par jour d'après les 14 jours d'avant (stats@ : réussite du premier coup et temps), donc stable toute la journée et le même sur tous les téléphones de la famille.
+// Faiblesse : au moins 8 réponses et moins de 75 % du premier coup → ×1,5 (×2 sous 60 %), les 3 plus faibles. Rarement joué : les 2 exercices les moins joués → ×1,5 (×2 si pas joué du tout).
+// Exercices concernés : ceux qui rapportent des étoiles (gain > 0), hors matière Jeux. Le bonus réglé à la main dans ⚖️ Gains garde la priorité s'il est plus grand.
+var ABC={};
+function autoBon(p){if(!p||!p.id)return{};var d=dkey(),key=d+"|"+GAINRAW+"|"+(p.rmode||""),c=ABC[p.id];if(c&&c.key===key)return c.b;gainCfg();
+ var S=(st(p.id).g)||{},from=addDays(d,-14),b={},h=0,seed=p.id+d;for(var i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
+ var el=Object.keys(GAMES).filter(function(k){var g=GAMES[k];return !g.old&&g.subj!=="jeux"&&gainV(k)>0}).map(function(k,j){var o=0,t=0,s=0,D=(S[k]&&S[k].d)||{};
+  Object.keys(D).forEach(function(x){if(x>=from&&x<d){o+=D[x].ok||0;t+=D[x].tot||0;s+=D[x].sec||0}});return{k:k,r:t?o/t:1,t:t,s:s,z:((h^(j*2654435761))>>>0)%1000}});
+ el.filter(function(x){return !GAMES[x.k].luck&&x.t>=8&&x.r<.75}).sort(function(a,c){return a.r-c.r}).slice(0,3).forEach(function(x){b[x.k]=x.r<.6?2:1.5});
+ el.filter(function(x){return !b[x.k]}).sort(function(a,c){return a.s-c.s||a.z-c.z}).slice(0,2).forEach(function(x){b[x.k]=x.s?1.5:2});
+ if(p.rmode==="none")b={};ABC[p.id]={key:key,b:b};return b}
+function bonusOf(p,k){var v=+bonusCfg()[k],a=+(autoBon(p)[k]||0);v=Math.max(v>1?v:1,a>1?a:1);return v}
 var GAINRAW=null,GAINC={};function gainCfg(){var r=localStorage.getItem("gain_cfg")||"{}";if(r!==GAINRAW){GAINRAW=r;try{GAINC=JSON.parse(r)||{}}catch(e){GAINC={}}}return GAINC}
 function baseDef(k){var g=GAMES[k],P=Pof(k);if(P==null)return 0;if(g.luck)return P*4/ECON.PTS;var N=partOf(k)[0]*(APR[k]||1),t=0;for(var i=1;i<=N;i++)t+=tierOf(i);return P*t/ECON.PTS}
 function gainV(k){var v=gainCfg()[k];return v>0?+v:0} // gain de base réglé par l'administrateur, 0 par défaut (à la demande de l'utilisateur)

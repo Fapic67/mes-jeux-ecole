@@ -82,9 +82,16 @@ var stok=0;function say(t){try{var S=window.speechSynthesis;if(!S)return;var k=+
 var ac=null;function actx(){try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C()}if(ac.state==="suspended")ac.resume();return ac}catch(e){return null}}
 function tone(f,t,d,v,ty){var a=actx();if(!a)return;try{var o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=ty||"triangle";o.frequency.value=f;g.gain.setValueAtTime(v||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d)}catch(e){}}
 // bruit de brossage : bruit blanc filtré en boucle, volume monté quand on frotte
-var nz=null;function scrubSound(on){var a=actx();if(!a)return;try{if(!nz){var n=a.sampleRate,b=a.createBuffer(1,n,n),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
-  var s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;s.loop=true;f.type="bandpass";f.frequency.value=3200;f.Q.value=.8;g.gain.value=0;s.connect(f);f.connect(g);g.connect(a.destination);s.start();nz={g:g}}
- nz.g.gain.setTargetAtTime(on?.12:0,a.currentTime,.05)}catch(e){}}
+// bruit de brossage (refait à la demande de l'utilisateur : le souffle continu était horrible) : un court « frrt » à chaque aller et à chaque retour de la brosse,
+// bruit filtré dont la hauteur monte à l'aller et descend au retour, plus fort quand on frotte vite
+var nzb=null,lastSw=0,swUp=false;
+function swish(v){var a=actx();if(!a)return;var now=performance.now();if(now-lastSw<70)return;lastSw=now;swUp=!swUp;try{
+ if(!nzb){var n=Math.floor(a.sampleRate*.3),d;nzb=a.createBuffer(1,n,a.sampleRate);d=nzb.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1}
+ var t=a.currentTime,dur=.11+Math.random()*.05,src=a.createBufferSource(),hp=a.createBiquadFilter(),f=a.createBiquadFilter(),g=a.createGain(),vol=Math.min(.11,.035+v*.012);
+ src.buffer=nzb;hp.type="highpass";hp.frequency.value=900;f.type="bandpass";f.Q.value=1.4;
+ f.frequency.setValueAtTime(swUp?1700:2900,t);f.frequency.exponentialRampToValueAtTime(swUp?2900:1700,t+dur);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ src.connect(hp);hp.connect(f);f.connect(g);g.connect(a.destination);src.start(t,Math.random()*.15);src.stop(t+dur+.02)}catch(e){}}
 
 /* ---------- les dents : dehors (deux rangées entre les lèvres) et dedans (deux arcades, la langue) ---------- */
 var FACES={ext:[],int:[]};
@@ -138,20 +145,21 @@ function loop(now){if(!running)return;var dt=Math.min(.1,(now-last)/1000);last=n
   else if(p.f===face&&p.e)p.e.setAttribute("r",p.r.toFixed(1))});
  if(!running)return;badge();if(el2>=DUR){win();return}requestAnimationFrame(loop)}
 /* ---------- frotter au doigt ---------- */
-var down=false,lp=null,lastFoam=0,scrubT=null;
+var down=false,lp=null,lastFoam=0,sdx=0,sdy=0,run=0;
 // position du doigt dans le repère du dessin (viewBox 400 × 300 centré, « meet ») ; getScreenCTM se trompait ici
 function pt(e){var r=$("mouth").getBoundingClientRect(),k=Math.min(r.width/400,r.height/300);if(!k)return null;
  return{x:(e.clientX-r.left-(r.width-400*k)/2)/k,y:(e.clientY-r.top-(r.height-300*k)/2)/k}}
 function loc(T,p){var a=-T.a*Math.PI/180,dx=p.x-T.cx,dy=p.y-T.cy;return{x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)}}
-$("stage").addEventListener("pointerdown",function(e){if(!running)return;actx();down=true;lp=pt(e);moveBrush(lp);try{$("stage").setPointerCapture(e.pointerId)}catch(x){}});
-$("stage").addEventListener("pointermove",function(e){if(!down||!running)return;var p=pt(e);if(!p)return;var dist=lp?Math.hypot(p.x-lp.x,p.y-lp.y):0;lp=p;moveBrush(p);if(dist<.5)return;
- scrubSound(true);clearTimeout(scrubT);scrubT=setTimeout(function(){scrubSound(false)},140);
+$("stage").addEventListener("pointerdown",function(e){if(!running)return;actx();down=true;lp=pt(e);sdx=sdy=run=0;moveBrush(lp);try{$("stage").setPointerCapture(e.pointerId)}catch(x){}});
+$("stage").addEventListener("pointermove",function(e){if(!down||!running)return;var p=pt(e);if(!p)return;var lp0=lp||p,dist=lp?Math.hypot(p.x-lp.x,p.y-lp.y):0;lp=p;moveBrush(p);if(dist<.5)return;
+ // un aller-retour = changement de sens du geste ; un long geste dans le même sens refait un « frrt » tous les 70 px
+ var mx=p.x-(lp0.x),my=p.y-(lp0.y);if(sdx*mx+sdy*my<0||!run||run>70){swish(dist);run=0}run+=dist;sdx=mx;sdy=my;
  var now=performance.now();if(now-lastFoam>60){lastFoam=now;var f=el("circle",{class:"foam",cx:(p.x-20+Math.random()*30).toFixed(1),cy:(p.y-22+Math.random()*10).toFixed(1),r:(2+Math.random()*4).toFixed(1)},$("mouth"));setTimeout(function(){f.remove()},700)}
  spots.forEach(function(s){if(s.c||s.f!==face||s.dead)return;var T=FACES[face][s.t],l=loc(T,p);if(Math.hypot(l.x-s.x,l.y-s.y-0)>s.r+22)return;
   s.r-=dist*.045;if(s.r<2.2){s.dead=true;var q=el("circle",{class:"pop",cx:s.x,cy:s.y,r:6,"transform-origin":s.x+" "+s.y},T.g);setTimeout(function(){q.remove()},400);if(s.e)s.e.remove();tone(880+Math.random()*300,0,.08,.1)}
   else if(s.e)s.e.setAttribute("r",s.r.toFixed(1))});
  spots=spots.filter(function(s){return !s.dead});badge()});
-function up(){down=false;scrubSound(false);if(BR)BR.setAttribute("opacity",0)}
+function up(){down=false;if(BR)BR.setAttribute("opacity",0)}
 $("stage").addEventListener("pointerup",up);$("stage").addEventListener("pointercancel",up);
 function moveBrush(p){if(!BR||!p)return;BR.setAttribute("transform","translate("+(p.x+8).toFixed(1)+","+(p.y+14).toFixed(1)+") rotate(-12)");BR.setAttribute("opacity",.95)}
 /* ---------- début : le dentifrice sur la brosse ---------- */
