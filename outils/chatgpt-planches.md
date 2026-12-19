@@ -378,6 +378,18 @@ M4. Un billet rectangulaire rose-orangé clair, même forme et même taille, fri
 M5. Un billet rectangulaire bleu clair, même forme et même taille, frise de petits vitraux sur les côtés, grand rectangle clair au centre.
 ```
 
+## Four à pizza (Nano Banana, une seule image) : remplace le four dessiné en CSS (`#oven`)
+
+```
+Génère une image carrée d'un four à pizza traditionnel en briques, vu exactement de face, bien centré, qui remplit presque toute l'image.
+
+Fond : blanc pur, parfaitement uni, sans texture, sans grain, sans ombre, sans sol, sans décor. Le four est entouré d'un contour foncé fin et continu, fermé tout autour, pour pouvoir le découper facilement.
+
+Le four : une coupole arrondie en briques orangées et terre cuite, posée sur un socle en pierre grise, avec une grande ouverture en arc au milieu (la bouche du four, environ la moitié de la largeur du four). À l'intérieur de la bouche : un fond sombre et chaud, avec un feu de bois qui flambe au fond à gauche et à droite (flammes orange et jaunes, quelques bûches), et une lueur orange qui éclaire la voûte. Le sol du four, juste devant le feu, reste VIDE et bien plat : une pizza y sera posée par l'appli. Une petite cheminée sur le dessus, avec un peu de fumée claire.
+
+Style : illustration douce aux crayons de couleur, couleurs chaudes mais douces, le même style que des icônes pour une appli éducative destinée à une enfant de 6 ans, simple et très lisible. Aucun texte, aucune lettre, aucun chiffre, pas de pizza, pas de personnage, pas d'outil.
+```
+
 ## Base de la pizza (Nano Banana, une seule image) : remplace la pizza dessinée en CSS
 
 ```
