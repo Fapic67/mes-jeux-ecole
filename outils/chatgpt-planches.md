@@ -446,6 +446,15 @@ Z49. Un gentil petit dinosaure vert.
 Z50. Une girafe qui sourit (tête et cou).
 ```
 
+## Pizzaïola devant le four (Nano Banana, une seule image) : écran du passage au four
+
+```
+Illustration pour une appli éducative d'enfant de 6 ans, dessin au crayon de couleur, traits doux, contour sombre fin, couleurs chaudes et douces, même style que des icônes crayonnées de livre pour enfants.
+Scène en légère perspective (vue de trois quarts), cadrage horizontal : à gauche, une petite fille d'environ 7 ans habillée en pizzaïola (tablier blanc, chemise à manches retroussées, petit foulard vert au cou), cheveux attachés en queue de cheval, RIEN sur la tête (pas de toque, pas de chapeau). Elle tient d'une main une pelle à pizza en bois, droite, verticale, posée par terre à côté d'elle. Elle attend calmement, souriante, en regardant le four.
+À droite, à côté d'elle, un four à pizza en briques en forme de dôme, avec une petite cheminée en haut et une grande bouche en arc ouverte, VUE BIEN DE FACE ou presque, où l'on voit des flammes au fond et une sole vide et plate (pas de pizza dans le four : elle sera ajoutée par l'appli). Socle en pierres claires.
+Pas de fumée, pas de texte, pas de cadre, pas de sol décoré ni de décor de fond : fond blanc uni, sujets entiers bien séparés des bords.
+```
+
 ## Personnages et objets des jeux (P1-P15, grille 5 × 3)
 
 Remplacer les émojis encore dessinés dans les jeux : les 10 clients de la pizzeria (P1-P10, portraits tête et épaules), les olives (pizzeria), les myrtilles et l'orange (perroquet), la goutte d'eau (tuyaux), le pizzaïolo. Les autres objets des jeux (robot, étoile, rocher, hérisson, fraise, champignon, fromage, tomate, maïs, ananas, raisin, citron, pomme, fleur, perroquet…) reprennent les dessins des mots d'allemand déjà faits.
