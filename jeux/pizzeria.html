@@ -18,15 +18,15 @@ header{display:flex;align-items:center;gap:8px}
 #info{flex:1;font-size:17px;color:var(--mut);font-weight:600}
 .hb{min-height:56px;padding:0 14px;border:3px solid var(--bd);background:var(--card);border-radius:16px;font-weight:700;font-size:18px;white-space:nowrap}
 #order{display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:10px 12px}
-#client{font-size:52px;line-height:1;flex:none}
+#client{width:72px;height:72px;flex:none}#client img{width:100%;height:100%;object-fit:contain;display:block}
 #bubble{flex:1;font-size:20px;font-weight:700;line-height:1.35}
 #bubble .q{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
 #ear{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--bd);background:var(--bg);font-size:24px}
 #pizza{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#f6d27a 0 60%,#e9a94b 61% 68%,#d48a33 69%);box-shadow:0 8px 0 rgba(0,0,0,.12)}
 #pizza::before{content:"";position:absolute;inset:11%;border-radius:50%;background:radial-gradient(circle,#e8553b 0 70%,#d9472e 71%);opacity:.92}
 #pizza span{position:absolute;width:40px;height:40px;line-height:0;transform:translate(-50%,-50%);animation:plop .3s}
-#pizza svg,#tops svg{width:100%;height:100%;display:block}
-#bubble .q svg{width:34px;height:34px;flex:none}
+#pizza img,#tops img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+#bubble .q img{width:36px;height:36px;object-fit:contain;flex:none}
 @keyframes plop{from{transform:translate(-50%,-150%) scale(1.6);opacity:0}}
 #pizza.served{animation:serve .6s}
 @keyframes serve{50%{transform:scale(1.08) rotate(8deg)}}
@@ -84,24 +84,23 @@ function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
 var ac=null;function tone(f,t,d,v){try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C()}if(ac.state==="suspended")ac.resume();var o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(t||0);o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v||.18,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+(d||.15));o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+(d||.15)+.05)}catch(e){}}
 function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /^fr/i.test(x.lang)})[0];if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
-// Ingrédients à l'unité, tels qu'on les pose sur une pizza (tranche, rondelle, morceau…) : un dessin = une unité.
+// Ingrédients à l'unité, tels qu'on les pose sur une pizza (tranche, rondelle, morceau…) : un dessin = une unité (jeux/img/pizza/<k>.webp).
 // u = unité au singulier / pluriel, f = féminin (« une tranche »).
-var SV=function(b){return'<svg viewBox="0 0 40 40" aria-hidden="true">'+b+"</svg>"};
 var TOP=[
- {k:"tomate",u:["tranche de tomate","tranches de tomate"],f:1,s:SV('<circle cx="20" cy="20" r="16" fill="#d9442c" stroke="#8f2a17" stroke-width="2"/><circle cx="20" cy="20" r="11.5" fill="#f2765a"/><g fill="#f6c94c" stroke="#d49a2a" stroke-width=".6"><ellipse cx="14" cy="16" rx="2.2" ry="3.2" transform="rotate(-35 14 16)"/><ellipse cx="26" cy="16" rx="2.2" ry="3.2" transform="rotate(35 26 16)"/><ellipse cx="14" cy="25" rx="2.2" ry="3.2" transform="rotate(35 14 25)"/><ellipse cx="26" cy="25" rx="2.2" ry="3.2" transform="rotate(-35 26 25)"/></g><circle cx="20" cy="20" r="2.4" fill="#f9a58f"/>')},
- {k:"champignon",u:["tranche de champignon","tranches de champignon"],f:1,s:SV('<path d="M4 21C4 11 11 5 20 5s16 6 16 16c0 2-2 3-4 3h-6v9c0 2-2 3-6 3s-6-1-6-3v-9H8c-2 0-4-1-4-3z" fill="#efe3cc" stroke="#7a5a3c" stroke-width="2" stroke-linejoin="round"/><path d="M8 20c3-1 8-1.6 12-1.6S29 19 32 20" fill="none" stroke="#b89670" stroke-width="1.6" stroke-linecap="round"/><path d="M17 26v6M23 26v6" stroke="#d8c6a6" stroke-width="1.2"/>')},
- {k:"olive",u:["rondelle d'olive","rondelles d'olive"],f:1,s:SV('<path fill-rule="evenodd" d="M20 5a15 15 0 1 1 0 30a15 15 0 1 1 0-30zm0 10a5 5 0 1 0 0 10a5 5 0 1 0 0-10z" fill="#2e2a30" stroke="#121014" stroke-width="1.5"/><path d="M10 15a11 11 0 0 1 8-6" fill="none" stroke="#8d8494" stroke-width="2.4" stroke-linecap="round"/>')},
- {k:"fromage",u:["tranche de fromage","tranches de fromage"],f:1,s:SV('<path d="M20 4c7 0 9 3 13 6s4 8 3 12-2 9-7 11-9 3-14 1-9-5-10-11 0-11 4-14 5-5 11-5z" fill="#fffaf0" stroke="#d6c39b" stroke-width="2"/><ellipse cx="15" cy="14" rx="4" ry="2.4" fill="#fff" opacity=".9"/><circle cx="25" cy="24" r="1.6" fill="#efe3c4"/><circle cx="16" cy="26" r="1.2" fill="#efe3c4"/>')},
- {k:"mais",n:"maïs",u:["grain de maïs","grains de maïs"],s:SV('<path d="M20 6c6 0 10 4 10 10 0 8-4 18-10 18S10 24 10 16c0-6 4-10 10-10z" fill="#f6c63d" stroke="#c48f12" stroke-width="2"/><path d="M15 13c1-3 4-4 6-4" fill="none" stroke="#fff3b0" stroke-width="2.4" stroke-linecap="round"/><path d="M16 32c2 1.4 6 1.4 8 0" fill="none" stroke="#e9e2c8" stroke-width="2.6" stroke-linecap="round"/>')},
- {k:"ananas",u:["morceau d'ananas","morceaux d'ananas"],s:SV('<path d="M6 30 20 6l14 24c-8 4-20 4-28 0z" fill="#f8d65a" stroke="#c99a1d" stroke-width="2" stroke-linejoin="round"/><path d="M6 30c8 4 20 4 28 0" fill="none" stroke="#e7a92a" stroke-width="4" stroke-linecap="round"/><path d="M20 11v15M15 19l5 4 5-4" fill="none" stroke="#e6b836" stroke-width="1.4" stroke-linecap="round"/>')},
- {k:"jambon",u:["tranche de jambon","tranches de jambon"],f:1,s:SV('<path d="M8 8c8-3 18-3 24 1s4 14 2 19-8 7-14 6-12-2-14-7-6-16 2-19z" fill="#f4a8b4" stroke="#c97083" stroke-width="2"/><path d="M12 14c4-1 9 0 12 3M14 24c3 1 7 1 10-1" fill="none" stroke="#fbd3da" stroke-width="2.2" stroke-linecap="round"/>')},
- {k:"poivron",u:["morceau de poivron","morceaux de poivron"],s:SV('<path d="M7 27C10 15 20 8 33 9c2 0 2 3 0 3.5C23 14 15 20 12 30c-1 2-5 1-5-3z" fill="#3fa34d" stroke="#1f6e2c" stroke-width="2" stroke-linejoin="round"/><path d="M13 23c3-5 8-9 15-10.5" fill="none" stroke="#9edb8a" stroke-width="1.8" stroke-linecap="round"/>')},
- {k:"basilic",u:["feuille de basilic","feuilles de basilic"],f:1,s:SV('<path d="M7 33C5 20 14 7 33 6c1 15-9 27-26 27z" fill="#3c9a3a" stroke="#226b25" stroke-width="2" stroke-linejoin="round"/><path d="M7 33C14 24 21 16 31 8M14 25l-1-6M19 20l-1-6M24 15l3 4M18 23l5 2" fill="none" stroke="#8fd47e" stroke-width="1.5" stroke-linecap="round"/>')}];
-var BY={};TOP.forEach(function(t){BY[t.k]=t});
+ {k:"tomate",u:["tranche de tomate","tranches de tomate"],f:1,s:0},
+ {k:"champignon",u:["tranche de champignon","tranches de champignon"],f:1,s:0},
+ {k:"olive",u:["rondelle d'olive","rondelles d'olive"],f:1,s:0},
+ {k:"fromage",u:["tranche de fromage","tranches de fromage"],f:1,s:0},
+ {k:"mais",n:"maïs",u:["grain de maïs","grains de maïs"],s:0},
+ {k:"ananas",u:["morceau d'ananas","morceaux d'ananas"],s:0},
+ {k:"jambon",u:["tranche de jambon","tranches de jambon"],f:1,s:0},
+ {k:"poivron",u:["morceau de poivron","morceaux de poivron"],s:0},
+ {k:"basilic",u:["feuille de basilic","feuilles de basilic"],f:1,s:0}];
+var BY={};TOP.forEach(function(t){t.s='<img src="jeux/img/pizza/'+t.k+'.webp" alt="" draggable="false">';BY[t.k]=t});
 var NUM=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix"];
 function qty(q,t){return(q===1&&t.f?"une":NUM[q])+" "+t.u[q>1?1:0]}
-// clients variés : âges, métiers, couleurs de peau, et quelques animaux
-var CLIENTS=["🧒🏻","👧🏽","👦🏿","👵🏼","👴🏾","🧔🏻","👩🏽","👨🏿‍🦱","🧑🏼‍🦰","👱🏾‍♀️","👩🏻‍🦳","🧑🏿‍🦲","👩🏽‍🚀","👨🏼‍🚒","🧑🏾‍🎨","👷🏻‍♀️","👨🏽‍🔬","👩🏿‍🌾","🧕🏽","👸🏼","🤴🏿","🧙🏻‍♂️","🦸🏾‍♀️","🧑🏻‍🎤","👮🏽‍♀️","🐻","🐼","🦊","🐸","🐧","🦁","🐵"];
+// clients variés (planche crayon Pizzeria) : âges, métiers, couleurs de peau, et quelques animaux
+var CLIENTS=[];for(var ci=1;ci<=16;ci++)CLIENTS.push('<img src="jeux/img/pizza/c'+(ci<10?"0":"")+ci+'.webp" alt="">');
 var lastC=-1;
 // niveaux : sortes d'ingrédients, quantité max, monnaie à rendre
 var LV=[null,{k:1,q:3,t:"1 ingrédient, jusqu'à 3"},{k:2,q:4,t:"2 ingrédients, jusqu'à 4"},{k:3,q:5,t:"3 ingrédients, jusqu'à 5"},
@@ -110,7 +109,7 @@ var MAXL=LV.length-1,GOAL=3;
 var level=Math.min(MAXL,Math.max(1,parseInt(ls("pizza_lvl"+PK))||1)),best=Math.min(MAXL,Math.max(level,parseInt(ls("pizza_best"+PK))||1));
 var order,put,price,paid,given,okRow=0,served=0,lock=false;
 function newOrder(){var L=LV[level],shown=shuffle(TOP).slice(0,Math.max(3,L.k+2)),tops=shown.slice(0,L.k);order=tops.map(function(t){return{k:t.k,q:rnd(1,L.q)}});put=[];lock=false;
- var c;do{c=rnd(0,CLIENTS.length-1)}while(c===lastC);lastC=c;$("client").textContent=CLIENTS[c];
+ var c;do{c=rnd(0,CLIENTS.length-1)}while(c===lastC);lastC=c;$("client").innerHTML=CLIENTS[c];
  $("bubble").innerHTML="Je voudrais une pizza avec "+order.map(function(o){return'<span class="q">'+o.q+" "+BY[o.k].s+"</span>"}).join(" et ")+" !";
  $("tops").innerHTML=shuffle(shown).map(function(t){return'<button data-e="'+t.k+'" aria-label="'+t.u[0]+'">'+t.s+"</button>"}).join("");
  $("pizza").innerHTML="";$("pizza").className="";$("kitchen").hidden=false;$("till").hidden=true;$("msg").textContent="";info();speak()}

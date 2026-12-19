@@ -318,7 +318,7 @@ B14. Une lune endormie avec des petites étoiles et un bonnet de nuit.
 B15. Un cadenas fermé doré.
 ```
 
-## Planche Pizzeria (Z1-Z25, grille 5 × 5) : ingrédients à l'unité + clients variés
+## Planche Pizzeria (Z1-Z25, grille 5 × 5) : ingrédients à l'unité + clients variés — FAITE (Nano Banana, fond gris détouré avec rembg isnet-general-use case par case, `jeux/img/pizza/`, clients `c01`-`c16`)
 
 Remplace P1-P11 de la planche suivante (clients et olives de la pizzeria). Ingrédients (Z1-Z9) : **une seule unité par dessin, découpée comme on la pose sur une pizza** (tranche, rondelle, morceau), jamais l'aliment entier ni plusieurs morceaux. Clients (Z10-Z25) : âges, métiers, couleurs de peau et quelques animaux. Intégration : `decoupe.py planche.png dossier 5 5`, puis `jeux/img/pizza/<mot>.webp`.
 
@@ -358,6 +358,62 @@ Z22. Une sportive avec un bandeau sur le front et un maillot bleu.
 Z23. Un gentil ours brun avec une serviette nouée autour du cou.
 Z24. Un renard orange avec une casquette.
 Z25. Un pingouin avec une écharpe rayée.
+```
+
+## Base de la pizza (Nano Banana, une seule image) : remplace la pizza dessinée en CSS
+
+```
+Génère une image carrée d'une seule pizza vue exactement de dessus, parfaitement ronde et bien centrée, qui remplit presque toute l'image (une petite marge tout autour).
+
+Fond : blanc pur, parfaitement uni, sans texture, sans grain, sans ombre, sans planche, sans assiette, sans nappe.
+
+La pizza est vide, prête à être garnie : seulement la pâte et la sauce tomate. Une croûte dorée et gonflée tout autour, assez fine (environ un dixième du rayon), avec quelques petites bulles grillées. Au milieu, une couche de sauce tomate lisse et régulière, d'un rouge orangé doux, avec à peine quelques traces de cuillère. Aucun ingrédient : pas de fromage, pas d'herbes, pas de garniture, pas de part coupée.
+
+Style : illustration douce aux crayons de couleur, couleurs chaudes mais douces, contour fin un peu plus foncé tout autour de la croûte, le même style que des icônes pour une appli éducative destinée à une enfant de 6 ans. Aucun texte. La sauce doit rester assez claire et unie pour que les petits ingrédients posés dessus (olives noires, tranches de tomate, feuilles de basilic) se voient bien.
+```
+
+## Planche Pizzeria 2 (Z26-Z50, grille 5 × 5, Nano Banana) : 10 ingrédients + 15 clients de plus
+
+Planche 1 (Z1-Z25) reçue avec un fond gris texturé, difficile à détourer : ici, fond blanc uni et contour foncé continu.
+
+Mots : Z26 salami · Z27 courgette · Z28 oignon · Z29 crevette · Z30 oeuf · Z31 poivron-jaune · Z32 artichaut · Z33 roquette · Z34 pomme-de-terre · Z35 poulet · Z36 client-chevalier · Z37 client-pirate · Z38 client-policiere · Z39 client-facteur · Z40 client-infirmiere · Z41 client-clown · Z42 client-danseuse · Z43 client-marin · Z44 client-musicien · Z45 client-ado · Z46 client-bebe · Z47 client-chat · Z48 client-lapin · Z49 client-dinosaure · Z50 client-girafe
+
+```
+Génère une image carrée : 25 illustrations disposées en grille régulière de 5 colonnes et 5 lignes, toutes les cases de la même taille, dans l'ordre de la liste (de gauche à droite, puis ligne suivante). Exactement 25 sujets, pas de doublon, pas de cadre ni de bordure autour des cases, et un grand espace vide entre les sujets pour qu'ils ne se touchent jamais.
+
+Fond : blanc pur, parfaitement uni, sans texture, sans grain, sans papier, sans ombre, sans halo autour des sujets. Chaque sujet est entouré d'un contour foncé fin et continu (brun foncé ou gris foncé), fermé tout autour, pour pouvoir le découper facilement.
+
+Style identique à toutes les cases : illustration douce aux crayons de couleur, couleurs vives mais douces, un seul sujet bien centré dans chaque case, aucune ombre portée, aucun texte, aucune lettre, aucun chiffre écrit. Ce sont des illustrations pour un jeu de pizzeria destiné à une enfant de 6 ans, qui doit compter les ingrédients : chaque dessin doit être simple, très lisible même en petit.
+
+Règle très importante pour Z26 à Z35 : chaque case montre UNE SEULE unité de l'ingrédient, coupée exactement comme on la pose sur une pizza, vue de dessus. Jamais l'aliment entier, jamais deux morceaux, jamais d'assiette ni de planche.
+
+Z26. Une seule rondelle de salami.
+Z27. Une seule rondelle de courgette verte, avec le centre clair.
+Z28. Un seul anneau d'oignon violet.
+Z29. Une seule crevette rose décortiquée, en forme de C.
+Z30. Une seule rondelle d'œuf dur, avec le jaune au milieu.
+Z31. Une seule lanière de poivron jaune, un peu courbée.
+Z32. Un seul quart de cœur d'artichaut.
+Z33. Une seule feuille de roquette dentelée.
+Z34. Une seule fine rondelle de pomme de terre dorée.
+Z35. Un seul petit morceau de poulet grillé.
+
+Z36 à Z50 : des clients qui commandent une pizza, en portraits (tête et épaules), de face, souriants, tous très différents et bien reconnaissables, avec des couleurs de peau variées.
+Z36. Un chevalier avec un casque argenté à visière relevée et une plume.
+Z37. Une pirate avec un bandana et une boucle d'oreille dorée.
+Z38. Une policière avec sa casquette bleue.
+Z39. Un facteur avec une casquette et une sacoche.
+Z40. Une infirmière avec un stéthoscope.
+Z41. Un clown avec un nez rond, une perruque bleue et un nœud papillon.
+Z42. Une danseuse avec un chignon et un tutu rose.
+Z43. Un marin avec un bonnet blanc à pompon.
+Z44. Un musicien avec une guitare sur l'épaule.
+Z45. Un adolescent avec un casque audio autour du cou.
+Z46. Un bébé avec une tétine et un bonnet.
+Z47. Un chat tigré avec une serviette autour du cou.
+Z48. Un lapin blanc avec un nœud papillon.
+Z49. Un gentil petit dinosaure vert.
+Z50. Une girafe qui sourit (tête et cou).
 ```
 
 ## Personnages et objets des jeux (P1-P15, grille 5 × 3)

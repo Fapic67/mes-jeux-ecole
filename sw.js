@@ -1,6 +1,6 @@
 // Service worker : fonctionnement hors ligne.
 // Pensez à changer VERSION à chaque mise à jour des fichiers pour que les téléphones la récupèrent.
-var VERSION = "v247";
+var VERSION = "v248";
 var CACHE = "jeux-ecole-" + VERSION;
 var FILES = [
   "./",
@@ -633,6 +633,31 @@ var FILES = [
   "jeux/img/drapeaux/sm.webp",
   "jeux/img/drapeaux/ua.webp",
   "jeux/img/drapeaux/va.webp",
+  "jeux/img/pizza/ananas.webp",
+  "jeux/img/pizza/basilic.webp",
+  "jeux/img/pizza/c01.webp",
+  "jeux/img/pizza/c02.webp",
+  "jeux/img/pizza/c03.webp",
+  "jeux/img/pizza/c04.webp",
+  "jeux/img/pizza/c05.webp",
+  "jeux/img/pizza/c06.webp",
+  "jeux/img/pizza/c07.webp",
+  "jeux/img/pizza/c08.webp",
+  "jeux/img/pizza/c09.webp",
+  "jeux/img/pizza/c10.webp",
+  "jeux/img/pizza/c11.webp",
+  "jeux/img/pizza/c12.webp",
+  "jeux/img/pizza/c13.webp",
+  "jeux/img/pizza/c14.webp",
+  "jeux/img/pizza/c15.webp",
+  "jeux/img/pizza/c16.webp",
+  "jeux/img/pizza/champignon.webp",
+  "jeux/img/pizza/fromage.webp",
+  "jeux/img/pizza/jambon.webp",
+  "jeux/img/pizza/mais.webp",
+  "jeux/img/pizza/olive.webp",
+  "jeux/img/pizza/poivron.webp",
+  "jeux/img/pizza/tomate.webp",
   "jeux/img/ocean/Clownfisch.webp",
   "jeux/img/ocean/dos.webp",
   "jeux/img/ocean/Delfin.webp",
