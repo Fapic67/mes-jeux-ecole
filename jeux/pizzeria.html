@@ -24,12 +24,14 @@ header{display:flex;align-items:center;gap:8px}
 #ear{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--bd);background:var(--bg);font-size:24px}
 #pizza{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#f6d27a 0 60%,#e9a94b 61% 68%,#d48a33 69%);box-shadow:0 8px 0 rgba(0,0,0,.12)}
 #pizza::before{content:"";position:absolute;inset:11%;border-radius:50%;background:radial-gradient(circle,#e8553b 0 70%,#d9472e 71%);opacity:.92}
-#pizza span{position:absolute;font-size:30px;line-height:1;transform:translate(-50%,-50%);animation:plop .3s}
+#pizza span{position:absolute;width:40px;height:40px;line-height:0;transform:translate(-50%,-50%);animation:plop .3s}
+#pizza svg,#tops svg{width:100%;height:100%;display:block}
+#bubble .q svg{width:34px;height:34px;flex:none}
 @keyframes plop{from{transform:translate(-50%,-150%) scale(1.6);opacity:0}}
 #pizza.served{animation:serve .6s}
 @keyframes serve{50%{transform:scale(1.08) rotate(8deg)}}
 #tops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-#tops button{aspect-ratio:1;border:3px solid var(--bd);border-radius:16px;background:var(--card);font-size:30px;padding:0}
+#tops button{aspect-ratio:1;border:3px solid var(--bd);border-radius:16px;background:var(--card);padding:8px}
 #tops button:active{transform:scale(.92)}
 .acts{display:flex;gap:8px}.acts button{min-height:62px;border:0;border-radius:18px;font-size:21px;font-weight:700}
 #undo{flex:0 0 28%;background:var(--bd);color:var(--fg)}#serve{flex:1;background:var(--ok);color:#fff;box-shadow:0 5px 0 #17804a}
@@ -73,7 +75,7 @@ header{display:flex;align-items:center;gap:8px}
 <div class="sheet" id="sheet" hidden><div class="panel"><h2>Choisis un niveau</h2><div class="opts" id="lvls"></div><button class="big" id="close">Fermer</button></div></div>
 <script>
 (function(){
-// Jeu de la boutique (matière Jeux : pas d'étoiles). Un client commande une pizza (« 3 🍄 et 2 🫒 ») : on la garnit en comptant,
+// Jeu de la boutique. Un client commande une pizza (« 3 tranches de tomate et 2 olives ») : on la garnit en comptant,
 // puis (dès le niveau 4) on rend la monnaie avec des pièces. Fait travailler le dénombrement, l'addition et la monnaie.
 var $=function(i){return document.getElementById(i)};
 var PK=window.PROFILE?"@"+window.PROFILE:"";
@@ -82,30 +84,45 @@ function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
 var ac=null;function tone(f,t,d,v){try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C()}if(ac.state==="suspended")ac.resume();var o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(t||0);o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v||.18,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+(d||.15));o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+(d||.15)+.05)}catch(e){}}
 function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /^fr/i.test(x.lang)})[0];if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
-var TOP=[{e:"🍄",n:"champignon"},{e:"🫒",n:"olive"},{e:"🍅",n:"tomate"},{e:"🧀",n:"fromage"},{e:"🌽",n:"maïs"},{e:"🍍",n:"ananas"}];
+// Ingrédients à l'unité, tels qu'on les pose sur une pizza (tranche, rondelle, morceau…) : un dessin = une unité.
+// u = unité au singulier / pluriel, f = féminin (« une tranche »).
+var SV=function(b){return'<svg viewBox="0 0 40 40" aria-hidden="true">'+b+"</svg>"};
+var TOP=[
+ {k:"tomate",u:["tranche de tomate","tranches de tomate"],f:1,s:SV('<circle cx="20" cy="20" r="16" fill="#d9442c" stroke="#8f2a17" stroke-width="2"/><circle cx="20" cy="20" r="11.5" fill="#f2765a"/><g fill="#f6c94c" stroke="#d49a2a" stroke-width=".6"><ellipse cx="14" cy="16" rx="2.2" ry="3.2" transform="rotate(-35 14 16)"/><ellipse cx="26" cy="16" rx="2.2" ry="3.2" transform="rotate(35 26 16)"/><ellipse cx="14" cy="25" rx="2.2" ry="3.2" transform="rotate(35 14 25)"/><ellipse cx="26" cy="25" rx="2.2" ry="3.2" transform="rotate(-35 26 25)"/></g><circle cx="20" cy="20" r="2.4" fill="#f9a58f"/>')},
+ {k:"champignon",u:["tranche de champignon","tranches de champignon"],f:1,s:SV('<path d="M4 21C4 11 11 5 20 5s16 6 16 16c0 2-2 3-4 3h-6v9c0 2-2 3-6 3s-6-1-6-3v-9H8c-2 0-4-1-4-3z" fill="#efe3cc" stroke="#7a5a3c" stroke-width="2" stroke-linejoin="round"/><path d="M8 20c3-1 8-1.6 12-1.6S29 19 32 20" fill="none" stroke="#b89670" stroke-width="1.6" stroke-linecap="round"/><path d="M17 26v6M23 26v6" stroke="#d8c6a6" stroke-width="1.2"/>')},
+ {k:"olive",u:["rondelle d'olive","rondelles d'olive"],f:1,s:SV('<path fill-rule="evenodd" d="M20 5a15 15 0 1 1 0 30a15 15 0 1 1 0-30zm0 10a5 5 0 1 0 0 10a5 5 0 1 0 0-10z" fill="#2e2a30" stroke="#121014" stroke-width="1.5"/><path d="M10 15a11 11 0 0 1 8-6" fill="none" stroke="#8d8494" stroke-width="2.4" stroke-linecap="round"/>')},
+ {k:"fromage",u:["tranche de fromage","tranches de fromage"],f:1,s:SV('<path d="M20 4c7 0 9 3 13 6s4 8 3 12-2 9-7 11-9 3-14 1-9-5-10-11 0-11 4-14 5-5 11-5z" fill="#fffaf0" stroke="#d6c39b" stroke-width="2"/><ellipse cx="15" cy="14" rx="4" ry="2.4" fill="#fff" opacity=".9"/><circle cx="25" cy="24" r="1.6" fill="#efe3c4"/><circle cx="16" cy="26" r="1.2" fill="#efe3c4"/>')},
+ {k:"mais",n:"maïs",u:["grain de maïs","grains de maïs"],s:SV('<path d="M20 6c6 0 10 4 10 10 0 8-4 18-10 18S10 24 10 16c0-6 4-10 10-10z" fill="#f6c63d" stroke="#c48f12" stroke-width="2"/><path d="M15 13c1-3 4-4 6-4" fill="none" stroke="#fff3b0" stroke-width="2.4" stroke-linecap="round"/><path d="M16 32c2 1.4 6 1.4 8 0" fill="none" stroke="#e9e2c8" stroke-width="2.6" stroke-linecap="round"/>')},
+ {k:"ananas",u:["morceau d'ananas","morceaux d'ananas"],s:SV('<path d="M6 30 20 6l14 24c-8 4-20 4-28 0z" fill="#f8d65a" stroke="#c99a1d" stroke-width="2" stroke-linejoin="round"/><path d="M6 30c8 4 20 4 28 0" fill="none" stroke="#e7a92a" stroke-width="4" stroke-linecap="round"/><path d="M20 11v15M15 19l5 4 5-4" fill="none" stroke="#e6b836" stroke-width="1.4" stroke-linecap="round"/>')},
+ {k:"jambon",u:["tranche de jambon","tranches de jambon"],f:1,s:SV('<path d="M8 8c8-3 18-3 24 1s4 14 2 19-8 7-14 6-12-2-14-7-6-16 2-19z" fill="#f4a8b4" stroke="#c97083" stroke-width="2"/><path d="M12 14c4-1 9 0 12 3M14 24c3 1 7 1 10-1" fill="none" stroke="#fbd3da" stroke-width="2.2" stroke-linecap="round"/>')},
+ {k:"poivron",u:["morceau de poivron","morceaux de poivron"],s:SV('<path d="M7 27C10 15 20 8 33 9c2 0 2 3 0 3.5C23 14 15 20 12 30c-1 2-5 1-5-3z" fill="#3fa34d" stroke="#1f6e2c" stroke-width="2" stroke-linejoin="round"/><path d="M13 23c3-5 8-9 15-10.5" fill="none" stroke="#9edb8a" stroke-width="1.8" stroke-linecap="round"/>')},
+ {k:"basilic",u:["feuille de basilic","feuilles de basilic"],f:1,s:SV('<path d="M7 33C5 20 14 7 33 6c1 15-9 27-26 27z" fill="#3c9a3a" stroke="#226b25" stroke-width="2" stroke-linejoin="round"/><path d="M7 33C14 24 21 16 31 8M14 25l-1-6M19 20l-1-6M24 15l3 4M18 23l5 2" fill="none" stroke="#8fd47e" stroke-width="1.5" stroke-linecap="round"/>')}];
+var BY={};TOP.forEach(function(t){BY[t.k]=t});
 var NUM=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix"];
-var CLIENTS=["🧒","👧","👦","👵","👴","🧔","👩","👨‍🦰","🧑‍🦱","👱‍♀️"];
+function qty(q,t){return(q===1&&t.f?"une":NUM[q])+" "+t.u[q>1?1:0]}
+// clients variés : âges, métiers, couleurs de peau, et quelques animaux
+var CLIENTS=["🧒🏻","👧🏽","👦🏿","👵🏼","👴🏾","🧔🏻","👩🏽","👨🏿‍🦱","🧑🏼‍🦰","👱🏾‍♀️","👩🏻‍🦳","🧑🏿‍🦲","👩🏽‍🚀","👨🏼‍🚒","🧑🏾‍🎨","👷🏻‍♀️","👨🏽‍🔬","👩🏿‍🌾","🧕🏽","👸🏼","🤴🏿","🧙🏻‍♂️","🦸🏾‍♀️","🧑🏻‍🎤","👮🏽‍♀️","🐻","🐼","🦊","🐸","🐧","🦁","🐵"];
+var lastC=-1;
 // niveaux : sortes d'ingrédients, quantité max, monnaie à rendre
 var LV=[null,{k:1,q:3,t:"1 ingrédient, jusqu'à 3"},{k:2,q:4,t:"2 ingrédients, jusqu'à 4"},{k:3,q:5,t:"3 ingrédients, jusqu'à 5"},
  {k:2,q:4,ch:1,t:"2 ingrédients + rendre la monnaie (sur 10 €)"},{k:3,q:5,ch:1,t:"3 ingrédients + monnaie (sur 10 €)"},{k:3,q:6,ch:2,t:"3 ingrédients + monnaie (sur 20 €)"}];
 var MAXL=LV.length-1,GOAL=3;
 var level=Math.min(MAXL,Math.max(1,parseInt(ls("pizza_lvl"+PK))||1)),best=Math.min(MAXL,Math.max(level,parseInt(ls("pizza_best"+PK))||1));
 var order,put,price,paid,given,okRow=0,served=0,lock=false;
-function plural(n,w){return w==="maïs"||w==="ananas"?w:n>1?w+"s":w}
-function newOrder(){var L=LV[level],tops=shuffle(TOP.slice(0,Math.max(3,L.k+2))).slice(0,L.k);order=tops.map(function(t){return{e:t.e,n:t.n,q:rnd(1,L.q)}});put=[];lock=false;
- $("client").textContent=CLIENTS[rnd(0,CLIENTS.length-1)];
- $("bubble").innerHTML="Je voudrais une pizza avec "+order.map(function(o){return'<span class="q">'+o.q+" "+o.e+"</span>"}).join(" et ")+" !";
- $("tops").innerHTML=shuffle(TOP.slice(0,Math.max(3,L.k+2)).concat()).map(function(t){return'<button data-e="'+t.e+'" aria-label="'+t.n+'">'+t.e+"</button>"}).join("");
+function newOrder(){var L=LV[level],shown=shuffle(TOP).slice(0,Math.max(3,L.k+2)),tops=shown.slice(0,L.k);order=tops.map(function(t){return{k:t.k,q:rnd(1,L.q)}});put=[];lock=false;
+ var c;do{c=rnd(0,CLIENTS.length-1)}while(c===lastC);lastC=c;$("client").textContent=CLIENTS[c];
+ $("bubble").innerHTML="Je voudrais une pizza avec "+order.map(function(o){return'<span class="q">'+o.q+" "+BY[o.k].s+"</span>"}).join(" et ")+" !";
+ $("tops").innerHTML=shuffle(shown).map(function(t){return'<button data-e="'+t.k+'" aria-label="'+t.u[0]+'">'+t.s+"</button>"}).join("");
  $("pizza").innerHTML="";$("pizza").className="";$("kitchen").hidden=false;$("till").hidden=true;$("msg").textContent="";info();speak()}
-function speak(){say("Je voudrais une pizza avec "+order.map(function(o){return NUM[o.q]+" "+plural(o.q,o.n)}).join(" et "))}
+function speak(){say("Je voudrais une pizza avec "+order.map(function(o){return qty(o.q,BY[o.k])}).join(" et "))}
 function info(){$("info").textContent="🍕 "+served+" servie"+(served>1?"s":"")+" · "+"⭐".repeat(okRow)+"☆".repeat(GOAL-okRow);$("lvlb").textContent="Niveau "+level}
 // les ingrédients se posent en spirale sur la pizza
 function spot(i){var a=i*2.4,r=.12+.26*Math.sqrt((i+1)/14);return[50+Math.cos(a)*r*100,50+Math.sin(a)*r*100]}
-$("tops").onclick=function(e){var b=e.target.closest("[data-e]");if(!b||lock||put.length>=24)return;put.push(b.dataset.e);var p=spot(put.length-1),s=document.createElement("span");s.textContent=b.dataset.e;s.style.left=p[0]+"%";s.style.top=p[1]+"%";$("pizza").appendChild(s);tone(500+put.length*20,0,.06,.12);$("msg").textContent=""};
+$("tops").onclick=function(e){var b=e.target.closest("[data-e]");if(!b||lock||put.length>=24)return;put.push(b.dataset.e);var p=spot(put.length-1),s=document.createElement("span");s.innerHTML=BY[b.dataset.e].s;s.style.transform="translate(-50%,-50%) rotate("+rnd(0,359)+"deg)";s.style.left=p[0]+"%";s.style.top=p[1]+"%";$("pizza").appendChild(s);tone(500+put.length*20,0,.06,.12);$("msg").textContent=""};
 $("undo").onclick=function(){if(lock||!put.length)return;put.pop();$("pizza").lastChild.remove()};
-$("serve").onclick=function(){if(lock)return;var bad=order.filter(function(o){return put.filter(function(x){return x===o.e}).length!==o.q}),extra=put.filter(function(x){return !order.some(function(o){return o.e===x})}).length;
- if(bad.length||extra){okRow=0;info();tone(200,0,.3,.2);var o=bad[0];
-  $("msg").textContent=extra?"Oups, il y a un ingrédient que je n'ai pas demandé !":"Compte bien les "+o.e+" : j'en voudrais "+o.q+".";return}
+$("serve").onclick=function(){if(lock)return;var bad=order.filter(function(o){return put.filter(function(x){return x===o.k}).length!==o.q}),extra=put.filter(function(x){return !order.some(function(o){return o.k===x})}).length;
+ if(bad.length||extra){okRow=0;info();tone(200,0,.3,.2);var o=bad[0],t=o&&BY[o.k];
+  $("msg").textContent=extra?"Oups, il y a un ingrédient que je n'ai pas demandé !":"Compte bien les "+t.u[1]+" : j'en voudrais "+(o.q===1&&t.f?"une":o.q)+".";return}
  lock=true;$("pizza").classList.add("served");[523,659,784].forEach(function(f,k){tone(f,k*.1,.2,.18)});
  if(LV[level].ch){setTimeout(till,700)}else win("Miam ! Merci !")};
 // caisse : la pizza coûte « price », le client paie « paid », on rend « paid − price »

@@ -318,6 +318,48 @@ B14. Une lune endormie avec des petites étoiles et un bonnet de nuit.
 B15. Un cadenas fermé doré.
 ```
 
+## Planche Pizzeria (Z1-Z25, grille 5 × 5) : ingrédients à l'unité + clients variés
+
+Remplace P1-P11 de la planche suivante (clients et olives de la pizzeria). Ingrédients (Z1-Z9) : **une seule unité par dessin, découpée comme on la pose sur une pizza** (tranche, rondelle, morceau), jamais l'aliment entier ni plusieurs morceaux. Clients (Z10-Z25) : âges, métiers, couleurs de peau et quelques animaux. Intégration : `decoupe.py planche.png dossier 5 5`, puis `jeux/img/pizza/<mot>.webp`.
+
+Mots : Z1 tomate · Z2 champignon · Z3 olive · Z4 fromage · Z5 mais · Z6 ananas · Z7 jambon · Z8 poivron · Z9 basilic · Z10 client-garcon · Z11 client-fille · Z12 client-mamie · Z13 client-papi · Z14 client-astronaute · Z15 client-pompier · Z16 client-peintre · Z17 client-cheffe-chantier · Z18 client-scientifique · Z19 client-fermiere · Z20 client-princesse · Z21 client-magicien · Z22 client-sportive · Z23 client-ours · Z24 client-renard · Z25 client-pingouin
+
+```
+Génère UNE image PNG avec un vrai fond transparent (canal alpha) : 25 illustrations détourées, sans aucun fond, ni blanc, ni couleur, ni damier dessiné. Dispose-les en grille régulière de 5 colonnes et 5 lignes, toutes les cases de la même taille, dans l'ordre de la liste (de gauche à droite, puis ligne suivante). Exactement 25 sujets, pas de doublon, pas de cadre ni de bordure autour des cases, et un espace vide entre les sujets pour qu'ils ne se touchent jamais. Ce sont des illustrations pour un jeu de pizzeria destiné à une enfant de 6 ans, qui doit compter les ingrédients : chaque dessin doit être simple, très lisible même en petit, avec une forme bien nette.
+
+Style identique pour toutes : illustration douce aux crayons de couleur, couleurs vives mais douces, contours fins un peu plus foncés que le sujet (pour bien ressortir sur la sauce tomate rouge), un seul sujet bien centré dans chaque case, découpé proprement sur son contour comme un autocollant, sans ombre portée, aucun texte, aucune lettre, aucun chiffre écrit.
+
+Règle très importante pour Z1 à Z9 : chaque case montre UNE SEULE unité de l'ingrédient, coupée exactement comme on la pose sur une pizza, vue de dessus. Jamais l'aliment entier, jamais deux morceaux, jamais d'assiette ni de planche.
+
+Z1. Une seule rondelle de tomate, vue de dessus, avec ses pépins.
+Z2. Une seule fine tranche de champignon de Paris, coupée dans la hauteur (forme de chapeau avec son pied).
+Z3. Une seule rondelle d'olive noire, avec le trou au milieu.
+Z4. Une seule tranche ronde de mozzarella blanche.
+Z5. Un seul grain de maïs jaune.
+Z6. Un seul petit morceau d'ananas jaune, en forme de triangle.
+Z7. Une seule tranche de jambon rose.
+Z8. Une seule lanière de poivron vert, un peu courbée.
+Z9. Une seule feuille de basilic verte.
+
+Z10 à Z25 : des clients qui commandent une pizza, en portraits (tête et épaules), de face, souriants, tous très différents et bien reconnaissables, avec des couleurs de peau variées.
+Z10. Un garçon à la peau mate, cheveux noirs en épis, tee-shirt vert.
+Z11. Une fille à la peau noire, avec deux macarons de cheveux et un pull jaune.
+Z12. Une mamie aux cheveux blancs en chignon, avec des lunettes rondes et un collier de perles.
+Z13. Un papi à la peau foncée, chauve, avec une moustache blanche et un nœud papillon.
+Z14. Une astronaute avec son casque blanc ouvert.
+Z15. Un pompier avec son casque doré.
+Z16. Un peintre avec un béret et de la peinture sur la joue.
+Z17. Une cheffe de chantier avec un casque jaune.
+Z18. Un scientifique aux cheveux en bataille, avec des lunettes et une blouse blanche.
+Z19. Une fermière avec un chapeau de paille et une salopette.
+Z20. Une petite princesse avec une couronne dorée.
+Z21. Un magicien avec un chapeau pointu bleu étoilé et une longue barbe grise.
+Z22. Une sportive avec un bandeau sur le front et un maillot bleu.
+Z23. Un gentil ours brun avec une serviette nouée autour du cou.
+Z24. Un renard orange avec une casquette.
+Z25. Un pingouin avec une écharpe rayée.
+```
+
 ## Personnages et objets des jeux (P1-P15, grille 5 × 3)
 
 Remplacer les émojis encore dessinés dans les jeux : les 10 clients de la pizzeria (P1-P10, portraits tête et épaules), les olives (pizzeria), les myrtilles et l'orange (perroquet), la goutte d'eau (tuyaux), le pizzaïolo. Les autres objets des jeux (robot, étoile, rocher, hérisson, fraise, champignon, fromage, tomate, maïs, ananas, raisin, citron, pomme, fleur, perroquet…) reprennent les dessins des mots d'allemand déjà faits.
