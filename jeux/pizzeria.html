@@ -31,18 +31,20 @@ header{display:flex;align-items:center;gap:8px}
 #pizza.cooked{filter:sepia(.28) saturate(1.25) brightness(.94) drop-shadow(0 6px 0 rgba(0,0,0,.12))}
 /* four à pizza */
 #oven{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:rgba(30,14,4,.55)}
-.ovb{position:relative;width:min(84vw,330px);aspect-ratio:1;border-radius:50% 50% 18px 18px/56% 56% 18px 18px;background:repeating-linear-gradient(0deg,#b5643f 0 22px,#7a3d24 22px 25px),#b5643f;box-shadow:inset 0 -14px 0 rgba(0,0,0,.18),0 10px 0 rgba(0,0,0,.2);border:4px solid #5a2c18}
-.ovb::before{content:"";position:absolute;left:-6%;right:-6%;bottom:-4px;height:14%;background:#8c8c8c;border:4px solid #555;border-radius:10px}
-.ovm{position:absolute;left:14%;right:14%;bottom:16%;height:52%;background:radial-gradient(ellipse at 50% 100%,#ff9a2e 0,#c2410c 35%,#2a0f05 70%);border-radius:50% 50% 0 0/100% 100% 0 0;overflow:hidden;border:4px solid #5a2c18;border-bottom:0}
-.ovm.hot{animation:glow .5s infinite alternate}
-@keyframes glow{to{filter:brightness(1.35)}}
-.fl{position:absolute;bottom:-4px;font-size:30px;animation:flick .35s infinite alternate;transform-origin:50% 100%}
-@keyframes flick{to{transform:scaleY(1.25) translateY(-3px)}}
-.ovp{position:absolute;left:50%;bottom:6%;width:58%;aspect-ratio:1;background:url(jeux/img/pizza/base.webp) center/contain no-repeat;transform:translate(-50%,0) scaleY(.42);transform-origin:50% 100%;transition:left .7s ease-in-out}
+.ovb{position:relative;width:min(90vw,360px);aspect-ratio:640/550;background:url(jeux/img/pizza/four.webp) center/contain no-repeat}
+.ovm{position:absolute;inset:0}
+/* lueur du feu dans la bouche du four */
+.ovg{position:absolute;left:28%;right:27.7%;top:46%;bottom:26%;border-radius:50% 50% 0 0/80% 80% 0 0;background:radial-gradient(ellipse at 50% 85%,rgba(255,170,60,.75),rgba(255,120,30,.25) 55%,transparent 75%);mix-blend-mode:screen;opacity:0;transition:opacity .6s}
+.ovm.hot .ovg{opacity:1;animation:glow .45s infinite alternate}
+@keyframes glow{to{filter:brightness(1.5)}}
+.ovp{position:absolute;left:50%;bottom:24.5%;width:36%;aspect-ratio:1;background:url(jeux/img/pizza/base.webp) center/contain no-repeat;transform:translate(-50%,0) scaleY(.36);transform-origin:50% 100%;transition:left .7s ease-in-out}
 .ovp span{position:absolute;width:20px;height:20px;transform:translate(-50%,-50%)}.ovp img{width:100%;height:100%;object-fit:contain}
 .ovp.out{left:-60%}
 .ovp.ck{filter:sepia(.3) saturate(1.25) brightness(.92)}
-.ovt{position:absolute;left:0;right:0;top:20%;text-align:center;color:#fff;font-size:24px;font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+/* fumée de la cheminée */
+.sm{position:absolute;left:50%;top:2%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(3px);animation:smoke 2.4s infinite ease-out;opacity:0}
+@keyframes smoke{0%{transform:translate(0,0) scale(.5);opacity:.8}100%{transform:translate(22px,-90px) scale(2.2);opacity:0}}
+.ovt{position:absolute;left:0;right:0;top:-22%;font-size:28px!important;text-align:center;color:#fff;font-size:24px;font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 #pizza.small{width:min(52vw,200px)}#pizza.small span{width:32px;height:32px}
 #size{display:flex;gap:12px;align-items:flex-end;justify-content:center;padding:10px 0}
 #size button{display:flex;flex-direction:column;align-items:center;gap:8px;border:3px solid var(--bd);background:var(--card);border-radius:22px;padding:14px 16px;font-size:20px;font-weight:700;flex:1;max-width:200px}
@@ -168,13 +170,13 @@ $("serve").onclick=function(){if(lock)return;var bad=order.filter(function(o){re
   $("msg").textContent=extra?"Oups, il y a un ingrédient que je n'ai pas demandé !":"Compte bien les "+t.u[1]+" : j'en voudrais "+(o.q===1&&t.f?"une":o.q)+".";return}
  lock=true;bake(function(){$("pizza").classList.add("cooked","served");[523,659,784].forEach(function(f,k){tone(f,k*.1,.2,.18)});
  if(LV[level].ch){setTimeout(till,900)}else win("Miam ! Merci !")})};
-// passage au four : la pizza entre, cuit 3 s avec le bruit du feu, ressort dorée
-function bake(done){var m=$("ovm"),fl="";for(var i=0;i<7;i++)fl+='<span class="fl" style="left:'+(4+i*13)+'%;animation-delay:'+(i*.07)+'s">🔥</span>';
- m.innerHTML=fl+'<div class="ovp out" id="ovp">'+$("pizza").innerHTML+"</div>";m.className="ovm";$("ovt").textContent="Au four !";$("oven").hidden=false;say("Au four !");
+// passage au four (dessin Nano Banana four.webp) : la pizza entre, cuit 3 s avec le bruit du feu, ressort dorée
+function bake(done){var m=$("ovm"),fl="";for(var i=0;i<3;i++)fl+='<i class="sm" style="animation-delay:'+(i*.8)+'s"></i>';
+ m.innerHTML=fl+'<div class="ovg"></div>'+'<div class="ovp out" id="ovp">'+$("pizza").innerHTML+"</div>";m.className="ovm";$("ovt").textContent="Au four !";$("oven").hidden=false;$("pizza").style.visibility="hidden";say("Au four !");
  setTimeout(function(){$("ovp").className="ovp";m.className="ovm hot";fire(3)},250);
  setTimeout(function(){$("ovp").className="ovp ck";$("ovt").textContent="C'est cuit !";tone(1320,0,.15,.12);tone(1760,.18,.3,.12)},3300);
  setTimeout(function(){$("ovp").className="ovp ck out"},3900);
- setTimeout(function(){$("oven").hidden=true;m.innerHTML="";done()},4600)}
+ setTimeout(function(){$("oven").hidden=true;m.innerHTML="";$("pizza").style.visibility="";done()},4600)}
 // bruit du feu : souffle grave + crépitements au hasard
 function fire(d){try{if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C()}if(ac.state==="suspended")ac.resume();var t=ac.currentTime,sr=ac.sampleRate,b=ac.createBuffer(1,sr*d|0,sr),x=b.getChannelData(0),l=0;
  for(var i=0;i<x.length;i++){var w=Math.random()*2-1;l=(l+.02*w)/1.02;x[i]=l*3.5;if(Math.random()<.0009){for(var k=0;k<120&&i+k<x.length;k++)x[i+k]+=(Math.random()*2-1)*Math.pow(1-k/120,2)*(.4+Math.random()*.6)}}

@@ -378,7 +378,7 @@ M4. Un billet rectangulaire rose-orangé clair, même forme et même taille, fri
 M5. Un billet rectangulaire bleu clair, même forme et même taille, frise de petits vitraux sur les côtés, grand rectangle clair au centre.
 ```
 
-## Four à pizza (Nano Banana, une seule image) : remplace le four dessiné en CSS (`#oven`)
+## Four à pizza (Nano Banana, une seule image) : remplace le four dessiné en CSS (`#oven`) — FAIT
 
 ```
 Génère une image carrée d'un four à pizza traditionnel en briques, vu exactement de face, bien centré, qui remplit presque toute l'image.
