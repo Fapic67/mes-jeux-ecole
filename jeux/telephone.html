@@ -70,7 +70,11 @@ var WIN=["Bravo !","Super !","Tu as gagné !","Génial !","Bien joué !","Excell
 var PAL=["#ffd166","#ff8fab","#7bdff2","#a0e8af","#cdb4ff","#ffb870","#8fb8ff"];var wins=parseInt(ls("tel_wins"))||0;
 function colorKeys(){var multi=wins>0&&wins%10===0,c=PAL[wins%PAL.length];document.querySelectorAll("#pad [data-k]").forEach(function(b){var k=b.dataset.k;if(!/\d/.test(k))return;b.style.background=multi?"hsl("+(K.indexOf(k)*33)+",85%,70%)":c})}
 // « Le 12. » et non « 12 » seul : un nombre court dit seul était avalé par la voix (comme dans la bombe)
-function spk(g){return g.length===2&&g[0]==="0"?"Zéro, "+g[1]+", à toi.":"Le "+g+", à toi."} // le nombre ne finit jamais la phrase (fin de phrase coupée par la voix d'Android)
+function enL(n){n=+n;var u=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize"],d=["","","vingt","trente","quarante","cinquante","soixante"];
+ if(n<17)return u[n];if(n<20)return "dix-"+u[n-10];var t=Math.floor(n/10),r=n%10;
+ if(t===7||t===9){var b=t===7?"soixante":"quatre-vingt";return b+(t===7&&r===1?" et onze":"-"+(r+10<17?u[r+10]:"dix-"+u[r]))}
+ if(t===8)return "quatre-vingt"+(r?"-"+u[r]:"s");return d[t]+(r===1?" et un":r?"-"+u[r]:"")}
+function spk(g){return g.length===2&&g[0]==="0"?"Zéro, "+enL(g[1])+".":"Le "+enL(g)+"."} // nombre écrit en lettres : écrit en chiffres, la voix d'Android le prononçait mal (« soixan », « dou »)
 function stopAll(){clearTimeout(timer);nextFn=null;stok++;try{speechSynthesis.cancel()}catch(e){}}
 function gen(){var s="",lo=Math.max(10,bmin),hi=Math.min(maxn,bmax),on=boost&&lo<=hi,rest=[];if(on){for(var j=10;j<=maxn;j++)if(j<lo||j>hi)rest.push(j)}for(var i=0;i<5;i++){var n;if(on&&(rest.length===0||Math.random()<bpct/100))n=lo+Math.floor(Math.random()*(hi-lo+1));else if(on)n=rest[Math.floor(Math.random()*rest.length)];else n=10+Math.floor(Math.random()*(maxn-9));s+=n}return s}
 function dictate(){
