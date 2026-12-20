@@ -70,15 +70,17 @@ var S=["printemps","été","automne","hiver"],SA={"printemps":"le printemps","é
 var SF=[["En quelle saison tombe la neige ?","hiver"],["En quelle saison les feuilles des arbres tombent-elles ?","automne"],["En quelle saison les fleurs commencent-elles à pousser ?","printemps"],
  ["En quelle saison fait-il le plus chaud ?","été"],["En quelle saison fête-t-on Noël ?","hiver"],["En quelle saison va-t-on se baigner à la plage ?","été"]];
 function nx(a,x,d){return a[(a.indexOf(x)+d+a.length)%a.length]}
-function qJour(){var j=pick(J),t=Math.floor(Math.random()*4);
- if(t===0)return{q:"Quel jour vient après "+j+" ?",a:nx(J,j,1),k:"Les jours"};
- if(t===1)return{q:"Quel jour vient avant "+j+" ?",a:nx(J,j,-1),k:"Les jours"};
- if(t===2)return{q:"Aujourd'hui, c'est "+j+". Quel jour serons-nous demain ?",a:nx(J,j,1),k:"Les jours"};
- return{q:"Aujourd'hui, c'est "+j+". Quel jour étions-nous hier ?",a:nx(J,j,-1),k:"Les jours"}}
+// les 3 niveaux mélangent toujours jours, saisons et mois (à la demande de l'utilisateur) ; la difficulté vient de la question :
+// Facile = ce qui vient après (+ questions sur les saisons) ; Moyen = + avant ; Difficile = + demain / hier, premier / dernier mois
+function dir(){return level===1||Math.random()<.5}
+function qJour(){var j=pick(J),ap=dir();
+ if(level===3&&Math.random()<.5)return ap?{q:"Aujourd'hui, c'est "+j+". Quel jour serons-nous demain ?",a:nx(J,j,1),k:"Les jours"}:{q:"Aujourd'hui, c'est "+j+". Quel jour étions-nous hier ?",a:nx(J,j,-1),k:"Les jours"};
+ return{q:"Quel jour vient "+(ap?"après ":"avant ")+j+" ?",a:nx(J,j,ap?1:-1),k:"Les jours"}}
 function qSaison(){if(Math.random()<.5){var f=pick(SF);return{q:f[0],a:f[1],k:"Les saisons"}}
- var s=pick(S),ap=Math.random()<.5;return{q:"Quelle saison vient "+(ap?"après ":"avant ")+SA[s]+" ?",a:nx(S,s,ap?1:-1),k:"Les saisons"}}
-function qMois(){var m=pick(M),ap=Math.random()<.5;return{q:"Quel mois vient "+(ap?"après ":"avant ")+m+" ?",a:nx(M,m,ap?1:-1),k:"Les mois"}}
-var LVJ=[null,{t:"Facile",d:"Les jours de la semaine",x:1,g:[qJour]},{t:"Moyen",d:"Les jours et les saisons",x:1.25,g:[qJour,qSaison]},{t:"Difficile",d:"Les jours, les saisons et les mois",x:1.5,g:[qJour,qSaison,qMois]}];
+ var s=pick(S),ap=dir();return{q:"Quelle saison vient "+(ap?"après ":"avant ")+SA[s]+" ?",a:nx(S,s,ap?1:-1),k:"Les saisons"}}
+function qMois(){if(level===3&&Math.random()<.2)return Math.random()<.5?{q:"Quel est le premier mois de l'année ?",a:"janvier",k:"Les mois"}:{q:"Quel est le dernier mois de l'année ?",a:"décembre",k:"Les mois"};
+ var m=pick(M),ap=dir();return{q:"Quel mois vient "+(ap?"après ":"avant ")+m+" ?",a:nx(M,m,ap?1:-1),k:"Les mois"}}
+var LVJ=[null,{t:"Facile",d:"Ce qui vient après",x:1,g:[qJour,qSaison,qMois]},{t:"Moyen",d:"Ce qui vient avant et après",x:1.25,g:[qJour,qSaison,qMois]},{t:"Difficile",d:"Avant, après, demain, hier",x:1.5,g:[qJour,qSaison,qMois]}];
 
 /* ---------- Féminin et pluriel ---------- */
 // [début de phrase, mot de départ, début de la réponse, réponse, catégorie]
