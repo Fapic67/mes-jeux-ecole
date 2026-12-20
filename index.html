@@ -562,7 +562,7 @@ body.rw-shop #purse{display:none!important}
       <div class="rmodes" id="p-rmode"></div>
       <label class="row" id="p-goalrow"><span class="grow">Objectif de jeu par jour</span><input class="field num" id="p-goal" type="number" inputmode="numeric" min="5" max="120" step="5"><span>min</span></label>
       <div class="pg" id="p-gopts" style="gap:10px">
-        <div class="muted">Les étoiles gagnées s'échangent dans la boutique contre des récompenses (bonbon, bataille de coussins, jeu à débloquer…). La boutique est la même pour tous les profils.</div>
+        <div class="muted">Les étoiles gagnées s'échangent dans la boutique contre des récompenses (bonbon, dessert, jeu à débloquer…). La boutique est la même pour tous les profils.</div>
         <button class="menuitem" data-page="shop"><span class="ic">🛍️</span><span>Gérer la boutique<small>Récompenses, jeux et prix en étoiles</small></span></button>
       </div>
     </div>
@@ -710,12 +710,12 @@ body.rw-shop #purse{display:none!important}
   </div>
 
   <div class="pg" id="pg-shop" hidden>
-    <div class="muted">La boutique est commune à tous les profils qui ont le type de récompense « Boutique ». Chaque article a un prix en étoiles ; un achat peut être <b>répétable</b> (ex. bataille de coussins) ou <b>unique</b> (ex. jeu à débloquer).</div>
+    <div class="muted">La boutique est commune à tous les profils qui ont le type de récompense « Boutique ». Chaque article a un prix en étoiles ; un achat peut être <b>répétable</b> (ex. un bonbon) ou <b>unique</b> (ex. jeu à débloquer).</div>
     <div id="sa-list" class="pg" style="gap:8px"></div>
     <div class="row"><button class="btn pri grow" id="sa-add">+ Une récompense</button><button class="btn grow" id="sa-addg">+ Un jeu</button></div>
     <div class="card" id="sa-form" hidden>
       <h3 id="sa-ft"></h3>
-      <div class="row"><span class="sa-ic" id="sa-ic"></span><input class="field grow" id="sa-t" maxlength="40" placeholder="Ex. Bataille de coussins avec Papa"></div>
+      <div class="row"><span class="sa-ic" id="sa-ic"></span><input class="field grow" id="sa-t" maxlength="40" placeholder="Ex. Une histoire de plus"></div>
       <div id="sa-emo" class="sa-emo"></div>
       <label class="row"><span class="grow">Autre icône (emoji)</span><input class="field" id="sa-icx" maxlength="4" style="width:90px;text-align:center"></label>
       <div id="sa-grow"><label class="row"><span class="grow">Jeu à débloquer</span><select class="field" id="sa-game" style="width:auto"></select></label></div>
@@ -1186,7 +1186,7 @@ function uimg(k){return '<img class="uimg" src="icons/ui/'+k+'.webp" alt="" drag
 function icH(e){return EIMG[e]?uimg(EIMG[e]):e}
 // un jeu de la boutique prend le dessin de son icône de menu
 function icI(it){return it.game&&GAMES[it.game]?'<img class="uimg" src="icons/menu/'+it.game+'.webp" alt="" draggable="false">':icH(it.ic)}
-var SHOP_DEF=[{id:"bonbon",ic:"🍬",t:"Un bonbon",price:20,rep:true,on:true},{id:"coussins",ic:"🛋️",t:"Bataille de coussins avec Papa",price:30,rep:true,on:true},
+var SHOP_DEF=[{id:"bonbon",ic:"🍬",t:"Un bonbon",price:20,rep:true,on:true},
  {id:"ecran",ic:"📺",t:"15 min d'écran",price:40,rep:true,on:true},{id:"dessert",ic:"🍰",t:"Tu choisis le dessert",price:50,rep:true,on:true},
  {id:"euro",ic:"💶",t:"1 € dans la tirelire",price:60,rep:true,on:true},
  {id:"g-bulles",ic:"🫧",t:"Attrape les bulles",price:60,game:"bulles",on:true},{id:"g-glissant",ic:"🦔",t:"Le jardin glissant",price:80,game:"glissant",on:true},
@@ -1196,6 +1196,7 @@ var SHOP_DEF=[{id:"bonbon",ic:"🍬",t:"Un bonbon",price:20,rep:true,on:true},{i
 var SHOP=null;
 function shop(){if(!SHOP){SHOP=lj("shop",null);if(!SHOP||!SHOP.items){SHOP={items:JSON.parse(JSON.stringify(SHOP_DEF))}}
   if(!SHOP.known)SHOP.known=["bulles","glissant","allumettes"].concat(SHOP.items.filter(function(i){return i.game}).map(function(i){return i.game}));
+  if(!SHOP.noCous){SHOP.noCous=1;SHOP.items=SHOP.items.filter(function(i){return i.id!=="coussins"})} // « Bataille de coussins avec Papa » retirée (à la demande de l'utilisateur)
   SHOP_DEF.forEach(function(d){if(d.game&&SHOP.known.indexOf(d.game)<0){SHOP.known.push(d.game);if(!SHOP.items.some(function(i){return i.game===d.game}))SHOP.items.push(JSON.parse(JSON.stringify(d)))}});saveShop()}return SHOP}
 function saveShop(){if(window.NOSAVE)return;ls("shop",JSON.stringify(SHOP))}
 function ensureShop(p){if(!p.games)p.games=(p.gifts&&p.gifts.games)?p.gifts.games.slice():[];if(!p.shopBought)p.shopBought={};if(!p.shopPend)p.shopPend=(p.gifts&&p.gifts.pending)?p.gifts.pending.slice():[];if(!p.shopLog)p.shopLog=[];return p}
