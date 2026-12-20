@@ -344,7 +344,12 @@ body.aura .gh,body.aura .card,body.aura .tile,body.aura .top,body.aura .btn{box-
 .rq{font-style:normal;padding:5px 9px;border-radius:14px;background:var(--dim);color:var(--ink2);font-size:13px;opacity:.55}
 .hku{margin:14px 0 2px;padding:6px 14px;border-left:3px solid var(--c);font-style:italic;font-size:17px;line-height:1.65;white-space:pre-line}.hkl{margin:12px 0 0;font-size:13px;opacity:.6}.hkn{color:#6a4fd6;font-weight:600}
 .cyb{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#8f6cf2;border-radius:8px;padding:1px 5px;margin-left:5px}.cyl{margin:0 0 2px;color:#6a4fd6;font-weight:600}.reb{text-align:center;margin:26px 14px 10px}
-.pav.on img{border:3px solid #8f6cf2;animation:onp 1.8s ease-in-out infinite}
+.pav.on{z-index:3;border:2px solid #9b7bff;background:color-mix(in srgb,#8f6cf2 34%,var(--gl2));animation:onc 1.8s ease-in-out infinite}
+.pav.on b{color:#fff;text-shadow:0 1px 6px rgba(60,30,140,.6)}
+.pav.on::after{content:'';position:absolute;inset:-3px;border-radius:inherit;border:2px solid #b49cff;pointer-events:none;animation:onr 1.8s ease-out infinite}
+@keyframes onc{0%,100%{box-shadow:0 0 10px 2px rgba(143,108,242,.55),0 4px 12px rgba(0,0,0,.18)}50%{box-shadow:0 0 24px 8px rgba(143,108,242,.85),0 4px 12px rgba(0,0,0,.18)}}
+@keyframes onr{0%{opacity:.9;scale:1}100%{opacity:0;scale:1.22 1.5}}
+@media (prefers-reduced-motion:reduce){.pav.on,.pav.on::after{animation:none}.pav.on{box-shadow:0 0 18px 5px rgba(143,108,242,.75)}}
 @keyframes onp{0%,100%{box-shadow:0 0 0 0 rgba(143,108,242,.75)}50%{box-shadow:0 0 0 6px rgba(143,108,242,0),0 0 12px 3px rgba(143,108,242,.6)}}
 .onl{display:flex;align-items:center;justify-content:center;gap:7px;margin:2px 0 4px;color:#6a4fd6;font-weight:600}.onl i{width:9px;height:9px;border-radius:50%;background:#8f6cf2;animation:onp 1.8s ease-in-out infinite}
 .node.duel{width:50px;height:50px;color:#fff;background:radial-gradient(circle at 35% 30%,#ff7a7a,#c8323c 70%);border:2px solid #ffb3b3;animation:dpulse 1.4s ease-in-out infinite;z-index:3;cursor:pointer}.node.duel svg{width:26px;height:26px}
@@ -463,7 +468,7 @@ html.tl-verre .tile:not(.c):not(.p):not(.a):not(.n),.ts.t-verre{background:linea
 
 <script>
 {
-const APPV=95;
+const APPV=96;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements','elements2'],
