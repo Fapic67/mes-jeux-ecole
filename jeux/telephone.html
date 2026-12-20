@@ -74,28 +74,28 @@ function enL(n){n=+n;var u=["zéro","un","deux","trois","quatre","cinq","six","s
  if(n<17)return u[n];if(n<20)return "dix-"+u[n-10];var t=Math.floor(n/10),r=n%10;
  if(t===7||t===9){var b=t===7?"soixante":"quatre-vingt";return b+(t===7&&r===1?" et onze":"-"+(r+10<17?u[r+10]:"dix-"+u[r]))}
  if(t===8)return "quatre-vingt"+(r?"-"+u[r]:"s");return d[t]+(r===1?" et un":r?"-"+u[r]:"")}
-function spk(g){return g.length===2&&g[0]==="0"?"Zéro, "+enL(g[1])+".":"Le "+enL(g)+"."} // nombre écrit en lettres : écrit en chiffres, la voix d'Android le prononçait mal (« soixan », « dou »)
+function spk(g){return g.length===2&&g[0]==="0"?"Zéro, "+enL(g[1])+", à toi.":"Le "+enL(g)+", à toi."} // nombre écrit en lettres (en chiffres, la voix d'Android le prononçait mal : « soixan ») et jamais en fin de phrase (la fin est coupée trop vite), dit plus lentement
 function stopAll(){clearTimeout(timer);nextFn=null;stok++;try{speechSynthesis.cancel()}catch(e){}}
 function gen(){var s="",lo=Math.max(10,bmin),hi=Math.min(maxn,bmax),on=boost&&lo<=hi,rest=[];if(on){for(var j=10;j<=maxn;j++)if(j<lo||j>hi)rest.push(j)}for(var i=0;i<5;i++){var n;if(on&&(rest.length===0||Math.random()<bpct/100))n=lo+Math.floor(Math.random()*(hi-lo+1));else if(on)n=rest[Math.floor(Math.random()*rest.length)];else n=10+Math.floor(Math.random()*(maxn-9));s+=n}return s}
 function dictate(){
  var d=target.match(/\d{1,2}/g),i=0;need=0;nextFn=null;cur="";base=0;
  (function step(){
   if(i>=d.length){if(!waitMode)timer=setTimeout(function(){msg("À toi de composer ! 📞")},delay*1000);return}
-  var g=d[i++];cur=g;numErr=false;base=need;say(spk(g),null,.9);
+  var g=d[i++];cur=g;numErr=false;base=need;say(spk(g),null,.8);
   if(waitMode){need+=g.length;nextFn=step}else timer=setTimeout(step,delay*1000)
  })()}
 function start(){
  if(busy)return;ctx();
  if(!window.speechSynthesis){msg("🔇 Pas de voix ici : ouvre le lien dans le navigateur du téléphone");return}
  clearTimeout(autoT);$("set").hidden=true;stopAll();target=gen();entry="";render();colorKeys();playing=true;$("go").hidden=false;msg("Écoute bien puis compose !");dictate()}
-function repeat(){if(cur)say(spk(cur),null,.9)}
+function repeat(){if(cur)say(spk(cur),null,.8)}
 function press(k){
  if(busy)return;dtmf(k);if(!playing)return;
  if(entry.length<15)entry+=k;render();
  if(entry===target){numDone();nextFn=null;clearTimeout(timer);afterSay(function(){if(playing&&entry===target&&!busy)say("Appuie sur téléphoner")},0);msg("Appuie sur 📞 !");return}
  if(nextFn&&entry.length>=need){
   if(entry.slice(base)===cur){numDone();var f=nextFn;nextFn=null;busy=true;timer=afterSay(function(){busy=false;f()},delay*1000)}
-  else{if(!numErr){numErr=true;answer(false)}busy=true;tone([220],0,.25,.2);tone([150],.3,.45,.2);afterSay(function(){entry=entry.slice(0,base);render();say("Recommence",function(){setTimeout(function(){say(spk(cur),null,.9);busy=false},300)})},1000)}}}
+  else{if(!numErr){numErr=true;answer(false)}busy=true;tone([220],0,.25,.2);tone([150],.3,.45,.2);afterSay(function(){entry=entry.slice(0,base);render();say("Recommence",function(){setTimeout(function(){say(spk(cur),null,.8);busy=false},300)})},1000)}}}
 function del(){if(busy||!playing)return;if(waitMode&&entry.length<=base)return;entry=entry.slice(0,-1);render()}
 function ring(){for(var i=0;i<2;i++)tone([440,480],i*2.2,1.2,.1)}
 function busyTone(){for(var i=0;i<4;i++)tone([480,620],i,.5,.1)}
