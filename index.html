@@ -1154,7 +1154,10 @@ function awardPend(quiet){var p=prof(),E=ensureEcon(p),pts=PEND.pts,c=PEND.c,pat
  if(!(pts>0)){saveP();starTxt();return 0}rollWeek(p);var d=today(p),tot=E.gauge+pts,n=Math.floor(tot/ECON.PTS+1e-6);E.gauge=Math.max(0,r2(tot-n*ECON.PTS));
  if(n){p.stars+=n;d.st+=n;if(path)pathGain(p,n)}saveP();renderPurse(false);renderEco();if(n&&!quiet)showAward(n,c,p.stars-n);return n}
 // cagnotte restée d'une séance fermée en pleine partie : versée sans animation au démarrage
-function pendRestore(){try{var o=JSON.parse(localStorage.getItem(pendKey())||"null");if(o&&o.pts>0){PEND=o;awardPend(true)}}catch(e){}}
+// RÈGLE (à la demande de l'utilisateur) : quitter une partie en cours (← , retour du téléphone, appli fermée) = on ne gagne pas ses étoiles
+function pendDrop(){PEND={g:cur,pts:0,q:0,path:false,c:1};try{localStorage.removeItem(pendKey())}catch(e){}var E=ensureEcon(prof());E.streak=0;saveP();starTxt()}
+var PEND_KEEP=false; // vrai quand c'est l'appli qui arrête la partie (temps écoulé) : les étoiles sont versées
+function pendRestore(){try{localStorage.removeItem(pendKey())}catch(e){}} // partie interrompue par la fermeture de l'appli : perdue
 var AWD=null; // étoiles encore « en vol » : le solde affiché monte au fur et à mesure
 function showAward(n,c,from){AWD={left:n};starTxt();var o=$("award"),K=Math.min(n,10),tgt=GAMES[cur]?$("pstars"):($("shopbar")&&!$("shopbar").hidden?$("shopbar"):$("purse"));
  $("aw-n").textContent="+"+n;$("aw-c").textContent=c>1?"×"+String(r2(c)).replace(".",","):"";$("aw-c").hidden=!(c>1);
@@ -1465,7 +1468,7 @@ function dayMark(p){var D=p.daily;return dkey()+"|"+(D.bonus&&D.bonus.d===dkey()
 function dayOver(p){p=p||prof();return dayOn(p)&&(dayLeft(p)<=0||p.daily.done===dayMark(p))}
 var dayUp=false,dayT=null,dayInGame=false;
 function endDay(){clearTimeout(dayT);dayT=null;if(!GAMES[cur])return;saveP();freezeGame();showDayOver(true)}
-function showDayOver(inGame){dayInGame=inGame;$("dayover").hidden=false}
+function showDayOver(inGame){dayInGame=inGame;if(inGame)PEND_KEEP=true;$("dayover").hidden=false}
 $("do-ok").onclick=function(){$("dayover").hidden=true;dayUp=false;if(dayInGame)back();renderLocks()};
 $("do-parent").onclick=function(){$("dayover").hidden=true;checkCode(function(){var p=prof(),D=p.daily,b=D.bonus&&D.bonus.d===dkey()?D.bonus.sec:0;
  D.bonus={d:dkey(),sec:b+900+Math.max(0,-dayLeft(p))};dayUp=false;clearTimeout(dayT);saveP();renderLocks();renderTime();toast("🔑 +15 min pour aujourd'hui",2200)},function(){if(dayInGame&&dayOver())showDayOver(true)})};
@@ -1510,7 +1513,7 @@ setInterval(function(){if(!GAMES[cur]||document.hidden||Date.now()-lastAct>60000
  if(dayOn(p)&&!dayUp&&dayLeft(p)<=0){dayUp=true;p.daily.done=dayMark(p);saveP();toast("⏱️ C'est presque fini pour aujourd'hui : termine ton jeu !",3500);dayT=setTimeout(endDay,300000)}
  if(isPlay(cur,p)&&!timeUp&&playLeft(p)<=0){timeUp=true;toast("⏳ Le temps de jeu est fini : termine ta partie !",3500);graceT=setTimeout(endPlay,180000)}
  renderTime()},1000);
-function endPlay(){clearTimeout(graceT);graceT=null;if(!GAMES[cur]||!isPlay(cur))return;saveP();freezeGame();$("tu-txt").textContent="Tu pourras rejouer après "+mins(learnNeeded(prof()))+" min d'apprentissage.";$("timeup").hidden=false}
+function endPlay(){clearTimeout(graceT);graceT=null;if(!GAMES[cur]||!isPlay(cur))return;PEND_KEEP=true;saveP();freezeGame();$("tu-txt").textContent="Tu pourras rejouer après "+mins(learnNeeded(prof()))+" min d'apprentissage.";$("timeup").hidden=false}
 $("tu-ok").onclick=function(){$("timeup").hidden=true;timeUp=false;back()};
 var lockKey=null;
 function showLockInfo(k){lockKey=k;$("li-txt").textContent=lockMsg(prof());$("lockinfo").hidden=false}
@@ -1937,8 +1940,8 @@ function parentOf(h){return GAMES[h]?GAMES[h].subj:h===""||h==="profil"?"profil"
 function depth(){return(history.state&&history.state.d)||0}
 function url(h){return h?"#"+h:location.pathname+location.search}
 function show(h){
- if(h===cur)return;if(GAMES[cur]&&PEND.pts>0)setTimeout(function(){awardPend()},350);
- if(GAMES[cur]&&bgOn(cur,prof())){pathProg(prof()).bs="done";saveP()} // la partie quittée en cours : ses étoiles sont versées sur le menu
+ if(h===cur)return;if(GAMES[cur]&&PEND.pts>0){if(PEND_KEEP)setTimeout(function(){awardPend()},350);else pendDrop()}PEND_KEEP=false;
+ if(GAMES[cur]&&bgOn(cur,prof())){pathProg(prof()).bs="done";saveP()}
  if(GAMES[cur])try{saveP();stSave(prof().id)}catch(e){}cur=h;window.hubListenStop&&window.hubListenStop();
  if(pendingReload&&!GAMES[h]){location.reload();return}
  document.querySelectorAll(".view").forEach(function(v){v.classList.remove("on")});
