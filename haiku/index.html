@@ -64,6 +64,7 @@ button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 #imv{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(8,10,24,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:imv .25s ease}
 #imv img{max-width:100%;max-height:74vh;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #imv .dl{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:600 16px/1 inherit;font-family:inherit;white-space:nowrap}#imv .dl svg{width:20px;height:20px}#imv .dl:active{transform:translateX(-50%) scale(.95)}
+#imv.pk .pki{cursor:pointer;outline:3px solid rgba(255,255,255,.55);outline-offset:-3px}#imv .pkb{background:color-mix(in srgb,var(--ok) 70%,transparent);border-color:rgba(255,255,255,.7)}
 #imv .x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);color:#fff;font-size:26px;line-height:1}
 @keyframes imv{from{opacity:0}}
 .ban{height:190px;border-radius:22px;background:var(--dim) center 45%/cover;display:flex;align-items:flex-end;padding:18px 20px;margin:-6px -6px 8px;box-shadow:inset 0 -90px 70px -40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.35)}
@@ -469,7 +470,7 @@ html.tl-verre .tile:not(.c):not(.p):not(.a):not(.n),.ts.t-verre{background:linea
 
 <script>
 {
-const APPV=98;
+const APPV=99;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements','elements2'],
@@ -910,7 +911,11 @@ function renderMap(){
 }
 function fbkSync(){for(const id of ['map','chk']){const b=document.querySelector('#'+id+' .fbk');if(b)b.classList.toggle('on',!$(id).hidden)}}
 addEventListener('scroll',fbkSync,{passive:true});
-function imOpen(f){const v=document.createElement('div');v.id='imv';v.innerHTML=`<img src="${bgU(f)}" alt=""><button class="x" aria-label="Fermer">×</button><button class="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg>Télécharger</button>`;v.addEventListener('click',e=>{if(e.target.closest('.dl')){imDl(f,e.target.closest('.dl'));return}imClose()});document.body.appendChild(v)}
+function imOpen(f,pick){const v=document.createElement('div');v.id='imv';
+  // pick : choix du fond (Plexus solaire) — toucher l'image ou « Choisir ce fond » l'applique
+  if(pick){v.classList.add('pk');v.innerHTML=`<img class="pki" src="${bgU(f)}" alt=""><button class="x" aria-label="Fermer">×</button><button class="dl pkb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Choisir ce fond</button>`;
+    v.addEventListener('click',e=>{if(e.target.closest('.pki,.pkb')){imClose();pick(f);return}imClose()});document.body.appendChild(v);return}
+v.innerHTML=`<img src="${bgU(f)}" alt=""><button class="x" aria-label="Fermer">×</button><button class="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg>Télécharger</button>`;v.addEventListener('click',e=>{if(e.target.closest('.dl')){imDl(f,e.target.closest('.dl'));return}imClose()});document.body.appendChild(v)}
 // téléchargement de l'image agrandie : lien de téléchargement (dans l'APK : partage du fichier si possible)
 async function imDl(f,btn){const u=bgU(f),st=u.split('/').length>2?u.split('/')[1]:'origami',name=`haiku-${f}-${st}.jpg`;
   const say=t=>{if(!btn)return;const o=btn.dataset.o||(btn.dataset.o=btn.innerHTML);btn.textContent=t;clearTimeout(btn._t);btn._t=setTimeout(()=>btn.innerHTML=o,3500)};
@@ -1030,7 +1035,7 @@ function renderChk(){
 $('chk').addEventListener('click',e=>{
   if(e.target.closest('[data-a=home]')){toHome();return}
   const s=e.target.closest('.sw');if(s){P.opt[s.dataset.o]=P.opt[s.dataset.o]?0:1;save();applyLook();renderChk();return}
-  const f=e.target.closest('.fd');if(f){P.opt.fond=f.dataset.f;save();renderChk();return}
+  const f=e.target.closest('.fd');if(f){imOpen(f.dataset.f,k=>{P.opt.fond=k;save();renderChk()});return}
   const tl=e.target.closest('[data-tl]');if(tl){P.opt.tl=tl.dataset.tl;save();applyLook();renderChk();return}
   const sy=e.target.closest('[data-sty]');if(sy){P.opt.sty=sy.dataset.sty;save();renderChk();return}
   const fx=e.target.closest('[data-fx]');if(fx){P.opt.fx=fx.dataset.fx;save();renderChk();return}
