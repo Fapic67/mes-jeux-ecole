@@ -64,3 +64,5 @@ Bouton « Méditation » de l'accueil : mots de 5 à 7 lettres à l'infini, 6 es
 - **Ascension** (v86) : chaque mot trouvé rend un essai à la réserve (`ascStep`, « +1 essai ») ; trouver un mot sur le dernier essai ne fait donc plus perdre la montée.
 
 - **Chakra Chitta (1 200 points, v95) : style des images.** Choix Origami / Épuré / Rêverie dans l'écran des chakras (`P.opt.sty`). Images des anciens styles dans `bg/epure/` et `bg/reverie/` (liste `STYF`), `bgU(clé)` donne le chemin ; un chapitre sans image dans ce style garde l'image Origami. Ces images ne sont pas préchargées : le service worker les garde en cache dès qu'elles sont vues. Prompts des 16 images manquantes : `outils/haiku-prompts-styles-manquants.md`.
+
+- **Télécharger une image (v97-v98).** L'image agrandie d'un chapitre (miniature sur La Voie) a un bouton « Télécharger » : lien de téléchargement dans le navigateur ; dans l'APK 1.2+, `window.HaikuNative.save(url, nom)` (DownloadManager, Images › Haiku) ; dans l'APK 1.1, le bouton demande de mettre l'appli à jour.
