@@ -104,6 +104,7 @@ background:radial-gradient(60% 40% at 15% 8%,color-mix(in srgb,var(--a) 50%,tran
 #info{display:table;margin:8px auto 0;font-size:14px;color:var(--ink);padding:4px 14px;border-radius:14px}
 #info:empty{display:none}
 #board{flex:1;min-height:0;overflow:hidden;display:grid;place-items:center;padding:8px 0}
+#board.scr{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none}#board.scr::-webkit-scrollbar{display:none}#board.scr .grid{margin:0 auto;width:fit-content}#board.scr .coh{position:sticky;top:0;z-index:3;width:fit-content;margin:0 auto 10px;padding:4px 12px;border-radius:30px;background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb)}
 .grid{display:grid;gap:6px}
 .row{display:flex;gap:6px}
 .row.shake{animation:shake .4s}
@@ -475,7 +476,7 @@ html.tl-verre .tile:not(.c):not(.p):not(.a):not(.n),.ts.t-verre{background:linea
 
 <script>
 {
-const APPV=102;
+const APPV=103;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements','elements2'],
@@ -796,6 +797,10 @@ const coAll=()=>{const C=CO,m=new Map();(C.mine||[]).forEach(([n,g])=>m.set(n,[g
   const r=[];for(let n=0;m.has(n);n++)r.push(m.get(n));return r};
 function coHead(){const C=CO;if(!C)return '';const mt=coMyTurn(),pn=PL[C.pid]?PL[C.pid].name:'';
   return `<div class="coh" id="coh"><img class="${mt?'now':''}" src="${phOf(P)}" alt=""><span>${G.over?'':mt?'À toi':'Au tour de '+esc(pn)}<small>Essai ${Math.min(G.rows.length+1,G.max)} / ${G.max}</small></span><img class="${!mt&&!G.over?'now':''}" src="${phOf(PL[C.pid])}" alt=""></div>`}
+// À deux : 8 lignes à taille normale, la grille défile au doigt ; on garde la ligne en cours en vue
+function coScroll(){const b=$('board'),r=G.over?G.rows.length-1:G.rows.length,t=$('grid').querySelectorAll('.tile')[r*G.w.length];if(!t)return;
+  const br=b.getBoundingClientRect(),tr=t.getBoundingClientRect(),m=14;
+  if(tr.bottom>br.bottom-m)b.scrollBy({top:tr.bottom-br.bottom+m,behavior:'smooth'});else if(tr.top<br.top+m)b.scrollBy({top:tr.top-br.top-m,behavior:'smooth'})}
 const coMyTurn=()=>CO&&G&&G.coop&&!G.over&&G.rows.length%2===CO.role;
 // grille commune = mes essais + les siens, dans l'ordre des tours
 function coSync(){if(!CO||!G||!G.coop||G.over)return;const all=coAll(),L=G.w.length;
@@ -1295,13 +1300,14 @@ function pressCroise(k){const o=G.cw.words[G.sw];if(!o.cells.includes(G.cp))G.cp
 
 /* --- Commun --- */
 function shake(id){const r=$(id);if(!r)return;r.classList.add('shake');setTimeout(()=>r.classList.remove('shake'),400)}
-function draw(){const m=G.mode,gr=$('grid');gr.className='grid m-'+m;hintUpd();
+function draw(){const m=G.mode,gr=$('grid');gr.className='grid m-'+m;hintUpd();$('board').classList.toggle('scr',!!G.coop);
   gr.innerHTML=m==='motus'?(G.asc?ascHead():G.coop?coHead():'')+drawMotus():m==='ana'?drawAna():m==='pet'?drawPet():m==='cache'?drawCache():drawCroise();
+  if(G.coop)coScroll();
   const kb=$('kb');kb.hidden=m==='ana'||m==='cache';if(kb.hidden)return;
   const best=m==='motus'?motusKeys():m==='pet'?Object.fromEntries(G.tried.map(l=>[l,G.w.includes(l)?'c':'a'])):{};
   kb.innerHTML=KB.map(r=>`<div class="kr">${[...r].map(k=>`<button class="k${k==='⌫'?' w':''}${best[k]?' '+best[k]:''}" data-k="${k}" aria-label="${k==='⌫'?'Effacer':k}">${k}</button>`).join('')}</div>`).join('')}
 function dims(){const m=G.mode;
-  if(m==='motus')return {c:G.w.length,r:G.max,x:G.asc||G.coop?50:0,g:8,mx:74};
+  if(m==='motus')return {c:G.w.length,r:G.coop?6:G.max,x:G.asc||G.coop?50:0,g:8,mx:74};
   if(m==='ana')return {c:G.w.length,r:2,x:40,g:8,mx:64};
   if(m==='pet')return {c:G.w.length,r:1,x:210,g:8,mx:60};
   if(m==='cache')return {c:G.n,r:G.n,x:120,g:4,mx:46};
