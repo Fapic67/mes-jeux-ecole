@@ -103,7 +103,7 @@ background:radial-gradient(60% 40% at 15% 8%,color-mix(in srgb,var(--a) 50%,tran
 #timer.low i{background:#d44}
 #info{display:table;margin:8px auto 0;font-size:14px;color:var(--ink);padding:4px 14px;border-radius:14px}
 #info:empty{display:none}
-#board{flex:1;display:grid;place-items:center;padding:8px 0}
+#board{flex:1;min-height:0;overflow:hidden;display:grid;place-items:center;padding:8px 0}
 .grid{display:grid;gap:6px}
 .row{display:flex;gap:6px}
 .row.shake{animation:shake .4s}
@@ -475,7 +475,7 @@ html.tl-verre .tile:not(.c):not(.p):not(.a):not(.n),.ts.t-verre{background:linea
 
 <script>
 {
-const APPV=101;
+const APPV=102;
 const CH=[
 ['Zen','#5d7f84','lotus calme songe rosée galet sable brume repos karma mudra chant sutra zazen pause lueur moine torii lampe grain frêne chêne trace seuil nimbe duvet satin bulle oasis havre astre','zen','zen2'],
 ['Éléments','#c2553a','terre orage pluie neige glace roche vague étang marée givre foyer métal brise nuage magma crête jaspe ambre agate opale plomb fonte éclat ozone azote atome aride flots ravin rubis','elements','elements2'],
