@@ -78,3 +78,5 @@ Bouton « Méditation » de l'accueil : mots de 5 à 7 lettres à l'infini, 6 es
 - **v108** : flou de l'image de fond des cartes de chapitre de La Voie divisé par 2 (`.chap.cbg::before`, 16 px → 8 px), à la demande de l'utilisateur.
 
 - **v109** : flou du fond des cartes de chapitre de La Voie encore divisé par 2 (8 px → 4 px), à la demande de l'utilisateur.
+
+- **v110** : Duel Karmique, appli fermée pendant la montée = plus de défaite : rien n'est enregistré au début de la montée (`ascGo`), le duel revient à la prochaine ouverture ; les anciens duels « en cours » (`dres = 0`, comptés comme perdus) sont effacés et redeviennent à faire (`awMig`, `mergeP`). Fuir avec le bouton retour reste une défaite.
