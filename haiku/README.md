@@ -74,3 +74,5 @@ Bouton « Méditation » de l'accueil : mots de 5 à 7 lettres à l'infini, 6 es
 - **Trophées (v106)** : troisième carte sous La Voie (« Trophées · Classement ») → écran `#tro` (`renderTro`) : classement des joueurs du groupe en **Défi** (gagnés / perdus / nuls, `P.vr = {partie: 1 | -1 | 0}` enregistré à la fin de chaque défi, `P.vrp` = adversaire, fusionné entre téléphones) et en **Duel Karmique** (gagnés / perdus d'après `P.dres`), médailles or / argent / bronze, joueur actif entouré ; puis « Tes face-à-face » (score en Défi contre chaque adversaire). Les défis joués avant la v106 ne sont pas comptés.
 
 - **v107** : accueil simplifié (à la demande de l'utilisateur) : boutons « Continuer » et « Méditation » retirés ; « Trophées » devient un bouton rond à la suite de « Mot du jour » et « Recueil » (`#trob`) ; sous La Voie, seulement les cartes « À deux » et « Défi ». Le mode Méditation (`startMed`) reste dans le code, sans accès depuis l'accueil.
+
+- **v108** : flou de l'image de fond des cartes de chapitre de La Voie divisé par 2 (`.chap.cbg::before`, 16 px → 8 px), à la demande de l'utilisateur.
