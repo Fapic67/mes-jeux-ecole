@@ -187,3 +187,20 @@ CUT-OUT: perfectly flat, uniform pure magenta background (#FF00FF). Crisp closed
 CHARACTER: …
 ```
 Le masque alpha n'est plus nécessaire. Ensuite : décor 3:4 et portrait 1:1, comme pour le géologue.
+
+## Tuile de base isométrique (remplace T1, vue de dessus)
+
+Joindre 2 images : `outils/gabarit-tuile-iso.png` et le géologue. Une seule dalle au sol nu sert à toutes les tuiles : les parois (côtés fermés) et les dangers se posent par-dessus.
+```
+Two images are attached. Image 1 is the GEOMETRY TEMPLATE: an isometric slab on a magenta background. Image 2 is the STYLE REFERENCE only: copy its hand-painted brush strokes, light and line, not the person.
+
+Paint over the slab of image 1. Keep its exact silhouette, size, position, angle, straight edges and canvas size: 2:1 isometric diamond on top, thin vertical sides below.
+
+SUBJECT: the base floor tile of a cave board game. Top face: worn cave floor of blue-grey stone, flat and walkable, with irregular slabs, fine cracks, a few small pebbles and a slight damp sheen, a little lighter towards the centre. Two visible sides: rough broken rock strata, darker, fading to near black at the bottom.
+
+SEAMLESS: many copies will be placed edge to edge, so the floor continues evenly right up to all four edges. No border, no rim, no frame, no path, no large unique detail, nothing sticking up or outside the silhouette.
+
+LIGHT: soft cold teal-blue light from the upper left, even over the whole top face. No lamp, no glow, no cast shadow.
+
+BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), no shadow, no mist, no gradient. No magenta or pink on the tile. 2D digital painting, not a 3D render. No text, no character, no logo.
+```

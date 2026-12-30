@@ -7,7 +7,7 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 6;
+export const APPV = 7;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
@@ -58,7 +58,7 @@ function home() {
 function showcase() {
   const s = newGame({ seed: 41, cavers: ['leader', 'plongeur', 'grimpeur', 'garde'] }); let k = 0;
   for (let i = 0; i < 400 && k < 26; i++) { const L = legal(s), e = L.find(l => l.a === 'place') ? L.filter(l => l.a === 'place')[i % L.filter(l => l.a === 'place').length] : L.filter(l => l.a === 'explore')[i % 2] || L.filter(l => l.a === 'explore')[0] || (i % 3 ? L.filter(l => l.a === 'move')[i % 3] : null) || L.find(l => l.a === 'end') || L[0]; if (e.a === 'place') k++; apply(s, e); s.cavers.forEach(c => { c.hp = c.max; }); if (s.phase !== 'play') break; }
-  s.gas = true; S.clear(); S.sync(s, 0); const c = s.cavers[0]; S.fit(s); S.nudge(.9, .3, 11);
+  s.gas = true; S.clear(); S.sync(s, 0); const c = s.cavers[0]; S.fit(s); S.nudge(.3, .3, 11);
 }
 const named = () => { me = ($('#nm')?.value || '').trim(); if (!me) { $('#nm').focus(); toast('Écris ton prénom d’abord'); return false; } localStorage.gr_name = me; return true; };
 async function enter(c, opt = {}) {
@@ -99,7 +99,7 @@ function launch() {
 /* ---- partie : événements ---- */
 function start(c) {
   cfg = c; gid = c.gid; done = []; Q = []; playing = false; mode = pl = null; takeover = false; log = []; scr = 'game'; document.body.className = ''; close();
-  G = newGame(c); V = G; S.clear(); S.wander(false); S.insets(70, Math.min(276, innerWidth * .34)); S.sync(G, G.turn); S.focus(0, 0, 11); app.innerHTML = '<div class="hud"></div>'; const had = events().length; merge(had > 0); if (!had) { A.sfx.turn(); say(`${WHO[cur(G).id].n} ouvre la marche`); } hud(); S.focus(cur(G).x, cur(G).y, 11.5);
+  G = newGame(c); V = G; S.clear(); S.wander(false); S.insets(70, Math.min(276, innerWidth * .34)); S.sync(G, G.turn); S.focus(0, 0, 11); app.innerHTML = '<div class="hud"></div>'; const had = events().length; merge(had > 0); if (!had) { A.sfx.turn(); say(`${WHO[cur(G).id].n} ouvre la marche`); } hud(); S.focus(cur(G).x, cur(G).y, 10.3);
 }
 function events() { const L = []; for (const [uid, d] of Object.entries(room.docs)) if (d.ev && d.ev.gid === gid) for (const j of d.ev.l) { const o = JSON.parse(j); L.push({ n: o.n, uid, own: !o.tk, e: o.e, k: uid + j }); } return sortEvents(L); }
 function merge(silent) {
@@ -146,7 +146,7 @@ async function play() {
       case 'horrors': S.fit(V); ms = 400; break; case 'horrorNew': A.sfx.horror(); S.focus(f.x, f.y); S.flash(f.x, f.y, 0xff2a1a); say('Une horreur sort de sa tanière'); ms = 1300; break;
       case 'horrorMove': S.focus(f.x, f.y); ms = 520; break; case 'horrorGone': say('Une horreur perd la trace'); ms = 300; break;
       case 'dead': A.sfx.horror(); A.buzz(300); say(`${cn(V, f.who)} disparaît dans le noir`); ms = 1000; break; case 'discard': say(`${TILE[f.tile.type][0]} défaussée`); ms = 300; break;
-      case 'turn': takeover = false; S.focus(c.x, c.y, 11.5); if (owner(c) === room.uid) { A.sfx.turn(); A.buzz([20, 50, 20]); } ms = 380; break;
+      case 'turn': takeover = false; S.focus(c.x, c.y, 10.3); if (owner(c) === room.uid) { A.sfx.turn(); A.buzz([20, 50, 20]); } ms = 380; break;
       case 'end': ms = 300; break;
     }
     hud(); if (ms) await wait(fast ? ms * .25 : ms); el && el.remove();
@@ -194,7 +194,7 @@ function targets(L) {
   const key = JSON.stringify([TG, G.seq]); if (tgs.dataset.k !== key) { tgs.dataset.k = key; tgs.innerHTML = TG.map(t => `<div class="tgw">${t.a.map(l => `<button class="tg ${['blast', 'repel'].includes(l.a) ? 'warn' : ''}" data-a="go" data-e='${JSON.stringify(l)}' aria-label="${ACT[l.a][0]}">${svg(ACT[l.a][1], 2)}${pips(l.cost)}</button>`).join('')}</div>`).join(''); }
   frame();
 }
-function frame() { [...tgs.children].forEach((e, i) => { const t = TG[i]; if (!t) return; const [x, y] = S.project(t.x, t.y), w = t.a.length * 51 - 5; e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${Math.max(88, Math.min(innerHeight - 32, y)).toFixed(1)}px)`; }); }
+function frame() { [...tgs.children].forEach((e, i) => { const t = TG[i]; if (!t) return; const o = cur(V), k = o && Math.abs(t.x - o.x) + Math.abs(t.y - o.y) === 1 ? .14 : 0, [x, y] = S.project(t.x + (t.x - (o ? o.x : 0)) * k, t.y + (t.y - (o ? o.y : 0)) * k), w = t.a.length * 51 - 5; e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${Math.max(88, Math.min(innerHeight - 32, y)).toFixed(1)}px)`; }); }
 function chooser(a) { const L = legal(G).filter(l => l.a === a); if (L.length === 1) return act(L[0]); open(`<div class="modal who2 glass">${L.map(l => `<button data-a="go" data-e='${JSON.stringify(l)}' style="--c:${WHO[G.cavers[l.who].id].c}">${portrait(G.cavers[l.who].id)}${cn(G, l.who)}</button>`).join('')}</div>`); }
 function info(t) { const [n, , d] = TILE[t.type], x = [t.flooded && 'Inondée.', t.rubble && 'Bloquée par un éboulis.', t.rope && 'Une corde est en place.', t.type === 'gas' && V.gas && 'Le gaz est là, maintenant.'].filter(Boolean).join(' '); open(`<div class="modal glass tcard">${tileCard({ n: t.n + 300, type: t.type, sh: t.sh, base: t.o, dice: t.dice }, 0, 200)}<div><h2>${n}</h2><p>${d}</p>${x ? `<p style="color:var(--lamp);margin-top:8px;font-weight:620">${x}</p>` : ''}</div></div>`); }
 let tab = 'tour';

@@ -70,15 +70,30 @@ export function paint(t, px) {
     if (t.type === 'ledge' && t.a !== undefined) { const s = u * DX[t.a] + v * DY[t.a]; if (Math.abs(s + (n - .5) * .16) < .15) { const z = 1 - fl * .88; r *= z; gg *= z; b *= z; } }
     D[p] = r; D[p + 1] = gg; D[p + 2] = b; D[p + 3] = 255;
   }
-  g.putImageData(im, 0, 0);
+  c.H = H; g.putImageData(im, 0, 0);
   if (t.type === 'slide' && t.a !== undefined) { g.translate(px / 2, px / 2); g.rotate(t.a * Math.PI / 2); g.strokeStyle = 'rgba(215,238,255,.5)'; g.lineWidth = px * .022; g.lineCap = g.lineJoin = 'round'; for (const y of [.2, .06, -.08]) { g.beginPath(); g.moveTo(-px * .09, px * y); g.lineTo(0, px * (y - .08)); g.lineTo(px * .09, px * y); g.stroke(); } }
   return c;
 }
+/* Tuile isométrique 2D (losange 2:1) : la peinture vue de dessus, relevée par sa hauteur, avec une tranche de roche.
+   Image de largeur w ; centre du sol à (w / 2, (RISE + .25) * w). */
+export const RISE = .17, THICK = .1;
+export function iso(t, w) {
+  const N = Math.round(w * .62), top = paint(t, N), T = top.getContext('2d').getImageData(0, 0, N, N).data, H = top.H, c = document.createElement('canvas'), h = Math.ceil(w * (RISE + .5 + THICK));
+  c.width = w; c.height = h; const g = c.getContext('2d'), im = g.createImageData(w, h), D = im.data, y0 = RISE * w, th = THICK * w;
+  const col = (x, a, b, r, gg, bl, z0, z1) => { a = Math.max(0, Math.round(a)); b = Math.min(h - 1, Math.round(b)); for (let q = x; q < x + 2 && q < w; q++) for (let y = a, p = (a * w + q) * 4; y <= b; y++, p += w * 4) { const k = z0 + (z1 - z0) * (b > a ? (y - a) / (b - a) : 0); D[p] = r * k; D[p + 1] = gg * k; D[p + 2] = bl * k; D[p + 3] = 255; } };
+  for (let s = 0; s < 2 * N - 1; s++) for (let j = Math.max(0, s - N + 1); j <= Math.min(s, N - 1); j++) {
+    const i = s - j, q = j * N + i, p = q * 4, x = Math.floor(w / 2 + (i - j) / N * w / 2), y = y0 + s / N * w / 4, front = i / N + j / N - 1;
+    const e = H ? Math.max(0, H[q]) * (front > 0 ? 1 - front * .62 : 1) : 0, l = Math.min(1, e * 1.15) * y0, k = 1 + Math.min(1, e * 2.2) * .95; // roche plus claire que sur la vue de dessus : elle prend la lumière
+    col(Math.min(w - 2, x), y - l, y + 1, T[p], T[p + 1], T[p + 2], k, k * .5);
+    if (i === N - 1 || j === N - 1) { const n = .55 + noise(i * .09 + (t.x || 0) * 7, j * .09 + (t.y || 0) * 5) * .7, f = j === N - 1 ? 1.15 : .7; col(Math.min(w - 2, x), y + 1, y + th * (.8 + n * .22), 34 * n, 46 * n, 60 * n, f, f * .25); }
+  }
+  g.putImageData(im, 0, 0); return c;
+}
 const cache = {};
-/* vignette d'une tuile de la pioche tournée de r quarts de tour */
+/* vignette isométrique d'une tuile de la pioche tournée de r quarts de tour */
 export function thumb(tile, r = 0, px = 132) {
   const key = tile.n + '|' + r + '|' + px + '|' + ART.v; if (cache[key]) return cache[key];
   const b = tile.base || tile.o, o = [0, 1, 2, 3].map(d => b[(d - r + 4) % 4]);
-  return cache[key] = paint({ type: tile.type, sh: tile.sh, r, o, a: tile.type === 'ledge' || tile.type === 'slide' ? r : undefined, x: tile.n % 9, y: tile.n % 7 }, px).toDataURL('image/jpeg', .86);
+  return cache[key] = iso({ type: tile.type, sh: tile.sh, r, o, a: tile.type === 'ledge' || tile.type === 'slide' ? r : undefined, x: tile.n % 9, y: tile.n % 7 }, Math.round(px * 1.8)).toDataURL('image/webp', .9);
 }
 export { opp };
