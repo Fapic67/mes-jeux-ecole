@@ -204,3 +204,22 @@ LIGHT: soft cold teal-blue light from the upper left, even over the whole top fa
 
 BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), no shadow, no mist, no gradient. No magenta or pink on the tile. 2D digital painting, not a 3D render. No text, no character, no logo.
 ```
+
+Tuile de base faite (`python3 outils/tuile_iso.py image.jpg`, écrit `floor-plain`, `side-l`, `side-r`).
+
+## Parois rocheuses isométriques (côtés fermés)
+
+Joindre `outils/gabarit-parois-iso.png` puis la tuile de base. Paroi haute = bord haut gauche, muret = bord bas gauche ; l'appli les retourne en miroir pour les deux autres bords.
+```
+Two images are attached. Image 1 is the GEOMETRY TEMPLATE: two separate isometric blocks on a magenta background, a tall wall (upper left) and a low wall (lower right). Image 2 is the finished floor tile of the same game: match its hand-painted style, colours, light and level of detail exactly.
+
+Turn the two grey blocks of image 1 into cave rock. Keep both at exactly the same place, same size, same angle and same canvas size, clearly separated.
+
+TALL BLOCK: a natural cave wall of rugged blue-grey rock, layered strata, deep cracks, a few ledges. Its base and both ends stay straight, exactly on the template, so copies can be joined end to end. Only the top edge becomes uneven and jagged, going a little above or below the template.
+
+LOW BLOCK: a low ridge of broken rock and boulders of the same stone, with an uneven top. Its base and both ends stay straight, exactly on the template.
+
+LIGHT: soft cold teal-blue light from the upper left, tops slightly lighter, faces darker towards the base. No lamp, no glow, no cast shadow.
+
+BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF) everywhere around and between the two blocks. No floor, no mist, no gradient. No magenta or pink on the rock. No bricks, no man-made wall. 2D digital painting, not a 3D render. No text, no character, no logo.
+```

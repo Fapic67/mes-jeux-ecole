@@ -8,13 +8,14 @@ import { ART } from './art.js';
 
 let cv, g, W, H, dpr, dark, dg, st = null, act = -1, ghost = null, slots = [], fl = [], falls = {}, pawns = {}, horrors = {}, tex = {}, dust = [];
 let look = [0, 0], want = [0, 0], z = 9, wantZ = 9, off = [0, 0], shake = 0, last = 0, drift = false, onFrame = null, onTap = null, slow = 0, cap = 2;
-const PX = 380, HW = .8, HH = .4, unit = () => H * 3.3 / z;                      // pixels par tuile
+const PX = 440, HW = .8, HH = .4, unit = () => H * 3.3 / z;                      // pixels par tuile
 const open = (s, t) => t.o.map((o, d) => o || s.blasts[edge(t.x, t.y, d)] ? 1 : 0);
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 function made(k, w, h, f, own) { if (!tex[k] && own) tex[k] = own(); if (!tex[k]) { const c = mk(w, h); f(c.getContext('2d'), w, h); tex[k] = c; } return tex[k]; }
 
+const texKey = t => ['t', t.n, t.x, t.y, t.o.join(''), t.r, t.a, !!t.flooded].join();
 function tileTex(t) {
-  return made(['t', t.n, t.x, t.y, t.o.join(''), t.r, t.a, !!t.flooded].join(), 1, 1, () => {}, () => iso(t, PX));
+  return made(texKey(t), 1, 1, () => {}, () => iso(t, PX));
 }
 /* jeton : contour = risque, plein = danger en cours */
 function token(ic, on, dice) {
@@ -90,11 +91,12 @@ function tick(t) {
   const dw = 2 * HW * u * .99, block = (i, x, y, up = 0) => g.drawImage(i, sx(x, y) - dw / 2, sy(x, y) - (RISE + .25) * dw - up, dw, dw * i.height / i.width);
   const diamond = (x, y, k) => { const X = sx(x, y), Y = sy(x, y), a = HW * u * k, b = HH * u * k; g.beginPath(); g.moveTo(X, Y - b); g.lineTo(X + a, Y); g.lineTo(X, Y + b); g.lineTo(X - a, Y); g.closePath(); };
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.fillStyle = '#03080d'; g.fillRect(0, 0, W, H);
+  let built = 0; // temps passé à fabriquer des tuiles dans cette image : le reste attend la suivante
   const lit = []; // [x, y, rayon, force, couleur]
   if (st) {
     for (const t of Object.values(st.tiles).concat(ghost ? [{ ...ghost, gh: 1 }] : []).sort((a, b) => a.x + a.y - b.x - b.y)) { if (!vis(t.x, t.y)) continue; const key = t.x + ',' + t.y; let f = falls[key] || 0; if (f) { f = falls[key] = Math.max(0, f - dt * 3); if (!f) { delete falls[key]; shake = Math.max(shake, .5); } }
       if (t.gh) { g.shadowColor = 'rgba(150,220,255,.8)'; g.shadowBlur = 24; block(tileTex(ghost), t.x, t.y, u * (.07 + Math.sin(s * 3) * .02)); g.shadowBlur = 0; lit.push([t.x, t.y, 1.1, .9, '190,230,255']); continue; }
-      g.globalAlpha = 1 - f * .7; block(tileTex({ ...t, o: open(st, t) }), t.x, t.y, f * f * u * 1.3); g.globalAlpha = 1;
+      const o = { ...t, o: open(st, t) }; if (!tex[texKey(o)]) { if (built > 14) continue; const b0 = performance.now(); tileTex(o); built += performance.now() - b0; } g.globalAlpha = 1 - f * .7; block(tileTex(o), t.x, t.y, f * f * u * 1.3); g.globalAlpha = 1;
       if (t.type === 'exit') lit.push([t.x, t.y, 1.5, .95, '255,226,165']); if (t.type === 'horror') lit.push([t.x, t.y, .7, .3 + Math.sin(s * 1.7 + t.y) * .12, '255,45,40']); if (t.type === 'gas' && st.gas) lit.push([t.x, t.y, .85, .62 + Math.sin(s * 1.3 + t.x) * .12, '125,230,95']); if (t.flooded) lit.push([t.x, t.y, .8, .32, '70,190,255']); }
   }
   for (const id in pawns) { const p = pawns[id], on = p.c.i === act; p.go = Math.min(1, Math.hypot(p.to[0] - p.p[0], p.to[1] - p.p[1]) * 5); if (Math.abs(p.to[0] - p.p[0] - p.to[1] + p.p[1]) > .08) p.flip = p.to[0] - p.p[0] < p.to[1] - p.p[1]; mix(p.p, p.to, k * 1.3); if (p.c.hp) lit.push([p.p[0] - .2, p.p[1] - .2, on ? 1.5 : 1.05, on ? 1 : .7, '255,206,140']); }
@@ -103,7 +105,7 @@ function tick(t) {
   dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalCompositeOperation = 'source-over'; dg.clearRect(0, 0, dark.width, dark.height); dg.fillStyle = st && st.out ? 'rgba(0,2,5,.86)' : drift ? 'rgba(2,7,14,.2)' : 'rgba(2,7,14,.36)'; dg.fillRect(0, 0, dark.width, dark.height); dg.globalCompositeOperation = 'destination-out';
   for (const [x, y, r, a] of lit) { const R = r * u * 3 / 4, V = R * .6; dg.globalAlpha = Math.min(1, a); dg.drawImage(glow('0,0,0'), sx(x, y) / 4 - R / 2, sy(x, y) / 4 - V / 2, R, V); dg.drawImage(glow('0,0,0'), sx(x, y) / 4 - R / 2, sy(x, y) / 4 - V / 2, R, V); } dg.globalAlpha = 1;
   g.imageSmoothingEnabled = true; g.drawImage(dark, 0, 0, W, H); g.globalCompositeOperation = 'lighter';
-  for (const [x, y, r, a, c] of lit) { g.globalAlpha = Math.max(0, a * .34); spr(glow(c), sx(x, y), sy(x, y), r * u * 2.3, r * u * 1.3); } g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  for (const [x, y, r, a, c] of lit) { g.globalAlpha = Math.max(0, a * .2); spr(glow(c), sx(x, y), sy(x, y), r * u * 2.3, r * u * 1.3); } g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   if (st && !drift) {
     const tk = (i, x, y, h) => spr(i, x, y, h * i.width / i.height, h);
     for (const t of Object.values(st.tiles).concat(ghost || [])) if (!['plain', 'start'].includes(t.type) && vis(t.x, t.y)) { let lift; const on = !!(t.flooded || t.rubble || (t.type === 'gas' && st.gas)), i = token(TYPE_ICON[t.type], on, t.dice), h = Math.max(17, u * (on ? .235 : .19)); lift = t === ghost ? u * .07 : 0; tk(i, sx(t.x, t.y), sy(t.x, t.y) - u * .33 - lift, h); if (t.rope) tk(token('rope', true), sx(t.x, t.y) + u * .42, sy(t.x, t.y) - u * .17, h); }

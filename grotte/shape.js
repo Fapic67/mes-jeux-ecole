@@ -50,22 +50,25 @@ export function paint(t, px) {
   if (full) { g.translate(px / 2, px / 2); g.rotate((t.r || 0) * Math.PI / 2); g.drawImage(full, -px / 2, -px / 2, px, px); g.setTransform(1, 0, 0, 1, 0, 0); if (t.flooded) { g.fillStyle = 'rgba(40,160,220,.4)'; g.fillRect(0, 0, px, px); } return c; }
   const im = g.createImageData(px, px), D = im.data, X = (t.x || 0) * 2, Z = (t.y || 0) * 2, H = new Float32Array(px * px), Q = new Float32Array(px * px);
   const FA = ART.pixels('floor-' + t.type, px) || ART.pixels('floor-plain', px), WA = ART.pixels('wall', px), F = FLOOR[t.type], G = GLOW[t.type] || [40, 150, 200], e = 2 / px;
+  // même sol pour tous : teinté selon le type, tourné selon la place pour ne pas se répéter
+  const TI = ART.img['floor-' + t.type] ? [1, 1, 1] : F.map((v, i) => .5 + .5 * Math.min(2.2, v / FLOOR.plain[i])), rq = Math.floor(hash(t.x || 0, (t.y || 0) + 50) * 4), M = px - 1;
+  const FQ = (i, j) => 4 * (rq === 0 ? j * px + i : rq === 1 ? i * px + M - j : rq === 2 ? (M - j) * px + M - i : (M - i) * px + j);
   for (let j = 0, k = 0; j < px; j++) for (let i = 0; i < px; i++, k++) { const u = (i + .5) * e - 1, v = (j + .5) * e - 1, sd = Q[k] = sdf(t, u, v, X + u, Z + v); H[k] = height(t, u, v, X + u, Z + v, sd); }
   for (let j = 0, p = 0, q = 0; j < px; j++) for (let i = 0; i < px; i++, p += 4, q++) {
     const u = (i + .5) * e - 1, v = (j + .5) * e - 1, wx = X + u, wz = Z + v, sd = Q[q], rad = Math.hypot(u, v);
     const n = fbm(wx * 3.1, wz * 3.1), n2 = noise(wx * 15, wz * 15), fl = 1 - ss(-.03, .07, sd), k = .7 + n * .75 + (n2 - .5) * .26;
     let r = F[0] * k, gg = F[1] * k, b = F[2] * k;
-    if (FA) { r = FA[p]; gg = FA[p + 1]; b = FA[p + 2]; }
+    if (FA) { const f = FQ(i, j); r = FA[f] * TI[0]; gg = FA[f + 1] * TI[1]; b = FA[f + 2] * TI[2]; }
     const up = ss(.03, .4, sd), wk = (.7 + n * .55) * (1 - up * .74);
     let wr = 34 * wk, wg = 45 * wk, wb = 60 * wk;
     if (WA) { const z = 1 - up * .8; wr = WA[p] * z; wg = WA[p + 1] * z; wb = WA[p + 2] * z; }
     r = r * fl + wr * (1 - fl); gg = gg * fl + wg * (1 - fl); b = b * fl + wb * (1 - fl);
     if (t.type === 'cave' && fl > .3 && Math.abs(noise(wx * 3.6 + 20, wz * 3.6) - .5) < .025) { r *= .35; gg *= .35; b *= .35; }
-    const h = H[q], hx = H[i < px - 1 ? q + 1 : q], hz = H[j < px - 1 ? q + px : q], l = Math.max(.22, Math.min(1.9, 1 + (hx + hz - 2 * h) / e * .4)) * (1.4 - rad * .42), sh = 1 - .5 * Math.exp(-Math.pow((sd + .05) * 11, 2)); // ombre portée au pied des parois
+    const h = H[q], hx = H[i < px - 1 ? q + 1 : q], hz = H[j < px - 1 ? q + px : q], l = Math.max(.22, Math.min(1.9, 1 + (hx + hz - 2 * h) / e * .4)) * (FA ? 1.12 - rad * .14 : 1.4 - rad * .42), sh = 1 - .5 * Math.exp(-Math.pow((sd + .05) * 11, 2)); // ombre portée au pied des parois
     r *= l * sh; gg *= l * sh; b *= l * sh;
     const veins = Math.exp(-sd * sd * 90) * ss(.52, .8, noise(wx * 2.7 + 70, wz * 2.7 + 20)); r += G[0] * veins * .8; gg += G[1] * veins * .8; b += G[2] * veins * .8;
     if (t.type === 'flood') { const lim = t.flooded ? 1.3 : .62, w = (1 - ss(lim - .16, lim + .08, rad + (n - .5) * .35)) * fl * (t.flooded ? .86 : .74), rip = .82 + .3 * Math.pow(Math.abs(Math.sin(rad * 13 + n * 5)), 6); r += (30 * rip - r) * w; gg += (132 * rip - gg) * w; b += (186 * rip - b) * w; }
-    if (t.type === 'gas') { const w = ss(.45, .75, fbm(wx * 1.6 + 30, wz * 1.6)) * fl * .5; r += (120 - r) * w; gg += (205 - gg) * w; b += (96 - b) * w; }
+    if (t.type === 'gas') { const w = ss(.45, .75, fbm(wx * 1.6 + 30, wz * 1.6)) * fl * (FA ? .3 : .5); r += (120 - r) * w; gg += (205 - gg) * w; b += (96 - b) * w; }
     if (t.type === 'exit') { const w = Math.exp(-rad * rad * 3.2) * .9; r += (255 - r) * w; gg += (236 - gg) * w; b += (186 - b) * w; }
     if (t.type === 'ledge' && t.a !== undefined) { const s = u * DX[t.a] + v * DY[t.a]; if (Math.abs(s + (n - .5) * .16) < .15) { const z = 1 - fl * .88; r *= z; gg *= z; b *= z; } }
     D[p] = r; D[p + 1] = gg; D[p + 2] = b; D[p + 3] = 255;
@@ -79,13 +82,14 @@ export function paint(t, px) {
 export const RISE = .17, THICK = .1;
 export function iso(t, w) {
   const N = Math.round(w * .62), top = paint(t, N), T = top.getContext('2d').getImageData(0, 0, N, N).data, H = top.H, c = document.createElement('canvas'), h = Math.ceil(w * (RISE + .5 + THICK));
-  c.width = w; c.height = h; const g = c.getContext('2d'), im = g.createImageData(w, h), D = im.data, y0 = RISE * w, th = THICK * w;
+  c.width = w; c.height = h; const g = c.getContext('2d'), im = g.createImageData(w, h), D = im.data, y0 = RISE * w, th = THICK * w, SL = ART.pixels('side-l', N, 32), SR = ART.pixels('side-r', N, 32);
   const col = (x, a, b, r, gg, bl, z0, z1) => { a = Math.max(0, Math.round(a)); b = Math.min(h - 1, Math.round(b)); for (let q = x; q < x + 2 && q < w; q++) for (let y = a, p = (a * w + q) * 4; y <= b; y++, p += w * 4) { const k = z0 + (z1 - z0) * (b > a ? (y - a) / (b - a) : 0); D[p] = r * k; D[p + 1] = gg * k; D[p + 2] = bl * k; D[p + 3] = 255; } };
   for (let s = 0; s < 2 * N - 1; s++) for (let j = Math.max(0, s - N + 1); j <= Math.min(s, N - 1); j++) {
     const i = s - j, q = j * N + i, p = q * 4, x = Math.floor(w / 2 + (i - j) / N * w / 2), y = y0 + s / N * w / 4, front = i / N + j / N - 1;
     const e = H ? Math.max(0, H[q]) * (front > 0 ? 1 - front * .62 : 1) : 0, l = Math.min(1, e * 1.15) * y0, k = 1 + Math.min(1, e * 2.2) * .95; // roche plus claire que sur la vue de dessus : elle prend la lumière
     col(Math.min(w - 2, x), y - l, y + 1, T[p], T[p + 1], T[p + 2], k, k * .5);
-    if (i === N - 1 || j === N - 1) { const n = .55 + noise(i * .09 + (t.x || 0) * 7, j * .09 + (t.y || 0) * 5) * .7, f = j === N - 1 ? 1.15 : .7; col(Math.min(w - 2, x), y + 1, y + th * (.8 + n * .22), 34 * n, 46 * n, 60 * n, f, f * .25); }
+    if (i === N - 1 || j === N - 1) { if (SL && SR) { const S = j === N - 1 ? SL : SR, m = j === N - 1 ? i : j; for (let z = 0; z < 32; z++) { const a = (z * N + m) * 4; col(Math.min(w - 2, x), y + 1 + z * th / 32, y + 1 + (z + 1) * th / 32, S[a], S[a + 1], S[a + 2], .92, .92); } continue; }
+      const n = .55 + noise(i * .09 + (t.x || 0) * 7, j * .09 + (t.y || 0) * 5) * .7, f = j === N - 1 ? 1.15 : .7; col(Math.min(w - 2, x), y + 1, y + th * (.8 + n * .22), 34 * n, 46 * n, 60 * n, f, f * .25); }
   }
   g.putImageData(im, 0, 0); return c;
 }
