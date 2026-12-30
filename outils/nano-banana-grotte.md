@@ -258,3 +258,20 @@ STYLE: hand-painted look inspired by the animated series Arcane. Visible, confid
 
 BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), no floor, no shadow, no mist, no gradient. No magenta or pink on the character, no glow around the lamp. No text, no logo.
 ```
+
+- Garde du corps : homme fort, 30 ans, beau gosse, tenue de mercenaire, fusil à pompe à la main, fusil à lunette en bandoulière dans le dos, couteau dans un étui de cuisse.
+```
+The attached image is the STYLE REFERENCE only: copy its hand-painted brush strokes, light, line and level of finish. Create a completely new person, not this one.
+
+Vertical 2:3, one single character, FULL BODY from the top of the head to the boots, three-quarter front view facing right, nothing cropped, empty margin on all four sides, including around the rifle barrel.
+
+CHARACTER: the bodyguard of a cave expedition, a handsome, powerfully built man of about 30, broad shoulders, strong arms, square jaw, short stubble, short dark tousled hair, intense calm look. NO helmet, bare head. Worn mercenary outfit: dark charcoal combat shirt with rolled-up sleeves, plate carrier vest with pouches, shoulder pad on one side, fingerless gloves, wide belt, dark cargo trousers, knee pads, heavy scuffed boots. Small worn red details only: a red scarf around the neck and one red armband. A small lit flashlight clipped to the left shoulder strap of the vest, warm amber light.
+
+EQUIPMENT: a pump-action shotgun held in both hands, low across the body, barrel pointing down and to the right, finger off the trigger. A scoped rifle slung diagonally across his back, its strap crossing the chest, barrel and scope clearly visible above one shoulder. A combat knife in a sheath strapped to the thigh.
+
+POSE: standing guard, feet apart, solid and protective, looking ahead to the right. Hands and weapons clearly drawn, correct anatomy, each weapon complete and separate from the other.
+
+STYLE: hand-painted look inspired by the animated series Arcane. Visible, confident brush strokes on skin, cloth and metal; angular planes of colour sculpting the face; expressive, slightly stylised realistic proportions; strong cinematic light with teal-blue shadows and warm amber highlights; cool rim light so the dark clothes stay readable; thin painted edge lines, no thick black outline; worn, scratched, lived-in equipment. A finished 2D digital painting, not a photo, not a smooth plastic 3D render. Original character, not anyone from a series, film or game.
+
+BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), also visible in the gaps between arms, weapons and body. No floor, no shadow, no mist, no gradient. No magenta or pink on the character, no glow around the lamp. No blood, no flag, no insignia, no text, no logo.
+```
