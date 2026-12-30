@@ -292,3 +292,18 @@ STYLE: hand-painted look inspired by the animated series Arcane. Visible, confid
 
 BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), no floor, no shadow, no mist, no gradient. No magenta or pink on the character, no magenta reflection on the white cloth or in the glasses, no glow around the lamps. No text, no logo.
 ```
+
+- Ingénieur : homme, blond, un peu décoiffé, malicieux, il rit et lance un bâton de dynamite qui tourne en l'air (dynamite bien séparée de la main : elle sera découpée à part et tournera vraiment dans l'appli).
+```
+The attached image is the STYLE REFERENCE only: copy its hand-painted brush strokes, light, line and level of finish. Create a completely new person, not this one.
+
+Vertical 2:3, one single character, FULL BODY from the top of the hair to the boots, three-quarter front view facing right, nothing cropped, wide empty margin on all four sides, especially above the raised hand.
+
+CHARACTER: the demolition engineer of a cave expedition, a man of about 30, lean and nimble, messy tousled blond hair sticking out in places, light stubble, bright mischievous eyes, laughing out loud with an open mouth and raised eyebrows. NO helmet, bare head, scratched blasting goggles pushed up in his hair. Worn practical outfit: dark blue-grey work jacket with rolled-up sleeves and scorch marks, small worn blue details (scarf, straps, one armband), leather tool harness with pouches, wire cutters, a coil of fuse wire at the belt, three red dynamite sticks in a belt holder, fingerless gloves, sturdy trousers with knee pads, scuffed boots. A small lit flashlight clipped to the left shoulder strap, warm amber light.
+
+ACTION: he has just tossed ONE single red stick of dynamite into the air and is ready to catch it. His right hand is raised at face height to the right of the body, palm up, fingers open and EMPTY. The dynamite stick floats above that hand, tilted at 45 degrees, complete and sharp, with a short UNLIT fuse. There is a wide clear gap of plain background between the hand and the stick, the stick touches nothing. No motion lines, no blur, no sparks, no smoke, no flame. The other hand rests on his hip.
+
+STYLE: hand-painted look inspired by the animated series Arcane. Visible, confident brush strokes on skin, cloth and metal; angular planes of colour sculpting the face; expressive, slightly stylised realistic proportions; strong cinematic light with teal-blue shadows and warm amber highlights; cool rim light so the dark clothes stay readable; thin painted edge lines, no thick black outline; worn, scratched, lived-in equipment. A finished 2D digital painting, not a photo, not a smooth plastic 3D render. Original character, not anyone from a series, film or game.
+
+BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), also visible between the hand and the dynamite. No floor, no shadow, no mist, no gradient. No magenta or pink on the character, no glow around the lamp. No text, no logo.
+```

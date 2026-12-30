@@ -3,7 +3,7 @@
 Jeu coopératif d'exploration de grotte, d'après les règles de Sub Terra. Appli indépendante de Ludea, français, mobile en paysage.
 
 - **Règle de l'utilisateur : aucune 3D, que de la 2D. Plateau en 2D isométrique (losange 2:1), nord en haut à droite.** Dangers et objets = icônes (`icons.js`). Personnages = images statiques, animation plus tard.
-- Quatre femmes (éclaireuse, ingénieure, médecin, cheffe = `leader` ; `f: 1` dans `data.js`) et quatre hommes, choix de l'utilisateur.
+- Trois femmes (éclaireuse, médecin, cheffe = `leader` ; `f: 1` dans `data.js`) et cinq hommes (l'ingénieur est un homme, choix de l'utilisateur).
 - `engine.js` : règles pures et déterministes. Une partie = une graine + une liste d'événements ; en multijoueur, chaque téléphone écrit ses événements et tous rejouent la même liste triée.
 - `net.js` : salons Firebase (projet `mes-jeux-ecole`, `families/CAVE01<code>/devices/<uid>`) ; partie seule gardée dans `gr_local`.
 - `scene.js` (plateau, canvas 2D), `shape.js` (tuiles provisoires), `ui.js` (écrans), `data.js` (nom et textes), `art.js` + `art/` (images remplaçables ; consignes dans `../outils/nano-banana-grotte.md`).
