@@ -47,7 +47,7 @@ const GEAR = {
   leader: '<path d="M22 100V62h5v38M20 62h9v14h-9z" fill="#0f1c14" stroke="C" stroke-width="1.5"/>',
 };
 /* Fiche animée : décor (celui du géologue pour tous, à la demande de l'utilisateur) et personnage détouré (cut-<id>). LAMP = place de la lampe dans l'image détourée, en %, puis taille du halo, puis place d'une 2e lampe (à remplir pour chacun, casque ou non). */
-export const LAMP = { geologue: [60, 4.4], leader: [62.5, 22, 46], eclaireur: [71, 8], garde: [61, 24.7, 40], medecin: [42.3, 5.1, 52, 73.7, 6], ingenieur: [61.3, 23.5, 42], plongeur: [74.1, 26.9, 46] };
+export const LAMP = { geologue: [60, 4.4], leader: [62.5, 22, 46], eclaireur: [71, 8], garde: [61, 24.7, 40], medecin: [42.3, 5.1, 52, 73.7, 6], ingenieur: [61.3, 23.5, 42], plongeur: [74.1, 26.9, 46], grimpeur: [66.9, 23.8, 44] };
 /* gouttes d'eau qui se forment et tombent : [x, y] en % */
 const DROPS = { plongeur: [[45.5, 13.6], [92, 58.6], [8.5, 66.8]] };
 /* objet lancé en l'air (prop-<id>) : x, y dans la main, y en haut, largeur, en % de l'image détourée ; toss(s) = [hauteur 0..1, tours] */
