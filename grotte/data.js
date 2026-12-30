@@ -46,8 +46,8 @@ const GEAR = {
   garde: '<path d="M39 60q11 9 22 0v5q-11 8-22 0z" fill="#20160f"/>',
   leader: '<path d="M22 100V62h5v38M20 62h9v14h-9z" fill="#0f1c14" stroke="C" stroke-width="1.5"/>',
 };
-export function portrait(id, cls = '') {
-  const w = WHO[id], u = ART.url('portrait-' + id);
+export function portrait(id, cls = '', full = false) {
+  const w = WHO[id], u = (full && ART.url('full-' + id)) || ART.url('portrait-' + id);
   if (u) return `<img class="pt ${cls}" src="${u}" alt="">`;
   const c = w.c, G = 'g' + id;
   return `<svg class="pt ${cls}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><radialGradient id="${G}" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="${c}" stop-opacity=".62"/><stop offset=".5" stop-color="${c}" stop-opacity=".16"/><stop offset="1" stop-color="#050a10"/></radialGradient><linearGradient id="${G}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b4152"/><stop offset="1" stop-color="#070d13"/></linearGradient><radialGradient id="${G}l"><stop offset="0" stop-color="#fffbe6"/><stop offset=".25" stop-color="#ffe3a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffd37a" stop-opacity="0"/></radialGradient></defs>

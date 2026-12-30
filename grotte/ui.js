@@ -7,7 +7,7 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 1;
+export const APPV = 2;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
@@ -36,7 +36,7 @@ function lenses() { if (LENS) document.querySelectorAll('.lens').forEach(lens); 
 
 /* ---- composants ---- */
 const hearts = (hp, max) => `<div class="hp" role="img" aria-label="${hp} points de vie sur ${max}">${Array.from({ length: max }, (_, i) => svg('heart').replace('<svg', `<svg class="${i < hp ? '' : 'no'}"`)).join('')}</div>`;
-function sheet(id, c) { const w = WHO[id], k = CAVERS[id]; return `<div class="sheet glass" style="--c:${w.c}"><div class="por">${portrait(id)}<span class="rk">${k.rank}</span></div><div class="inf"><h2>${w.n}</h2>${hearts(c ? c.hp : k.hp, k.hp)}<div class="ab"><i>${svg(w.ic)}</i><div><b>${w.act[0]} ${pips(w.act[1])}</b><p>${w.act[2]}</p></div></div><div class="ab"><i>${svg('shield')}</i><div><b>${w.pas[0]}</b><p>${w.pas[1]}</p></div></div></div></div>`; }
+function sheet(id, c) { const w = WHO[id], k = CAVERS[id]; return `<div class="sheet glass" style="--c:${w.c}"><div class="por">${portrait(id, '', true)}<span class="rk">${k.rank}</span></div><div class="inf"><h2>${w.n}</h2>${hearts(c ? c.hp : k.hp, k.hp)}<div class="ab"><i>${svg(w.ic)}</i><div><b>${w.act[0]} ${pips(w.act[1])}</b><p>${w.act[2]}</p></div></div><div class="ab"><i>${svg('shield')}</i><div><b>${w.pas[0]}</b><p>${w.pas[1]}</p></div></div></div></div>`; }
 const DEMO = { start: 'X', exit: 'X', plain: 'T', flood: 'T', gas: 'L', cave: 'T', horror: 'U', squeeze: 'I', ledge: 'I', slide: 'I', rough: 'X' }, BASE = { X: [1, 1, 1, 1], T: [1, 1, 0, 1], I: [1, 0, 1, 0], L: [1, 1, 0, 0], U: [0, 0, 1, 0] };
 const badge = (type, dice) => type === 'plain' || type === 'start' ? '' : `<span class="bdg" style="color:${TINT[TYPE_ICON[type]]}">${svg(TYPE_ICON[type], 2)}${(dice || []).map(die).join('')}</span>`;
 const tileCard = (t, r = 0, px = 132, cls = '', at = '') => `<div class="tile ${cls}" ${at}><img alt="" src="${thumb(t, r, px)}">${badge(t.type, t.dice)}</div>`;

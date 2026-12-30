@@ -1,5 +1,5 @@
 /* Images remplaçables. art/art.json = {"v":1,"files":{"floor-gas":"floor-gas.webp", ...}}. Une clé absente = dessin provisoire.
-   Clés : tile-<type>-<forme X T I L U> (vue de dessus, ouverture vers le haut), floor-<type>, wall, portrait-<id>, pawn-<id>, pawn-<id>-act, pawn-<id>-down, pawn-horror, card-<danger> . */
+   Clés : tile-<type>-<forme X T I L U> (vue de dessus, ouverture vers le haut), floor-<type>, wall, full-<id> (plan italien 3:4, fiche), portrait-<id> (carré, vignettes), pawn-<id>, pawn-<id>-act, pawn-<id>-down, pawn-horror, card-<danger> . */
 export const ART = {
   v: 0, files: {}, img: {}, _px: {},
   async load(on) {

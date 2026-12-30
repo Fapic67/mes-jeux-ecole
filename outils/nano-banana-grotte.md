@@ -103,7 +103,7 @@ One cave creature, full body, tall, thin, pale, eyeless, long arms, crouching fo
 ## Noms dans l'appli
 
 `grotte/art/<clé>.webp` + une ligne dans `grotte/art/art.json` (`{"v":2,"files":{"pawn-medecin":"pawn-medecin.webp"}}`).
-Clés : `tile-<type>-<X|T|I|L|U>` (types : plain, start, flood, gas, cave, horror, squeeze, ledge, slide, rough, exit), `portrait-<id>`, `pawn-<id>`, `pawn-<id>-act`, `pawn-<id>-down`, `pawn-horror`. Une clé absente garde le dessin provisoire.
+Clés : `tile-<type>-<X|T|I|L|U>` (types : plain, start, flood, gas, cave, horror, squeeze, ledge, slide, rough, exit), `full-<id>` (plan italien, fiche), `portrait-<id>` (carré, vignettes), `pawn-<id>`, `pawn-<id>-act`, `pawn-<id>-down`, `pawn-horror`. Une clé absente garde le dessin provisoire.
 
 ## Personnage en 2 images : plan italien, puis portrait
 
@@ -128,3 +128,19 @@ Now a square 1:1 portrait of exactly the same character: same face, same helmet,
 ```
 
 Pour une autre classe, ne remplacer que le paragraphe CHARACTER.
+
+### Les 7 autres classes (style validé : l'image du plongeur, `grotte/art/full-plongeur.webp`)
+
+Dans la conversation du plongeur, ou en joignant son image. Un message par personnage :
+
+```
+Same illustration style, same framing, same cavern, same light and same line as the diver image, but a completely new person. Vertical 3:4, framed from mid-calf to just above the helmet, feet out of frame, some empty space above the helmet and on both sides. Flat 2D, no text, no logo, no frame. CHARACTER: …
+```
+
+- éclaireur : `a cave scout, woman about 25, slim and quick, short dark hair. Violet helmet with a lit headlamp, light dark-grey caving suit with worn violet bands, fingerless gloves, compass in one hand, body turned as if about to move, alert eyes.`
+- géologue : `a geologist, man about 60, short grey beard, round glasses. Sand-coloured helmet with a lit headlamp, brown-grey caving suit with worn sand bands, rock hammer in one hand, a small crystal in the other, curious look.`
+- ingénieur : `a demolition engineer, woman about 45, sturdy, hair tied back. Blue helmet with a lit headlamp, dark caving suit with worn blue bands, protective goggles around the neck, three red sticks of dynamite on the belt, coil of fuse wire in one hand, focused look.`
+- grimpeur : `a climber, man about 30, athletic, dark skin, short dreadlocks under the helmet. Pink-magenta helmet with a lit headlamp, dark caving suit with worn magenta bands, climbing harness, carabiners and ice axe, coiled rope across the chest, confident half-smile.`
+- médecin : `an expedition medic, woman about 40, East Asian, calm and kind. White helmet with a small red cross and a lit headlamp, dark caving suit with worn white bands, first aid bag across the shoulder, a roll of bandage in one hand.`
+- garde du corps : `a bodyguard, man about 45, very broad shoulders, shaved head, scar on one cheek. Red helmet with a lit headlamp, reinforced dark caving suit with worn red bands, thick shoulder and forearm pads, heavy metal bar in one hand, protective stance, stern look.`
+- leader : `an expedition leader, woman about 55, silver hair tied back, weathered face. Green helmet with a lit headlamp, dark caving suit with worn green bands, walkie-talkie in one hand, folded map in the belt, upright posture, determined look.`
