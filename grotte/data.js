@@ -48,9 +48,9 @@ const GEAR = {
 };
 /* Fiche animée : décor (celui du géologue pour tous, à la demande de l'utilisateur) et personnage détouré (cut-<id>). LAMP = place de la lampe dans l'image détourée, en % (à remplir pour chacun, casque ou non). */
 const LAMP = { geologue: [60, 4.4] };
-export function live(id, walk) {
+export function live(id, show) {
   const c = ART.url('cut-' + id), b = ART.url('bg-' + id) || ART.url('bg-geologue'); if (!c || !b) return portrait(id, '', true); const l = LAMP[id] || [55, 5];
-  return `<div class="live ${walk ? 'walk' : ''}"><div class="lbg"><img src="${b}" alt=""><i class="fog"></i></div><div class="lpar"><div class="lin"><div class="lst"><div class="lid"><img src="${c}" alt=""><i class="lbeam" style="left:${l[0]}%;top:${l[1]}%"></i></div></div></div></div><i class="fog f2"></i></div>`;
+  return `<div class="live ${show ? 'show' : ''}"><div class="lbg"><img src="${b}" alt=""><i class="fog"></i></div><div class="lpar"><div class="lid"><img class="sil" src="${c}" alt=""><img class="pic" src="${c}" alt=""><i class="lbeam" style="left:${l[0]}%;top:${l[1]}%"></i></div></div><i class="fog f2"></i></div>`;
 }
 export function portrait(id, cls = '', full = false) {
   const w = WHO[id], u = (full && ART.url('full-' + id)) || ART.url('portrait-' + id);

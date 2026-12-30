@@ -109,19 +109,18 @@ border-radius:24px;box-shadow:0 16px 44px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3
 
 .act{flex:0 0 auto;min-width:56px;padding-inline:7px;white-space:nowrap}
 
-/* fiche animée : décor, personnage qui entre en marchant puis respire, lampe, brume */
+/* fiche animée : décor, personnage qui sort de l'ombre puis respire, lampe, brume */
 .live,.live div,.live i{position:absolute;pointer-events:none}.live{inset:0;animation:fade .3s}
 .lbg{inset:0;overflow:hidden;border-radius:28px 0 0 28px}.lbg img{position:absolute;left:-9%;top:-9%;width:118%;height:118%;object-fit:cover;object-position:50% 70%;filter:brightness(.6) saturate(1.1);transform:translate(calc(var(--px,0)*-7px),calc(var(--py,0)*-5px));transition:transform .25s linear}
-.walk .lbg img{animation:lpan 1.9s cubic-bezier(.25,.6,.35,1) backwards}
 .lpar{left:47%;top:8%;height:116%;aspect-ratio:501/1100;transform:translate(calc(-50% + var(--px,0)*7px),calc(var(--py,0)*4px));transition:transform .25s linear}
-.lin,.lst,.lid{inset:0}.lid img{width:100%;height:100%;filter:brightness(1.04) drop-shadow(0 0 14px rgba(1,8,14,.75))}
-.walk .lin{animation:lin 1.9s cubic-bezier(.3,.55,.45,1) backwards}.walk .lst{animation:lst .475s 4 ease-in-out;transform-origin:50% 100%}
+.lid{inset:0}.lid img{position:absolute;inset:0;width:100%;height:100%}.pic{filter:brightness(1.04)}.sil{filter:brightness(0) drop-shadow(0 0 14px rgba(1,8,14,.75))}
 .lid{transform-origin:50% 100%;animation:lid 4.6s infinite ease-in-out}
 .lbeam{width:78%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,240,195,.95),rgba(255,214,130,.36) 16%,rgba(255,190,90,.12) 40%,transparent 68%);mix-blend-mode:screen;animation:flick 7s infinite}
 .fog{left:-40%;bottom:-6%;width:190%;height:46%;background:radial-gradient(40% 50% at 30% 70%,rgba(120,180,205,.3),transparent),radial-gradient(34% 44% at 72% 62%,rgba(110,170,200,.24),transparent);animation:fog 17s infinite alternate ease-in-out}
 .fog.f2{left:0;width:82%;height:30%;bottom:0;opacity:.75;background:radial-gradient(52% 60% at 46% 100%,rgba(120,180,205,.34),transparent);animation:fog2 11s infinite alternate ease-in-out}
-@keyframes lin{0%{transform:translateX(-135%)}}@keyframes lpan{0%{transform:translate(16px,0) scale(1.06)}}
-@keyframes lst{0%,100%{transform:none}25%{transform:translateY(-1.5%) rotate(1.4deg)}50%{transform:none}75%{transform:translateY(-1.5%) rotate(-1.4deg)}}
+/* apparition : une ombre noire, d'où l'image sort en fondu */
+.show .sil{animation:fade .18s}.show .pic{animation:fade .5s .16s ease-out backwards}.show .lbeam{animation:fade .5s .4s backwards,flick 7s infinite}
+.pcard .pic,.pcard .lbeam{opacity:0}.pcard.on .pic{opacity:1;transition:opacity .5s ease-out}.pcard.on .lbeam{opacity:1;transition:opacity .5s .2s}
 @keyframes lid{50%{transform:scale(1.004,1.011) rotate(.35deg)}}
 @keyframes fog{to{transform:translateX(24%)}}@keyframes fog2{to{transform:translateX(16%)}}
 .lobby header .rcode{flex:1;min-width:0;letter-spacing:.12em;font-size:19px;padding-left:15px;gap:6px}
