@@ -367,15 +367,15 @@ Fond provisoire monté à partir du décor du géologue. Joindre la maquette cho
 ```
 Two images are attached. Image 1 is the COMPOSITION to follow: same framing, same position and size of the caver, same direction of the light. Image 2 is the STYLE REFERENCE: same hand-painted cave, same brush strokes.
 
-Very wide horizontal image, 21:9. Title screen of a dark survival game, no text at all.
+Very wide horizontal image, 21:9. Title screen of a dark survival game, no text at all. The image is VERY DARK: about 85 percent of it is almost black.
 
-SCENE: a vast oppressive cave. A lone caver stands on the right side of the centre, fully backlit: a pure black silhouette with a helmet, seen against cold blue mist glowing deep in the tunnel, thin pale blue rim light on the shoulders. The face cannot be seen. The headlamp throws a narrow warm amber beam down to the left, through dust, onto large broken rocks in the foreground at the lower left: sharp wet stone, cracks and claw marks revealed by the light. Huge black out-of-focus rock in the foreground on the right. Stalactites like teeth at the top.
+SCENE: a vast oppressive cave, crushing the only human in it. FAR AWAY, deep in the tunnel, right of the centre, a lone caver: a tiny pure black silhouette with a helmet, only one fifth of the image height, seen against a small patch of dim cold blue mist, the only light behind him. No face, no detail, no neon outline. His headlamp is a small warm point, its long thin amber beam crosses the whole cave down to the left, through dust, and dies on large broken rocks in the foreground at the lower left: a single small pool of light on sharp wet stone, cracks and claw marks. Huge black out-of-focus rock in the foreground on the right. Stalactites like teeth at the top.
 
 MOOD: silence, danger, the feeling of being watched. Two or three thin shapes in the far mist could be rocks, or something standing still.
 
 COMPOSITION: the left third stays dark and calm above the lit rocks, room for a title. Nothing important near the edges.
 
-STYLE: hand-painted look inspired by the animated series Arcane, visible confident brush strokes, angular planes, strong cinematic light, teal-blue shadows and warm amber light. A finished 2D digital painting, not a photo, not a 3D render. No text, no logo, no border.
+STYLE: hand-painted look inspired by the animated series Arcane, visible confident brush strokes, angular planes, very low key light, deep blacks, faint teal-blue shadows, one weak warm amber light. A finished 2D digital painting, not a photo, not a 3D render. No text, no logo, no border.
 ```
 Image 2 :
 ```
