@@ -111,8 +111,14 @@ border-radius:24px;box-shadow:0 16px 44px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3
 
 /* fiche animée : décor, personnage qui sort de l'ombre puis respire, lampe, brume */
 .live,.live div,.live i{position:absolute;pointer-events:none}.live{inset:0;animation:fade .3s}
-.lbg{inset:0;overflow:hidden;border-radius:28px 0 0 28px}.lbg img{position:absolute;left:-9%;top:-9%;width:118%;height:118%;object-fit:cover;object-position:50% 70%;transform:translate(calc(var(--px,0)*-7px),calc(var(--py,0)*-5px));transition:transform .25s linear}
-.lpar{left:47%;top:8%;height:116%;transform:translate(calc(-50% + var(--px,0)*7px),calc(var(--py,0)*4px));transition:transform .25s linear}
+.lbg{inset:0;overflow:hidden;border-radius:28px 0 0 28px}.lbg img{position:absolute;left:-9%;top:-9%;width:118%;height:118%;object-fit:cover;object-position:50% 70%;transform:translate(calc(var(--px,0)*-4px),calc(var(--py,0)*-3px))}
+.lpar{left:47%;top:8%;height:116%;transform:translate(calc(-50% + var(--px,0)*4px),calc(var(--py,0)*2.5px))}
+/* zoom lent jusqu'au visage, puis retour ; en pause sur les cartes de la pile, pour reprendre sans saut */
+.live{-webkit-mask:linear-gradient(90deg,#000 84%,transparent);mask:linear-gradient(90deg,#000 84%,transparent)}
+.live .zoom{position:relative;height:100%;width:max-content;animation:zoom 20s 1s infinite}.lbg img{animation:zbg 20s 1s infinite}
+.pcard:not(.on) .zoom,.pcard:not(.on) .lbg img{animation-play-state:paused}.pcard:not(.z) .zoom,.pcard:not(.z) .lbg img{animation:none}.pcard:not(.z) .live{-webkit-mask:none;mask:none}
+@keyframes zoom{0%,4%{transform:none;animation-timing-function:cubic-bezier(.45,0,.55,1)}48%,58%{transform:translate(var(--zx),var(--zy)) scale(var(--zk));animation-timing-function:cubic-bezier(.45,0,.55,1)}100%{transform:none}}
+@keyframes zbg{0%,4%{scale:1;animation-timing-function:cubic-bezier(.45,0,.55,1)}48%,58%{scale:1.16;animation-timing-function:cubic-bezier(.45,0,.55,1)}100%{scale:1}}
 .live .lid{position:relative;height:100%;width:max-content}.lid img{height:100%;width:auto;display:block}.sil{position:absolute;inset:0}.pic{position:relative}
 .lid{transform-origin:50% 100%;animation:lid 4.6s infinite ease-in-out}
 .lbeam{width:78%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,240,195,.95),rgba(255,214,130,.36) 16%,rgba(255,190,90,.12) 40%,transparent 68%);mix-blend-mode:screen;animation:flick 7s infinite}

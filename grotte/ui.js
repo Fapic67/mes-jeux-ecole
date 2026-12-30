@@ -7,7 +7,7 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 21;
+export const APPV = 22;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
@@ -90,7 +90,7 @@ function lay() {
     const t = i - at, k = Math.min(2.4, Math.max(0, -t)), n = Math.max(0, t), y = n * h - k * 10, see = t > -3.2 && t < 3.2; // les voisines sont préparées à l'avance
     if (see) { c.style.transform = `translate3d(${(y * DIAG).toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(1 - k * .012).toFixed(4)})`; c.lastElementChild.style.opacity = Math.min(.72, Math.min(1, n) * .45 + Math.min(1, k) * .42 + Math.max(0, k - 1) * .16).toFixed(3); }
     if (c._see !== see) c.style.visibility = (c._see = see) ? '' : 'hidden';
-    const on = i === near && ready; if (c.classList.contains('on') !== on && (on || ready)) { c.classList.toggle('on', on); }
+    const on = i === near && ready; if (c.classList.contains('on') !== on && (on || ready)) { c.classList.toggle('on', on); if (on) { deck.querySelectorAll('.z').forEach(o => o !== c && o.classList.remove('z')); c.classList.add('z'); } }
   });
 }
 function step(now) {
@@ -263,10 +263,27 @@ const DO = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { const f = DO[b.dataset.a]; f && f(b); } else if (e.target === over && !over.dataset.lock) close(); });
 document.addEventListener('pointerdown', () => A.start(), { once: true });
-/* léger relief de la fiche animée : suit le doigt ou l'inclinaison du téléphone */
-const tilt = (x, y) => { if (document.querySelector('.deck.mv')) return; const s = document.documentElement.style; s.setProperty('--px', Math.max(-1, Math.min(1, x)).toFixed(3)); s.setProperty('--py', Math.max(-1, Math.min(1, y)).toFixed(3)); };
-let flat = null; addEventListener('pointermove', e => tilt(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
-addEventListener('deviceorientation', e => { if (e.beta == null || !document.querySelector('.live')) return; flat ||= [e.beta, e.gamma]; flat[0] += (e.beta - flat[0]) * .01; flat[1] += (e.gamma - flat[1]) * .01; tilt((e.beta - flat[0]) / 14, (e.gamma - flat[1]) / 14); });
+/* léger relief de la fiche animée : suit le doigt ou l'inclinaison du téléphone. La mesure est filtrée deux fois, puis suivie à chaque image. */
+const REL = { to: [0, 0], mid: [0, 0], at: [0, 0], out: [9, 9], t: 0, run: 0 };
+function relief(now) {
+  const L = document.querySelectorAll('.live'); if (!L.length) { REL.run = 0; return; }
+  const dt = Math.min(.05, (now - REL.t) / 1000), k = 1 - Math.exp(-dt / .22); REL.t = now; let go = false;
+  for (const i of [0, 1]) { REL.mid[i] += (REL.to[i] - REL.mid[i]) * k; REL.at[i] += (REL.mid[i] - REL.at[i]) * k; if (Math.abs(REL.to[i] - REL.at[i]) > .002) go = true; }
+  if (!document.querySelector('.deck.mv') && (Math.abs(REL.at[0] - REL.out[0]) > .003 || Math.abs(REL.at[1] - REL.out[1]) > .003)) { REL.out = [...REL.at]; for (const e of L) if (!e.closest('.pcard:not(.on)')) { e.style.setProperty('--px', REL.at[0].toFixed(4)); e.style.setProperty('--py', REL.at[1].toFixed(4)); } }
+  if (go) requestAnimationFrame(relief); else REL.run = 0;
+}
+const tilt = (x, y) => { REL.to = [Math.tanh(x), Math.tanh(y)]; if (!REL.run) { REL.run = 1; REL.t = performance.now(); requestAnimationFrame(relief); } };
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') tilt(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
+/* l'inclinaison est lue par la direction de la pesanteur, dans le sens de l'écran : beta et gamma sautent quand le téléphone est tenu couché */
+let flat = null; const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+addEventListener('deviceorientation', e => {
+  if (e.beta == null || !document.querySelector('.live')) { flat = null; return; }
+  const r = Math.PI / 180, b = e.beta * r, g = e.gamma * r, o = (screen.orientation ? screen.orientation.angle : window.orientation || 0) * r;
+  const X = Math.cos(b) * Math.sin(g), Y = -Math.sin(b), Z = Math.cos(b) * Math.cos(g), sx = X * Math.cos(o) - Y * Math.sin(o), sy = X * Math.sin(o) + Y * Math.cos(o);
+  const now = [Math.asin(Math.max(-1, Math.min(1, sx))), Math.atan2(-sy, Z)]; flat ||= [...now];
+  const d = now.map((v, i) => { const q = wrap(v - flat[i]); flat[i] += q * .006; return q; });
+  tilt(d[0] / .42, d[1] / .42);   // environ 24 degrés pour la course utile
+});
 /* bouton retour de l'appli Android : vrai = le jeu s'en est occupé */
 window.grBack = () => { if (over.classList.contains('on')) { if (!over.dataset.lock) close(); return true; } if (scr === 'home') return false; scr === 'lobby' ? DO.leave() : DO.menu(); return true; };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !over.dataset.lock) close(); if (e.key === 'Enter' && e.target.id === 'cd') DO.join(); });
