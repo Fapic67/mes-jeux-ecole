@@ -343,3 +343,20 @@ STYLE: hand-painted look inspired by the animated series Arcane. Visible, confid
 
 BACKGROUND: perfectly flat, uniform pure GREEN (#00FF00), also visible between the arms, the ropes and the body. No floor, no shadow, no mist, no gradient. No green on the character, no green reflection, no glow around the lamp. No text, no logo.
 ```
+
+- Horreur (remplace H1) : dans l'esprit des créatures cavernicoles de The Descent (choix de l'utilisateur), mais dessin original, sans reprendre celles du film. Fond magenta, clé prévue `pawn-horror`.
+```
+The attached image is the STYLE REFERENCE only: copy its hand-painted brush strokes, light, line and level of finish. Do not copy the person, create a monster.
+
+Format 3:2 horizontal, one single creature, FULL BODY, three-quarter front view facing right, nothing cropped, empty margin on all four sides.
+
+CREATURE: an original subterranean predator, once human, evolved for thousands of years in total darkness. Gaunt, sinewy adult humanoid body, long arms, every tendon and rib visible. Damp, pale grey-white skin, almost translucent, with bluish veins, mud and old scars. Hairless head, smooth skin grown over the empty eye sockets: completely blind. Large torn ears turned forward to hunt by sound, flat slit nose, wide open jaw with uneven sharp teeth and strings of saliva. Long bony fingers with thick black claws. Its own unique features: crusts of grey limestone and small stalactite-like spikes growing out of the shoulders, spine and elbows, as if the cave were absorbing it. Ragged strips of dark cloth around the hips.
+
+POSE: crouched on all fours, ready to pounce, weight on its long front arms, claws gripping, back arched, head low and tilted as if listening, mouth open in a silent hiss. Correct anatomy: two arms, two legs, five fingers per hand, all four limbs clearly visible and separated.
+
+MOOD: frightening and tense, but no gore, no blood, no wound.
+
+STYLE: hand-painted look inspired by the animated series Arcane. Visible, confident brush strokes; angular planes of colour sculpting the skull and muscles; strong cinematic light with cold teal-blue shadows and a faint warm amber light coming from the right, as if a headlamp had just found it; thin painted edge lines, no thick black outline. A finished 2D digital painting, not a photo, not a smooth plastic 3D render. Original creature design, not a monster from any film or game.
+
+BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), also visible between the limbs. No rock, no floor, no shadow, no mist, no gradient. No magenta or pink on the skin or in the mouth: keep the inside of the mouth dark grey. No text, no logo.
+```
