@@ -111,13 +111,18 @@ border-radius:24px;box-shadow:0 16px 44px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3
 
 /* fiche animée : décor, personnage qui sort de l'ombre puis respire, lampe, brume */
 .live,.live div,.live i{position:absolute;pointer-events:none}.live{inset:0;animation:fade .3s}
-.lbg{inset:0;overflow:hidden;border-radius:28px 0 0 28px}.lbg img{position:absolute;left:-9%;top:-9%;width:118%;height:118%;object-fit:cover;object-position:50% 70%;filter:brightness(.6) saturate(1.1);transform:translate(calc(var(--px,0)*-7px),calc(var(--py,0)*-5px));transition:transform .25s linear}
+.lbg{inset:0;overflow:hidden;border-radius:28px 0 0 28px}.lbg img{position:absolute;left:-9%;top:-9%;width:118%;height:118%;object-fit:cover;object-position:50% 70%;transform:translate(calc(var(--px,0)*-7px),calc(var(--py,0)*-5px));transition:transform .25s linear}
 .lpar{left:47%;top:8%;height:116%;transform:translate(calc(-50% + var(--px,0)*7px),calc(var(--py,0)*4px));transition:transform .25s linear}
-.live .lid{position:relative;height:100%;width:max-content}.lid img{height:100%;width:auto;display:block}.sil{position:absolute;inset:0}.pic{position:relative}.pic{filter:brightness(1.04)}.sil{filter:brightness(0) drop-shadow(0 0 14px rgba(1,8,14,.75))}
+.live .lid{position:relative;height:100%;width:max-content}.lid img{height:100%;width:auto;display:block}.sil{position:absolute;inset:0}.pic{position:relative}
 .lid{transform-origin:50% 100%;animation:lid 4.6s infinite ease-in-out}
 .lbeam{width:78%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,240,195,.95),rgba(255,214,130,.36) 16%,rgba(255,190,90,.12) 40%,transparent 68%);mix-blend-mode:screen;animation:flick 7s infinite}
 .fog{left:-40%;bottom:-6%;width:190%;height:46%;background:radial-gradient(40% 50% at 30% 70%,rgba(120,180,205,.3),transparent),radial-gradient(34% 44% at 72% 62%,rgba(110,170,200,.24),transparent);animation:fog 17s infinite alternate ease-in-out}
 .fog.f2{left:0;width:82%;height:30%;bottom:0;opacity:.75;background:radial-gradient(52% 60% at 46% 100%,rgba(120,180,205,.34),transparent);animation:fog2 11s infinite alternate ease-in-out}
+/* objet lancé : monte, tourne deux fois, retombe dans la main */
+.live .lprop{animation:toss 1.7s infinite}.live .lprop img{position:absolute;left:0;top:0;width:100%;height:auto;translate:-50% -50%;rotate:62deg;animation:spin 1.7s infinite linear}
+@keyframes toss{0%{transform:translateY(0)}6%{transform:translateY(.7%)}12%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,.67,.67,1)}50%{transform:translateY(var(--up));animation-timing-function:cubic-bezier(.33,0,.67,.33)}88%{transform:translateY(0)}94%{transform:translateY(.9%)}100%{transform:translateY(0)}}
+@keyframes spin{0%,12%{transform:none}88%,100%{transform:rotate(720deg)}}
+.show .lprop img{animation:fade .5s .2s backwards,spin 1.7s infinite linear}.pcard .lprop img{opacity:0}.pcard.on .lprop img{opacity:1;transition:opacity .5s ease-out}
 /* apparition : une ombre noire, d'où l'image sort en fondu */
 .show .sil{animation:fade .18s}.show .pic{animation:fade .5s .16s ease-out backwards}.show .lbeam{animation:fade .5s .4s backwards,flick 7s infinite}
 .pcard .pic,.pcard .lbeam{opacity:0}.pcard.on .pic{opacity:1;transition:opacity .5s ease-out}.pcard.on .lbeam{opacity:1;transition:opacity .5s .2s}

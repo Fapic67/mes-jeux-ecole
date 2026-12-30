@@ -7,7 +7,7 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 17;
+export const APPV = 18;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
@@ -87,7 +87,7 @@ const still = () => !grab && Math.abs(at - aim) < .002 && Math.abs(vit) < .02;
 function lay() {
   const C = document.querySelectorAll('.pcard'), near = Math.round(aim), ready = !grab && Math.abs(at - aim) < .08; if (!C.length) return; const h = C[0].offsetHeight - 16;
   C.forEach((c, i) => {
-    const t = i - at, k = Math.min(2.4, Math.max(0, -t)), n = Math.max(0, t), y = n * h - k * 10, see = t > -3 && t < 1.7;
+    const t = i - at, k = Math.min(2.4, Math.max(0, -t)), n = Math.max(0, t), y = n * h - k * 10, see = t > -3.2 && t < 3.2; // les voisines sont préparées à l'avance
     if (see) { c.style.transform = `translate3d(${(y * DIAG).toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(1 - k * .012).toFixed(4)})`; c.lastElementChild.style.opacity = Math.min(.72, Math.min(1, n) * .45 + Math.min(1, k) * .42 + Math.max(0, k - 1) * .16).toFixed(3); }
     if (c._see !== see) c.style.visibility = (c._see = see) ? '' : 'hidden';
     const on = i === near && ready; if (c.classList.contains('on') !== on && (on || ready)) { c.classList.toggle('on', on); }
@@ -120,7 +120,7 @@ function lobby() {
     app.innerHTML = `<section class="lobby"><div class="col"><header><button class="ico glass" data-a="leave" aria-label="Retour">${svg('back')}</button>${room.local ? '<h2>L’équipe</h2>' : `<div class="rcode glass">${code}<button class="btn" data-a="share" aria-label="Inviter">${svg('share')}<span>Inviter</span></button></div>`}</header>
     <div class="players"></div><div class="seg"></div><button class="btn main" data-a="start"></button></div>
     <div class="deck">${ids.map(id => `<article class="pcard" data-card="${id}" data-a="see" data-id="${id}">${sheet(id, null, `<button class="btn" data-a="pick" data-id="${id}"></button>`)}<i class="shade"></i></article>`).join('')}</div></section>`;
-    const deck = $('.deck'); hold(deck); grab = null; vit = 0; at = aim; lay();
+    const deck = $('.deck'); deck.querySelectorAll('img').forEach(i => i.decode && i.decode().catch(() => {})); hold(deck); grab = null; vit = 0; at = aim; lay();
   }
   $('.players').innerHTML = Object.entries(room.docs).sort((a, b) => (b[0] === me) - (a[0] === me) || (a[0] < b[0] ? -1 : 1)).map(([u, d]) => { const l = ids.filter(id => P[id] && P[id].u === u); return `<div class="player glass ${room.online(u) ? '' : 'off'}"><h3>${esc(d.name)}</h3><div class="mine">${l.map(id => `<button data-a="see" data-id="${id}" style="--c:${WHO[id].c}">${portrait(id)}<span>${WHO[id].n}</span></button>`).join('')}</div></div>`; }).join('');
   for (const c of document.querySelectorAll('.pcard')) { const id = c.dataset.card, p = P[id], own = p && p.u === me, b = c.querySelector('[data-a=pick]'); c.classList.toggle('own', !!own); c.classList.toggle('oth', !!p && !own); b.disabled = !!p && !own; b.classList.toggle('main', !p); b.textContent = own ? 'Retirer' : p ? 'Pris par ' + (room.docs[p.u]?.name || '…') : 'Sélectionner'; }
