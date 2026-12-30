@@ -16,3 +16,4 @@ Joueurs à gauche (leurs personnages sous leur nom ; toucher un personnage affic
 
 ## Son
 Sons générés mais **préparés à l'avance** (`audio.js`, OfflineAudioContext, écho compris) puis relus : l'ancien écho calculé en direct grésillait sur téléphone (signalé par l'utilisateur). Rien sous 90 Hz, attaques et fins à zéro, limiteur en sortie.
+- Écran-titre : `title()` dans `ui.js`, deux images superposées (`art/titre-nuit`, `art/titre-lampe`), puis Start mène à `home()` (prénom, partie).

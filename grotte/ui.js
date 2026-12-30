@@ -7,7 +7,7 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 25;
+export const APPV = 26;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
@@ -43,10 +43,16 @@ const tileCard = (t, r = 0, px = 132, cls = '', at = '') => `<div class="tile ${
 const demo = type => ({ n: 200 + Object.keys(TILE).indexOf(type), type, sh: DEMO[type], base: BASE[DEMO[type]], dice: type === 'cave' ? [3, 4] : null });
 
 /* ---- accueil ---- */
+const logo = () => { const [a, b] = NAME.split(' '); return `<h1 aria-label="${NAME}">${a}<b>${[...b].map(l => `<i>${l}</i>`).join('')}</b></h1>`; };
+/* écran-titre : deux images superposées, lampe éteinte et lampe allumée ; la lampe meurt avec la dernière lettre */
+function title() {
+  scr = 'title'; document.body.className = 'inmenu'; tgs.innerHTML = '';
+  app.innerHTML = `<section class="home title"><div class="tbg"><img src="art/titre-nuit.webp" alt=""><img class="on" src="art/titre-lampe.webp" alt=""></div><div>${logo()}<button class="btn go" data-a="enter">Start</button></div></section>`;
+}
 function home() {
   scr = 'home'; document.body.className = 'inmenu'; tgs.innerHTML = ''; S.insets(0, 0); S.wander(true); showcase();
-  const last = localStorage.gr_room, [a, b] = NAME.split(' ');
-  app.innerHTML = `<section class="home"><div><h1 aria-label="${NAME}">${a}<b>${[...b].map((l, i) => `<i style="--i:${i}">${l}</i>`).join('')}</b></h1><p class="tag">Quelque part sous la roche, une sortie. Trouvez-la avant que les lampes s’éteignent.</p></div>
+  const last = localStorage.gr_room;
+  app.innerHTML = `<section class="home"><div>${logo()}<p class="tag">Quelque part sous la roche, une sortie. Trouvez-la avant que les lampes s’éteignent.</p></div>
   <div class="card glass lens"><label class="field">${svg('user')}<input id="nm" maxlength="14" placeholder="Ton prénom" value="${esc(me)}" autocomplete="off"></label>
   ${last ? `<button class="btn main" data-a="resume">Reprendre la partie</button><button class="btn" data-a="create">Créer une partie</button>` : `<button class="btn main" data-a="create">Créer une partie</button>`}
   <label class="field code"><input id="cd" maxlength="7" placeholder="Code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="join">Rejoindre</button></label>
@@ -246,6 +252,7 @@ function book() {
 
 /* ---- commandes ---- */
 const DO = {
+  enter() { const t = $('.title'); if (!t || t.classList.contains('bye')) return; A.sfx.tap(); t.classList.add('bye'); setTimeout(home, 420); },
   close, full: landscape, snd(b) { A.toggle(); b.innerHTML = svg(A.on ? 'sound' : 'mute'); }, snd2() { A.toggle(); DO.menu(); },
   create() { if (named()) enter(N.newCode(), { host: true }); }, join() { const c = N.cleanCode($('#cd').value); if (c.length !== 6) return toast('Le code a six caractères'); if (named()) enter(c); },
   solo() { me = $('#nm').value.trim() || me; enter('LOCAL', { host: true }); }, resume() { me = $('#nm').value.trim() || me; enter(localStorage.gr_room, { resume: true }); },
@@ -285,13 +292,13 @@ addEventListener('deviceorientation', e => {
   tilt(d[0] / .42, d[1] / .42);   // environ 24 degrés pour la course utile
 });
 /* bouton retour de l'appli Android : vrai = le jeu s'en est occupé */
-window.grBack = () => { if (over.classList.contains('on')) { if (!over.dataset.lock) close(); return true; } if (scr === 'home') return false; scr === 'lobby' ? DO.leave() : DO.menu(); return true; };
+window.grBack = () => { if (over.classList.contains('on')) { if (!over.dataset.lock) close(); return true; } if (scr === 'title') return false; if (scr === 'home') { title(); return true; } scr === 'lobby' ? DO.leave() : DO.menu(); return true; };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !over.dataset.lock) close(); if (e.key === 'Enter' && e.target.id === 'cd') DO.join(); });
 addEventListener('resize', () => { if (scr === 'game') { S.insets(70, Math.min(276, innerWidth * .34)); hud(); } else lenses(); });
 function tapTile(x, y) { if (scr !== 'game' || !V || over.classList.contains('on')) return; const t = V.tiles[x + ',' + y]; if (t) info(t); }
 
 S.init($('#gl'), { frame, tap: tapTile });
-home(); ART.load().then(() => { if (Object.keys(ART.img).length && scr === 'home') home(); }); document.fonts.ready.then(lenses);
+title(); ART.load().then(() => { if (Object.keys(ART.img).length && scr === 'home') home(); }); document.fonts.ready.then(lenses);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 fetch('version.json', { cache: 'no-store' }).then(r => r.json()).then(j => { if (j.v > APPV && Date.now() - (localStorage.gr_upd | 0) * 1000 > 3e5) { localStorage.gr_upd = Date.now() / 1000 | 0; navigator.serviceWorker?.getRegistration().then(r => r && r.update()).finally(() => setTimeout(() => location.reload(), 1200)); } }).catch(() => {});
 window.__t = { get G() { return G; }, legal: () => legal(G), get busy() { return playing; }, act, S, get room() { return room; } };

@@ -360,3 +360,24 @@ STYLE: hand-painted look inspired by the animated series Arcane. Visible, confid
 
 BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), also visible between the limbs. No rock, no floor, no shadow, no mist, no gradient. No magenta or pink on the skin or in the mouth: keep the inside of the mouth dark grey. No text, no logo.
 ```
+
+## Écran-titre (`titre-lampe.webp`, puis `titre-nuit.webp`)
+
+Fond provisoire monté à partir du décor du géologue. Joindre la maquette choisie, puis le décor du géologue. Une fois l'image 1 réussie, demander l'image 2 dans la même conversation : les deux sont superposées, la lampe s'éteint avec les lettres du titre.
+```
+Two images are attached. Image 1 is the COMPOSITION to follow: same framing, same position and size of the caver, same direction of the light. Image 2 is the STYLE REFERENCE: same hand-painted cave, same brush strokes.
+
+Very wide horizontal image, 21:9. Title screen of a dark survival game, no text at all.
+
+SCENE: a vast oppressive cave. A lone caver stands on the right side of the centre, fully backlit: a pure black silhouette with a helmet, seen against cold blue mist glowing deep in the tunnel, thin pale blue rim light on the shoulders. The face cannot be seen. The headlamp throws a narrow warm amber beam down to the left, through dust, onto large broken rocks in the foreground at the lower left: sharp wet stone, cracks and claw marks revealed by the light. Huge black out-of-focus rock in the foreground on the right. Stalactites like teeth at the top.
+
+MOOD: silence, danger, the feeling of being watched. Two or three thin shapes in the far mist could be rocks, or something standing still.
+
+COMPOSITION: the left third stays dark and calm above the lit rocks, room for a title. Nothing important near the edges.
+
+STYLE: hand-painted look inspired by the animated series Arcane, visible confident brush strokes, angular planes, strong cinematic light, teal-blue shadows and warm amber light. A finished 2D digital painting, not a photo, not a 3D render. No text, no logo, no border.
+```
+Image 2 :
+```
+Edit the previous image. Keep absolutely everything identical: framing, caver, rocks, mist, position of every detail. Only one change: the headlamp is now OFF. Remove the beam, the glow on the helmet and all the warm light on the rocks. The foreground rocks are almost black, only touched by the cold blue mist. No text.
+```
