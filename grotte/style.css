@@ -32,7 +32,13 @@ border-radius:24px;box-shadow:0 16px 44px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3
 /* accueil */
 .home{position:fixed;inset:0;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:var(--t) calc(var(--r) + 14px) var(--b) calc(var(--l) + 22px);gap:20px}
 .home h1{font-size:clamp(56px,17.5vh,116px);letter-spacing:-.025em;line-height:.8;color:#f2f8fc;text-shadow:0 0 44px rgba(255,205,120,.35),0 4px 24px #000}
-.home h1 b{display:block;font-weight:600;color:var(--lamp);text-shadow:0 0 34px rgba(255,190,90,.75),0 0 90px rgba(255,170,60,.5);animation:flick 7s infinite}
+.home h1 b{display:block;font-weight:600;color:var(--lamp);text-shadow:0 0 34px rgba(255,190,90,.75),0 0 90px rgba(255,170,60,.5)}
+/* les lettres de « Dark » s'éteignent une à une, puis se rallument */
+.home h1 i{font-style:normal;animation:out0 11s 1.5s infinite}.home h1 i:nth-child(2){animation-name:out1}.home h1 i:nth-child(3){animation-name:out2}.home h1 i:nth-child(4){animation-name:out3}
+@keyframes out3{0%,40%{opacity:1}41%{opacity:.4}42%{opacity:.9}44%,83%{opacity:.1}84%{opacity:.8}85%{opacity:.3}87%,100%{opacity:1}}
+@keyframes out2{0%,48%{opacity:1}49%{opacity:.4}50%{opacity:.9}52%,84%{opacity:.1}85%{opacity:.8}86%{opacity:.3}88%,100%{opacity:1}}
+@keyframes out1{0%,56%{opacity:1}57%{opacity:.4}58%{opacity:.9}60%,85%{opacity:.1}86%{opacity:.8}87%{opacity:.3}89%,100%{opacity:1}}
+@keyframes out0{0%,64%{opacity:1}65%{opacity:.4}66%{opacity:.9}69%,82%{opacity:.1}83%{opacity:.8}84%{opacity:.3}86%,100%{opacity:1}}
 @keyframes flick{0%,91%,94%,97%,100%{opacity:1}92.5%{opacity:.62}95.5%{opacity:.8}}
 .home .tag{margin-top:20px;font-size:17px;color:var(--ink2);max-width:23em;text-shadow:0 1px 8px #000}
 .card{padding:18px;display:grid;gap:11px;max-width:390px;width:100%;justify-self:end}

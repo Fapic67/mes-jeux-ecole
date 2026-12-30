@@ -7,7 +7,7 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 24;
+export const APPV = 25;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
@@ -46,7 +46,7 @@ const demo = type => ({ n: 200 + Object.keys(TILE).indexOf(type), type, sh: DEMO
 function home() {
   scr = 'home'; document.body.className = 'inmenu'; tgs.innerHTML = ''; S.insets(0, 0); S.wander(true); showcase();
   const last = localStorage.gr_room, [a, b] = NAME.split(' ');
-  app.innerHTML = `<section class="home"><div><h1>${a}<b>${b || ''}</b></h1><p class="tag">Quelque part sous la roche, une sortie. Trouvez-la avant que les lampes s’éteignent.</p></div>
+  app.innerHTML = `<section class="home"><div><h1 aria-label="${NAME}">${a}<b>${[...b].map((l, i) => `<i style="--i:${i}">${l}</i>`).join('')}</b></h1><p class="tag">Quelque part sous la roche, une sortie. Trouvez-la avant que les lampes s’éteignent.</p></div>
   <div class="card glass lens"><label class="field">${svg('user')}<input id="nm" maxlength="14" placeholder="Ton prénom" value="${esc(me)}" autocomplete="off"></label>
   ${last ? `<button class="btn main" data-a="resume">Reprendre la partie</button><button class="btn" data-a="create">Créer une partie</button>` : `<button class="btn main" data-a="create">Créer une partie</button>`}
   <label class="field code"><input id="cd" maxlength="7" placeholder="Code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="join">Rejoindre</button></label>

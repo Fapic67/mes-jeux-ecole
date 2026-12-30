@@ -1,6 +1,6 @@
 /* Textes du jeu. NAME = titre provisoire : à changer ici, dans index.html et dans manifest.webmanifest. */
 import { ART } from "./art.js";
-export const NAME = 'Last Lamp';
+export const NAME = 'Until Dark';
 export const WHO = {
   plongeur: { n: 'Plongeur', c: '#e6d34a', ic: 'dive', act: ['Plonger', 2, 'Disparais sous une tuile inondable. À ton prochain tour, ressors sur n’importe quelle autre.'], pas: ['Amphibie', 'Les inondations ne te blessent pas. Tu entres dans l’eau en marchant.'] },
   eclaireur: { n: 'Éclaireuse', f: 1, c: '#b48cf0', ic: 'eye', act: ['Guide', 0, 'Trois fois par partie, défausse la tuile piochée et prends la suivante.'], pas: ['Furtivité', 'Les horreurs ne te voient pas et ne te blessent pas.'] },

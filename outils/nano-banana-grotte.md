@@ -1,4 +1,4 @@
-# Last Lamp (`grotte/`) : consignes pour Nano Banana
+# Until Dark (`grotte/`) : consignes pour Nano Banana
 
 Étape 1 : coller les 4 prompts de style, **chacun dans une nouvelle conversation**, et comparer les 4 planches.
 Étape 2 : garder la planche préférée, la joindre comme référence aux planches de production.
