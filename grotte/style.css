@@ -123,6 +123,8 @@ border-radius:24px;box-shadow:0 16px 44px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3
 @keyframes toss{0%{transform:translateY(0)}6%{transform:translateY(.7%)}12%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,.67,.67,1)}50%{transform:translateY(var(--up));animation-timing-function:cubic-bezier(.33,0,.67,.33)}88%{transform:translateY(0)}94%{transform:translateY(.9%)}100%{transform:translateY(0)}}
 @keyframes spin{0%,12%{transform:none}88%,100%{transform:rotate(720deg)}}
 .show .lprop img{animation:fade .5s .2s backwards,spin 1.7s infinite linear}.pcard .lprop img{opacity:0}.pcard.on .lprop img{opacity:1;transition:opacity .5s ease-out}
+.live .drop{width:3px;height:5px;margin:-1px -1.5px;border-radius:50% 50% 50% 50%/70% 70% 40% 40%;background:linear-gradient(200deg,#f4fcff,#8fc9e6);opacity:0;animation:drop 3s infinite}
+@keyframes drop{0%{opacity:0;transform:scale(.2)}45%{opacity:.95;transform:scale(1);animation-timing-function:cubic-bezier(.5,0,.9,.6)}66%{opacity:.8;transform:translateY(120px) scale(.9,1.7)}68%,100%{opacity:0;transform:translateY(124px)}}
 /* apparition : une ombre noire, d'où l'image sort en fondu */
 .show .sil{animation:fade .18s}.show .pic{animation:fade .5s .16s ease-out backwards}.show .lbeam{animation:fade .5s .4s backwards,flick 7s infinite}
 .pcard .pic,.pcard .lbeam{opacity:0}.pcard.on .pic{opacity:1;transition:opacity .5s ease-out}.pcard.on .lbeam{opacity:1;transition:opacity .5s .2s}

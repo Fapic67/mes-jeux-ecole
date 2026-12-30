@@ -9,7 +9,7 @@ key = np.median(np.concatenate([im[:20, :20].reshape(-1, 3), im[:20, -20:].resha
 hi = key > 128                                     # canaux forts du fond : R et B (magenta) ou G (vert)
 spill = im[..., hi].min(-1) - im[..., ~hi].max(-1); full = key[hi].min() - key[~hi].max()
 a = 1 - np.clip((spill / full - .08) / .72, 0, 1)
-near = np.asarray(Image.fromarray(((spill / full > .55) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(11))) > 0
+near = np.asarray(Image.fromarray(((spill / full > .33) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(11))) > 0
 a[~near] = 1                                       # loin du fond : on ne touche à rien (vêtements violets, roses…)
 if len(sys.argv) > 4 and sys.argv[4] != '-':                              # halo de lampe à effacer : x0,y0,x1,y1 dans l'image d'origine
     x0, y0, x1, y1 = map(int, sys.argv[4].split(',')); z = a[y0:y1, x0:x1]; z[z < .97] = 0
