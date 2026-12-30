@@ -7,14 +7,14 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 8;
+export const APPV = 9;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
 const pips = (n, cls = '') => n ? `<span class="ap">${`<i class="${cls}"></i>`.repeat(n)}</span>` : '';
 const ids = Object.keys(WHO);
 
-let room = null, code = '', scr = 'home', sel = 'plongeur', G = null, V = null, gid = null, cfg = null, done = [], Q = [], playing = false, mode = null, pl = null, log = [], takeover = false, busyOpen = false;
+let room = null, code = '', scr = 'home', G = null, V = null, gid = null, cfg = null, done = [], Q = [], playing = false, mode = null, pl = null, log = [], takeover = false, busyOpen = false;
 let me = localStorage.gr_name || '';
 
 /* ---- outils d'écran ---- */
@@ -36,8 +36,7 @@ function lenses() { if (LENS) document.querySelectorAll('.lens').forEach(lens); 
 
 /* ---- composants ---- */
 const hearts = (hp, max) => `<div class="hp" role="img" aria-label="${hp} points de vie sur ${max}">${Array.from({ length: max }, (_, i) => svg('heart').replace('<svg', `<svg class="${i < hp ? '' : 'no'}"`)).join('')}</div>`;
-let shown = '';
-function sheet(id, c) { const walk = !!c || shown !== id; shown = c ? '' : id; const w = WHO[id], k = CAVERS[id]; return `<div class="sheet glass" style="--c:${w.c}"><div class="por">${live(id, walk)}<span class="rk">${k.rank}</span></div><div class="inf"><h2>${w.n}</h2>${hearts(c ? c.hp : k.hp, k.hp)}<div class="ab"><i>${svg(w.ic)}</i><div><b>${w.act[0]} ${pips(w.act[1])}</b><p>${w.act[2]}</p></div></div><div class="ab"><i>${svg('shield')}</i><div><b>${w.pas[0]}</b><p>${w.pas[1]}</p></div></div></div></div>`; }
+function sheet(id, c, foot = '') { const w = WHO[id], k = CAVERS[id]; return `<div class="sheet glass" style="--c:${w.c}"><div class="por">${live(id, !!c)}<span class="rk">${k.rank}</span></div><div class="inf"><h2>${w.n}</h2>${hearts(c ? c.hp : k.hp, k.hp)}<div class="ab"><i>${svg(w.ic)}</i><div><b>${w.act[0]} ${pips(w.act[1])}</b><p>${w.act[2]}</p></div></div><div class="ab"><i>${svg('shield')}</i><div><b>${w.pas[0]}</b><p>${w.pas[1]}</p></div></div>${foot}</div></div>`; }
 const DEMO = { start: 'X', exit: 'X', plain: 'T', flood: 'T', gas: 'L', cave: 'T', horror: 'U', squeeze: 'I', ledge: 'I', slide: 'I', rough: 'X' }, BASE = { X: [1, 1, 1, 1], T: [1, 1, 0, 1], I: [1, 0, 1, 0], L: [1, 1, 0, 0], U: [0, 0, 1, 0] };
 const badge = (type, dice) => type === 'plain' || type === 'start' ? '' : `<span class="bdg" style="color:${TINT[TYPE_ICON[type]]}">${svg(TYPE_ICON[type], 2)}${(dice || []).map(die).join('')}</span>`;
 const tileCard = (t, r = 0, px = 132, cls = '', at = '') => `<div class="tile ${cls}" ${at}><img alt="" src="${thumb(t, r, px)}">${badge(t.type, t.dice)}</div>`;
@@ -81,14 +80,23 @@ function changed(r) {
   if (!room && r) room = r; if (r !== room) return; const [, h] = host(); if (!h) return;
   if (h.cfg && h.cfg.gid) { if (h.cfg.gid !== gid) start(h.cfg); else merge(); } else if (scr !== 'lobby' || !over.classList.contains('on')) lobby();
 }
+/* joueurs à gauche, cartes des personnages à faire défiler à droite. L'écran est construit une fois puis mis à jour, pour garder la carte affichée. */
+let eye = null;
 function lobby() {
-  scr = 'lobby'; document.body.className = 'inmenu'; tgs.innerHTML = ''; const [hu, h] = host(), mine = hu === room.uid, P = picks(), n = Object.keys(P).length, p = P[sel], own = p && p.u === room.uid;
-  app.innerHTML = `<section class="lobby"><header><button class="ico glass" data-a="leave" aria-label="Retour">${svg('back')}</button><h2>L’équipe</h2><span class="sp"></span>${room.local ? '' : `<div class="rcode glass">${code}<button class="btn" data-a="share">${svg('share')} Inviter</button></div>`}</header>
-  <div class="col">${sheet(sel)}<button class="btn ${own ? '' : 'main'}" data-a="pick" ${p && !own ? 'disabled' : ''}>${own ? 'Retirer ' : p ? 'Pris par ' + esc(room.docs[p.u]?.name) : 'Jouer '}${p && !own ? '' : WHO[sel].n}</button></div>
-  <div class="col"><div class="pick">${ids.map(id => { const q = P[id], o = q && q.u !== room.uid; return `<button class="pk ${id === sel ? 'sel' : ''} ${o ? 'oth' : ''}" data-a="sel" data-id="${id}">${portrait(id)}${q ? `<em>${room.local ? 'Choisi' : esc(room.docs[q.u]?.name || '')}</em>` : ''}<span>${WHO[id].n}</span></button>`; }).join('')}</div>
-  ${room.local ? '' : `<div class="team">${Object.entries(room.docs).map(([u, d]) => `<span class="${room.online(u) ? '' : 'off'}">${esc(d.name)}</span>`).join('')}</div>`}
-  <div class="seg" ${mine ? '' : 'inert'}>${Object.entries(DIFF).map(([k, v]) => `<button data-a="diff" data-id="${k}" class="${h.diff === k ? 'on' : ''}">${v}</button>`).join('')}</div>
-  <button class="btn main" data-a="start" ${mine && n >= 4 && n <= 6 ? '' : 'disabled'}>${n < 4 ? `Encore ${4 - n} spéléo${n < 3 ? 's' : ''}` : n > 6 ? 'Six spéléos au plus' : mine ? `Descendre à ${n}` : 'En attente de ' + esc(h.name)}</button></div></section>`;
+  const fresh = scr !== 'lobby' || !document.querySelector('.deck'); scr = 'lobby'; document.body.className = 'inmenu'; tgs.innerHTML = '';
+  const [hu, h] = host(), mine = hu === room.uid, P = picks(), n = Object.keys(P).length, me = room.uid;
+  if (fresh) {
+    app.innerHTML = `<section class="lobby"><div class="col"><header><button class="ico glass" data-a="leave" aria-label="Retour">${svg('back')}</button>${room.local ? '<h2>L’équipe</h2>' : `<div class="rcode glass">${code}<button class="btn" data-a="share" aria-label="Inviter">${svg('share')}<span>Inviter</span></button></div>`}</header>
+    <div class="players"></div><div class="seg"></div><button class="btn main" data-a="start"></button></div>
+    <div class="deck">${ids.map(id => `<article class="pcard" data-card="${id}">${sheet(id, null, `<button class="btn" data-a="pick" data-id="${id}"></button>`)}</article>`).join('')}</div></section>`;
+    if (eye) eye.disconnect(); const deck = $('.deck');
+    eye = new IntersectionObserver(L => L.forEach(e => { e.target.classList.toggle('on', e.isIntersecting); const l = e.target.querySelector('.live'); l && l.classList.toggle('walk', e.isIntersecting); }), { root: deck, threshold: .55 });
+    deck.querySelectorAll('.pcard').forEach(c => eye.observe(c));
+  }
+  $('.players').innerHTML = Object.entries(room.docs).sort((a, b) => (b[0] === me) - (a[0] === me) || (a[0] < b[0] ? -1 : 1)).map(([u, d]) => { const l = ids.filter(id => P[id] && P[id].u === u); return `<div class="player glass ${room.online(u) ? '' : 'off'}"><h3>${esc(d.name)}</h3><div class="mine">${l.map(id => `<button data-a="see" data-id="${id}" style="--c:${WHO[id].c}">${portrait(id)}<span>${WHO[id].n}</span></button>`).join('')}</div></div>`; }).join('');
+  for (const c of document.querySelectorAll('.pcard')) { const id = c.dataset.card, p = P[id], own = p && p.u === me, b = c.querySelector('[data-a=pick]'); c.classList.toggle('own', !!own); c.classList.toggle('oth', !!p && !own); b.disabled = !!p && !own; b.classList.toggle('main', !p); b.textContent = own ? 'Retirer' : p ? 'Pris par ' + (room.docs[p.u]?.name || '…') : 'Sélectionner'; }
+  const seg = $('.seg'); seg.inert = !mine; seg.innerHTML = Object.entries(DIFF).map(([k, v]) => `<button data-a="diff" data-id="${k}" class="${h.diff === k ? 'on' : ''}">${v}</button>`).join('');
+  const go = $('[data-a=start]'); go.disabled = !(mine && n >= 4 && n <= 6); go.textContent = n < 4 ? `Encore ${4 - n} spéléo${n < 3 ? 's' : ''}` : n > 6 ? 'Six spéléos au plus' : mine ? `Descendre à ${n}` : 'En attente de ' + h.name;
 }
 function launch() {
   const P = picks(), list = Object.keys(P); for (let i = list.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[list[i], list[j]] = [list[j], list[i]]; }
@@ -214,8 +222,8 @@ const DO = {
   solo() { me = $('#nm').value.trim() || me; enter('LOCAL', { host: true }); }, resume() { me = $('#nm').value.trim() || me; enter(localStorage.gr_room, { resume: true }); },
   book, tab(b) { tab = b.dataset.id; book(); }, leave() { leave(true); }, quit() { leave(true); }, pause() { leave(false); },
   async share() { const url = location.origin + location.pathname + '?p=' + code; try { await navigator.share({ title: NAME, text: `Rejoins l’expédition : ${code}`, url }); } catch { try { await navigator.clipboard.writeText(url); toast('Lien copié'); } catch { toast(url); } } },
-  sel(b) { sel = b.dataset.id; A.sfx.tap(); lobby(); },
-  pick() { const P = { ...(room.docs[room.uid].picks || {}) }; P[sel] = P[sel] ? 0 : Date.now(); A.sfx.good(); room.put({ picks: P }); lobby(); },
+  see(b) { document.querySelector(`[data-card=${b.dataset.id}]`).scrollIntoView({ behavior: 'smooth', block: 'center' }); A.sfx.tap(); },
+  pick(b) { const sel = b.dataset.id; const P = { ...(room.docs[room.uid].picks || {}) }; P[sel] = P[sel] ? 0 : Date.now(); A.sfx.good(); room.put({ picks: P }); lobby(); },
   diff(b) { room.put({ diff: b.dataset.id }); lobby(); }, start: launch,
   again() { close(); room.put({ cfg: null, ev: null }); gid = null; G = V = null; S.wander(true); showcase(); lobby(); },
   who(b) { const c = V.cavers[b.dataset.id]; S.focus(c.x, c.y); open(`<div class="modal sheetm">${sheet(c.id, c)}</div>`); }, card() { const [n, i, d] = CARD[V.card.replace(/2$/, '')]; open(`<div class="modal glass tcard"><div style="color:${TINT[i]};font-size:58px">${svg(i, 1.4)}</div><div><h2>${n}</h2><p>${d}</p></div></div>`); },

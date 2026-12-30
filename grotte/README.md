@@ -10,3 +10,6 @@ Jeu coopératif d'exploration de grotte, d'après les règles de Sub Terra. Appl
 - **Choix à nous, absents du livret** : ouvertures des tuiles par type, répartition des 30 cartes Danger, départage des déplacements d'horreurs. Difficulté non calibrée.
 - Mise à jour : augmenter le même N dans `APPV` (`ui.js`), `VERSION` (`sw.js`) et `version.json`.
 - Tests : `node test/engine.test.mjs 200`, `node test/balance.mjs`.
+
+## Écran « L'équipe » (à la demande de l'utilisateur)
+Joueurs à gauche (leurs personnages sous leur nom ; toucher un personnage affiche sa carte), cartes des personnages à droite, à faire défiler de bas en haut. Bouton « Sélectionner » / « Retirer » sur la carte ; grisée avec « Pris par … » pour les autres. L'écran est construit une fois puis mis à jour, pour ne pas perdre la carte affichée quand un autre joueur choisit.
