@@ -275,3 +275,20 @@ STYLE: hand-painted look inspired by the animated series Arcane. Visible, confid
 
 BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), also visible in the gaps between arms, weapons and body. No floor, no shadow, no mist, no gradient. No magenta or pink on the character, no glow around the lamp. No blood, no flag, no insignia, no text, no logo.
 ```
+
+- Médecin : femme, cheveux bruns attachés, lunettes rondes en écaille, tenue de secouriste blanche et rouge, renforts en métal aux tibias et aux coudes, casque à croix rouge avec une lampe de chaque côté (deux halos à prévoir à l'intégration). Joindre une référence de style (image 1) et une référence de visage (image 2, fournie par l'utilisateur, jamais versée au dépôt).
+```
+Two images are attached. Image 1 is the STYLE REFERENCE only: copy its hand-painted brush strokes, light, line and level of finish, not the person. Image 2 is the FACE REFERENCE only: the new character must clearly resemble this woman, translated into the painted style of image 1. Ignore her clothes, the room, the pose and the orange light of image 2.
+
+Vertical 2:3, one single character, FULL BODY from the top of the helmet to the boots, three-quarter front view facing right, nothing cropped, empty margin on all four sides.
+
+CHARACTER: the medic of a cave expedition, an adult woman. Keep from image 2: the face shape, the dark brown eyes, the eyebrows, the nose and mouth, the dark brown hair parted in the middle and tied back low, with a few loose strands, and the round tortoiseshell glasses with thin gold temples. Natural skin tone, calm, focused and kind look.
+
+OUTFIT: white and red rescue suit, practical and worn: white jacket with red shoulders and red bands, white trousers with red side panels, red belt with pouches, fingerless gloves, sturdy boots. Scratched metal guards strapped on both elbows and both shins. White caving helmet with a red cross on the front and TWO lit flashlights, one mounted on each side of the helmet, warm amber light. Red first aid bag worn across the shoulder, a roll of bandage in one hand.
+
+POSE: standing, steady and reassuring, one hand on the first aid bag, the other holding the bandage, both arms slightly away from the body, face clearly visible under the helmet.
+
+STYLE: hand-painted look inspired by the animated series Arcane. Visible, confident brush strokes on skin, cloth and metal; angular planes of colour sculpting the face; expressive, slightly stylised realistic proportions; strong cinematic light with teal-blue shadows and warm amber highlights; thin painted edge lines, no thick black outline; worn, scratched, lived-in equipment, white cloth slightly dirty and never pure flat white. A finished 2D digital painting, not a photo, not a smooth plastic 3D render.
+
+BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), no floor, no shadow, no mist, no gradient. No magenta or pink on the character, no magenta reflection on the white cloth or in the glasses, no glow around the lamps. No text, no logo.
+```
