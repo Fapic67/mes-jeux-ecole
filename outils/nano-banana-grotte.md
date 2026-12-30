@@ -1,0 +1,130 @@
+# Last Lamp (`grotte/`) : consignes pour Nano Banana
+
+Étape 1 : coller les 4 prompts de style, **chacun dans une nouvelle conversation**, et comparer les 4 planches.
+Étape 2 : garder la planche préférée, la joindre comme référence aux planches de production.
+
+## Étape 1 : planches de style
+
+Même contenu partout, seule la dernière partie change. Coller le bloc commun, puis UN style.
+
+### Bloc commun
+
+```
+Create one 16:9 landscape STYLE SHEET for a cooperative cave-survival board game app. Flat 2D game art only: no 3D render, no isometric view, no perspective on the tiles. Mood: a gloomy, bluish cavern, cold wet rock, deep black shadows, with small warm amber headlamps as the only warm light. Tense, but not gory.
+
+Neat grid on a plain very dark blue background (#04090f), wide empty gaps, nothing overlapping, nothing touching the edges.
+
+TOP ROW, 5 square cave tiles seen STRICTLY from directly above, like a map (same size, same light, rounded corners):
+1. crossroads: pale walkable stone path opening in the middle of all 4 sides
+2. T junction whose path opens at the top, left and right; solid rock at the bottom
+3. straight tunnel from top to bottom, with a dark blue water pool in the centre
+4. bend from top to right, with toxic green mist
+5. dead end opening at the top, red-stained floor with claw marks
+On every tile the path is much lighter than the rock, and each opening is centred on its side and one third of the side wide.
+
+MIDDLE ROW, the same caver 3 times, full body, three-quarter front view, feet visible: standing calmly / swinging a small pickaxe / lying unconscious on the ground. Yellow helmet with a lit headlamp, blue-grey suit, rope and backpack. Then one cave creature, full body: tall, thin, pale, eyeless, long arms, half hidden in shadow.
+
+BOTTOM ROW, 3 head-and-shoulders portraits: a diver with a mask on the forehead, a medic with a white cross on the helmet, an engineer holding a stick of dynamite.
+
+No text, no letters, no numbers, no logo, no icons, no frames around the characters. Original designs: do not copy any existing game.
+
+STYLE:
+```
+
+### Style A, gravure à l'encre
+```
+hand-inked engraving: fine cross-hatching, thick confident black outlines, almost monochrome slate blue, flat amber only where lamplight falls. Like an old expedition journal.
+```
+
+### Style B, gouache sombre
+```
+moody gouache painting: visible matte brush strokes, simplified shapes, soft edges, layered teal and indigo, warm amber rim light on the figures. Like a premium illustrated board game.
+```
+
+### Style C, bande dessinée en aplats
+```
+modern graphic novel: bold black shadow shapes, two or three flat colours per surface, crisp silhouettes, very high contrast, no gradients. Readable at thumbnail size.
+```
+
+### Style D, papier découpé
+```
+layered cut-paper art: stacked sheets of dark blue paper, clean cut edges, small soft shadows between layers, subtle paper grain, the lamplight as a glowing amber paper layer.
+```
+
+## Étape 2 : planches de production
+
+Joindre la planche de style choisie. Début commun de chaque prompt :
+
+```
+Use the attached image as the exact style reference: same line, same palette, same light. Flat 2D only, no text, no numbers, no frames. Solid plain white background, wide empty gaps, nothing touching or overlapping. Original designs.
+```
+
+### T1, formes de tuiles
+```
+5 square cave tiles in one row, seen strictly from directly above, identical size, square corners, the art filling each square to its edges. Each path opening is centred on its side and is exactly 40% of the side wide, so that tiles join when placed side by side. Neutral blue-grey rock with nothing special on it. Openings: 1) all four sides 2) top, left and right 3) top and bottom 4) top and right 5) top only.
+```
+Refaire T1 en ajoutant une seule de ces phrases par danger (les icônes restent dessinées par l'appli, ne pas en demander) :
+
+| Tuile | Phrase à ajouter |
+|---|---|
+| flood | `The path floor holds a shallow dark blue pool in the centre.` |
+| gas | `Thin green vapour leaks from cracks in the path.` |
+| cave | `The path is dry brown stone with long cracks and loose rubble.` |
+| horror | `The path is stained dark red, with claw marks and old bones.` |
+| rough | `The path is covered with sharp violet-grey rocks.` |
+| squeeze | `The path narrows to a very thin crack in the middle.` |
+| ledge | `A black chasm cuts straight across the path.` |
+| slide | `The path is a smooth wet slope going down towards the top.` |
+| exit | `Bright daylight falls from above on the path.` |
+
+### P1 et P2, personnages (une image par personnage, 3 poses)
+```
+One caver, full body, three poses in one row, same height, feet visible, no ground shadow: standing calmly / doing the action / lying unconscious on their side. Character: …
+```
+- plongeur : `diver, yellow helmet, mask and air hose; action: diving down`
+- éclaireur : `scout, violet helmet, light and quick; action: running`
+- géologue : `geologist, sand-coloured helmet, round glasses; action: examining a rock with a hammer`
+- ingénieur : `engineer, blue helmet, dynamite on the belt; action: lighting a fuse`
+- grimpeur : `climber, pink helmet, coiled rope; action: throwing a rope`
+- médecin : `medic, white helmet with a cross; action: opening a first aid kit`
+- garde du corps : `bodyguard, red helmet, broad shoulders; action: pushing back with both arms`
+- leader : `team leader, green helmet, walkie-talkie; action: pointing forward`
+
+### P3, portraits
+```
+Square head-and-shoulders portrait of the same character, facing three-quarters, helmet lamp lit, dark blue cave background filling the whole square.
+```
+
+### H1, l'horreur
+```
+One cave creature, full body, tall, thin, pale, eyeless, long arms, crouching forward, feet visible, no ground shadow.
+```
+
+## Noms dans l'appli
+
+`grotte/art/<clé>.webp` + une ligne dans `grotte/art/art.json` (`{"v":2,"files":{"pawn-medecin":"pawn-medecin.webp"}}`).
+Clés : `tile-<type>-<X|T|I|L|U>` (types : plain, start, flood, gas, cave, horror, squeeze, ledge, slide, rough, exit), `portrait-<id>`, `pawn-<id>`, `pawn-<id>-act`, `pawn-<id>-down`, `pawn-horror`. Une clé absente garde le dessin provisoire.
+
+## Personnage en 2 images : plan italien, puis portrait
+
+Image 1, dans une nouvelle conversation :
+
+```
+Vertical 3:4 character illustration for a cave-survival board game. Italian shot: framed from mid-calf to just above the helmet, the feet are out of frame. One single character, three-quarter front view, standing, looking slightly off camera.
+
+CHARACTER: a cave diver, about 35, lean and calm. Scratched yellow helmet with a lit headlamp, diving mask pushed up on the forehead, dark blue-grey wetsuit with worn yellow bands, breathing hose over one shoulder, small air tank on the back, one hand resting on a coiled rope at the belt.
+
+SETTING: gloomy bluish cavern, wet rock, deep black shadows, thin mist, kept simple and darker than the character. Light: cold blue from behind outlining the silhouette, warm amber from the headlamp.
+
+STYLE: flat 2D illustration, moody gouache with visible matte brush strokes, simplified shapes, crisp readable silhouette. Not a 3D render, not a photo.
+
+No text, no letters, no numbers, no logo, no frame. Original character design.
+```
+
+Image 2, dans la même conversation (ou en joignant l'image 1) :
+
+```
+Now a square 1:1 portrait of exactly the same character: same face, same helmet, same mask, same outfit, same colours, same painting style. Framed head and shoulders, face large and centred, three-quarter view, eyes visible, helmet fully inside the image. Same bluish cavern, blurred and very dark, filling the whole square. Warm headlamp light on the face, cold blue rim light behind. No text, no numbers, no logo, no frame.
+```
+
+Pour une autre classe, ne remplacer que le paragraphe CHARACTER.
