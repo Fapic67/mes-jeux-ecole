@@ -417,7 +417,7 @@ body.rw-shop #purse{display:none!important}
     <button class="tile geo" data-go="geo"><span class="ic icimg" data-e="🌍"><img src="icons/menu/geo.webp" alt="" draggable="false"></span><span>Géographie<small>Drapeaux, pays, continents, océans</small></span></button>
     <button class="tile gm" data-go="geom"><span class="ic icimg" data-e="📐"><img src="icons/menu/geom.webp" alt="" draggable="false"></span><span>Géométrie<small>Les formes, le puzzle</small></span></button>
     <button class="tile bio" data-go="bio"><span class="ic icimg" data-e="🌱"><img src="icons/menu/bio.webp" alt="" draggable="false"></span><span>Sciences<small>Les parties du corps</small></span></button>
-    <button class="tile mu" data-go="musique"><span class="ic icimg" data-e="🎵"><img src="icons/menu/musique.webp" alt="" draggable="false"></span><span>Musique<small>Trouve la note</small></span></button>
+    <button class="tile mu" data-go="musique"><span class="ic icimg" data-e="🎵"><img src="icons/menu/musique.webp" alt="" draggable="false"></span><span>Musique<small>Apprends à lire les notes</small></span></button>
     <button class="tile jx" data-go="jeux"><span class="ic icimg" data-e="🎲"><img src="icons/menu/jeux.webp" alt="" draggable="false"></span><span>Jeux<small>Morpion, jeux de la boutique 🛍️</small></span></button>
   </div>
 </section>
@@ -505,6 +505,10 @@ body.rw-shop #purse{display:none!important}
 <section class="view" id="v-musique">
   <div class="top"><button class="btn icon-btn" data-back="1" aria-label="Retour"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8.5 12l7 7.5"/></svg></button><h2 class="ttl">🎵 Musique</h2><span class="purse" style="flex:none"><span class="st">⭐ <span class="nst">0</span></span></span></div>
   <div class="mid">
+    <button class="game" data-play="apprends"><span class="ic" data-e="🎓">🎓</span><span>Apprends les notes<small>Une note après l'autre, étape par étape</small></span></button>
+    <button class="game" data-play="oreille"><span class="ic" data-e="👂">👂</span><span>Aigu ou grave ?<small>Écoute deux notes : ça monte ou ça descend ?</small></span></button>
+    <button class="game" data-play="placer"><span class="ic" data-e="✏️">✏️</span><span>Place la note<small>Pose la note à la bonne place sur la portée</small></span></button>
+    <button class="game" data-play="vitesse"><span class="ic" data-e="🏃">🏃</span><span>La course des notes<small>Trouve la note avant qu'elle arrive à la clé !</small></span></button>
     <button class="game" data-play="note"><span class="ic icimg" data-e="🎼"><img src="icons/menu/note.webp" alt="" draggable="false"></span><span>Trouve la note<small>Lis les notes et découvre le morceau</small></span></button>
   </div>
 </section>
@@ -873,6 +877,10 @@ var GAMES={
  chenille:{t:"La chenille des couleurs",app:"chenille",subj:"logique",eco:"chenille"},
  boucles:{t:"Le robot qui répète",app:"robot",start:2,subj:"logique",eco:"boucles"},
  reparateur:{t:"Le robot réparateur",app:"robot",start:3,subj:"logique",eco:"reparateur"},
+ apprends:{t:"Apprends les notes",app:"notes",start:1,subj:"musique",eco:"apprends"},
+ oreille:{t:"Aigu ou grave ?",app:"notes",start:2,subj:"musique",eco:"oreille"},
+ placer:{t:"Place la note",app:"notes",start:4,subj:"musique",eco:"placer"},
+ vitesse:{t:"La course des notes",app:"notes",start:3,subj:"musique",eco:"vitesse"},
  note:{t:"Trouve la note",app:"musique",subj:"musique",eco:"note"},
  heure:{t:"Quelle heure est-il ?",app:"heure",subj:"maths",eco:"heure"},
  bombe:{t:"Désamorce la bombe",app:"bombe",subj:"maths",eco:"bombe"},
@@ -996,7 +1004,7 @@ function money(v,p){p=p||prof();v=r2(v);return v.toLocaleString("fr-FR",v%1?{min
    Les jeux envoient {type:"answer", game, ok, diff, q} à chaque réponse.
    Points = P(jeu) × difficulté × palier de série (×1, ×2 dès 5, ×3 dès 10) × qualité ; 10 points = 1 ⭐.
    Barème : objectif (min/jour) × 7 jours ≈ autant d'étoiles = maximum €/semaine ; le surplus est reporté. */
-var ECON={P:{puzzle:2,plaudern:2,jours:1.1,femplu:1.1,corps:.7,formes:.5,position:.6,calcul:.7,telephone:.9,dde:.5,fdw:.5,quique:1.1,phrase:1.1,note:.5,code:7,robot:5,boucles:6,reparateur:4,chenille:.8,memory:1,courses:2.5,conj:.8,sdw:1.1,drapeau:.5,pays:.6,continent:.6,oceans:.6,heure:.8,bombe:.8,problemes:2},PTS:10};
+var ECON={P:{apprends:.6,oreille:.5,placer:.7,vitesse:.6,puzzle:2,plaudern:2,jours:1.1,femplu:1.1,corps:.7,formes:.5,position:.6,calcul:.7,telephone:.9,dde:.5,fdw:.5,quique:1.1,phrase:1.1,note:.5,code:7,robot:5,boucles:6,reparateur:4,chenille:.8,memory:1,courses:2.5,conj:.8,sdw:1.1,drapeau:.5,pays:.6,continent:.6,oceans:.6,heure:.8,bombe:.8,problemes:2},PTS:10};
 // bonus par exercice : multiplicateur saisi en chiffre (vide ou 1 = pas de bonus), p.bonus = {jeu: ×} ; ancien format bonusG/bonusX repris
 // bonus global par exercice (à la demande de l'utilisateur : plus par profil), réglé dans ⚖️ Gains ; clé bonus_cfg = {jeu: ×} synchronisée
 var BONRAW=null,BONC={};function bonusCfg(){var r=localStorage.getItem("bonus_cfg")||"{}";if(r!==BONRAW){BONRAW=r;try{BONC=JSON.parse(r)||{}}catch(e){BONC={}}}return BONC}
@@ -1095,7 +1103,7 @@ function recordStat(m){if(!GAMES[cur])return;var p=prof(),G=stG(p.id,cur),D=stDa
   var ks=Object.keys(G.it);if(ks.length>400){ks.sort(function(a,b){return G.it[a][2]<G.it[b][2]?-1:1});ks.slice(0,ks.length-400).forEach(function(x){delete G.it[x]})}}
  stSave(p.id)}
 var RS={pid:null,per:7};
-var RDESC={puzzle:"puzzles réussis sans erreur",quique:"phrases justes du premier coup",phrase:"mots bien écrits du premier coup",calcul:"opérations justes du premier coup",addition:"additions justes du premier coup",soustraction:"soustractions justes du premier coup",complement:"compléments justes du premier coup",telephone:"nombres composés justes du premier coup",article:"articles justes du premier coup",mot:"mots trouvés du premier coup",code:"codes trouvés en 5 essais ou moins",robot:"programmes réussis (chaque essai raté compte)",boucles:"programmes réussis (chaque essai raté compte)",reparateur:"programmes réparés (chaque essai raté compte)",chenille:"perles trouvées du premier coup",conj:"verbes bien écrits du premier coup",schreib:"mots bien écrits du premier coup (avec l'article)",drapeau:"drapeaux trouvés du premier coup",heure:"heures lues ou réglées du premier coup",bombe:"nombres trouvés du premier coup",problemes:"problèmes résolus du premier coup",pays:"pays trouvés sur la carte du premier coup",continent:"continents trouvés sur la carte du premier coup",oceans:"océans trouvés sur la carte du premier coup",lerne:"mots reconnus du premier coup (image → mot)",plaudern:"réponses bien construites du premier coup",jours:"mots bien écrits du premier coup",femplu:"mots bien écrits du premier coup",corps:"parties du corps trouvées du premier coup",formes:"formes trouvées du premier coup",position:"positions trouvées du premier coup",nombre:"nombres bien dits du premier coup (un nombre mal compris par le micro ne compte pas)",memory:"paires trouvées sans erreur de mémoire (une erreur = la carte jumelle avait déjà été vue)",courses:"listes retenues en entier",note:"notes reconnues du premier coup"};
+var RDESC={apprends:"notes reconnues du premier coup",oreille:"sons reconnus du premier coup",placer:"notes bien placées du premier coup",vitesse:"notes trouvées à temps du premier coup",puzzle:"puzzles réussis sans erreur",quique:"phrases justes du premier coup",phrase:"mots bien écrits du premier coup",calcul:"opérations justes du premier coup",addition:"additions justes du premier coup",soustraction:"soustractions justes du premier coup",complement:"compléments justes du premier coup",telephone:"nombres composés justes du premier coup",article:"articles justes du premier coup",mot:"mots trouvés du premier coup",code:"codes trouvés en 5 essais ou moins",robot:"programmes réussis (chaque essai raté compte)",boucles:"programmes réussis (chaque essai raté compte)",reparateur:"programmes réparés (chaque essai raté compte)",chenille:"perles trouvées du premier coup",conj:"verbes bien écrits du premier coup",schreib:"mots bien écrits du premier coup (avec l'article)",drapeau:"drapeaux trouvés du premier coup",heure:"heures lues ou réglées du premier coup",bombe:"nombres trouvés du premier coup",problemes:"problèmes résolus du premier coup",pays:"pays trouvés sur la carte du premier coup",continent:"continents trouvés sur la carte du premier coup",oceans:"océans trouvés sur la carte du premier coup",lerne:"mots reconnus du premier coup (image → mot)",plaudern:"réponses bien construites du premier coup",jours:"mots bien écrits du premier coup",femplu:"mots bien écrits du premier coup",corps:"parties du corps trouvées du premier coup",formes:"formes trouvées du premier coup",position:"positions trouvées du premier coup",nombre:"nombres bien dits du premier coup (un nombre mal compris par le micro ne compte pas)",memory:"paires trouvées sans erreur de mémoire (une erreur = la carte jumelle avait déjà été vue)",courses:"listes retenues en entier",note:"notes reconnues du premier coup"};
 function rKind(g,k){if(g==="calcul"||g==="addition"||g==="soustraction"||g==="complement")return{add:"Additions",sub:"Soustractions",comp:"Compléments"}[k]||k;if(g==="telephone")return k+" à "+(+k+9);if(g==="mot")return"Leçon "+String(k).slice(1);return k}
 function rCls(o,t){if(!t)return"";var x=o/t;return x>=.9?"g":x>=.75?"g":x>=.6?"y":"r"}
 function rVerdict(o,t){if(t<10)return'<span class="rs-v n">Peu de réponses</span>';var x=o/t;
@@ -1300,7 +1308,7 @@ function isPlay(k,p){p=p||prof();ensureEcon(p);return !!(!p.admin&&p.play.on&&p.
 var PUNIT={min:"min",ok:"réussites",games:"parties"};
 // Une « partie » de parcours a à peu près la même durée partout (3 à 5 min) : [nombre, ce qu'on compte, libellé]
 // "q" = questions (chaque réponse, juste ou non), "round" = fins de manche envoyées par le jeu (roundEnd)
-var PART={puzzle:[3,"q","puzzles"],calcul:[20,"q","opérations"],addition:[20,"q","additions"],soustraction:[20,"q","soustractions"],complement:[20,"q","compléments"],telephone:[10,"q","nombres"],article:[20,"q","mots"],mot:[20,"q","mots"],schreib:[10,"q","mots"],lerne:[12,"q","mots"],jours:[10,"q","questions"],femplu:[10,"q","mots"],corps:[10,"q","parties du corps"],formes:[10,"q","formes"],position:[10,"q","questions"],plaudern:[1,"round","conversation"],
+var PART={apprends:[10,"q","notes"],oreille:[10,"q","sons"],placer:[10,"q","notes"],vitesse:[20,"q","notes"],puzzle:[3,"q","puzzles"],calcul:[20,"q","opérations"],addition:[20,"q","additions"],soustraction:[20,"q","soustractions"],complement:[20,"q","compléments"],telephone:[10,"q","nombres"],article:[20,"q","mots"],mot:[20,"q","mots"],schreib:[10,"q","mots"],lerne:[12,"q","mots"],jours:[10,"q","questions"],femplu:[10,"q","mots"],corps:[10,"q","parties du corps"],formes:[10,"q","formes"],position:[10,"q","questions"],plaudern:[1,"round","conversation"],
  quique:[15,"q","phrases"],phrase:[15,"q","phrases"],conj:[12,"q","verbes"],note:[20,"q","notes"],drapeau:[10,"q","drapeaux"],heure:[10,"q","heures"],bombe:[10,"q","nombres"],problemes:[5,"q","problèmes"],pays:[5,"q","pays"],continent:[7,"q","continents"],oceans:[5,"q","océans"],chenille:[15,"q","perles"],courses:[3,"q","listes"],
  code:[1,"round","code"],robot:[3,"round","niveaux"],boucles:[3,"round","niveaux"],reparateur:[3,"round","niveaux"],memory:[1,"round","partie"],
  morpion:[3,"round","manches"],bulles:[1,"round","partie"],glissant:[3,"round","niveaux"],allumettes:[2,"round","manches"],pizzeria:[3,"round","commandes"],
@@ -1312,7 +1320,7 @@ var PALT={telephone:[1,"round","numéro"]};
 function partOfSt(st){return st.s==="r"&&PALT[st.g]?PALT[st.g]:partOf(st.g)}
 // tailles de partie proposées quand 5 / 10 / 20 ne collent pas au jeu : Lerne = séries de 6 mots + quiz ; conjugaison = 6 personnes par verbe ;
 // pays / continents / océans = tous une fois (5, 7, 5) ; drapeaux : 16 au niveau Facile ; courses : une liste ≈ 1 min
-var PSIZES={lerne:[6,12],conj:[6,12],pays:[5],continent:[7],oceans:[5],drapeau:[5,10],courses:[1,3,5],problemes:[3,5,10],puzzle:[1,3,5]};
+var PSIZES={apprends:[5,10],lerne:[6,12],conj:[6,12],pays:[5],continent:[7],oceans:[5],drapeau:[5,10],courses:[1,3,5],problemes:[3,5,10],puzzle:[1,3,5]};
 function sOk(st){var Z=PSIZES[st.g]||[5,10,20];return st.s&&st.s!=="r"&&Z.indexOf(+st.s)>=0}
 function partSize(st){var P=partOfSt(st);return P[1]==="q"&&sOk(st)?+st.s:P[0]}
 function partTxt(g,n,P){P=P||partOf(g);n=n||P[0];return n>1?n+" "+P[2]:P[2]==="partie"?"":"1 "+P[2]}
@@ -1343,6 +1351,8 @@ var LVLS=[
  {id:"heure",o:FDM},{id:"bombe",o:[[1,"10 à 39"],[2,"40 à 69"],[3,"70 à 99"]]},{id:"problemes",o:FDM.concat([[4,"Très difficile"]])},
  {id:"jours",o:FDM},{id:"femplu",o:FDM},{id:"formes",o:FDM},{id:"puzzle",o:FDM},{id:"position",o:FDM},{id:"corps",o:FDM},{id:"drapeau",o:FDM},
  {id:"code",o:FDM,set:function(pid,v){ls("code_lvl",String(v))}},
+ {id:"apprends",prog:1,o:[[1,"Étape 1"],[2,"Étape 2"],[3,"Étape 3"],[4,"Étape 4"],[5,"Étape 5"],[6,"Étape 6"],[7,"Étape 7"],[8,"Étape 8"],[9,"Étape 9"],[10,"Révision"]]},
+ {id:"oreille",o:FDM},{id:"placer",o:[[1,"Do à sol"],[2,"Do à do aigu"],[3,"Do à sol aigu"]]},{id:"vitesse",o:[[1,"Do à sol"],[2,"Do à do aigu"],[3,"Do à sol aigu"]]},
  {id:"note",o:[["facile","Facile"],["moyen","Moyen"]],set:function(pid,v){ls("mus_niv",v)}},
  {id:"robot",prog:1,o:lvlN(12)},{id:"boucles",prog:1,o:lvlN(12)},{id:"reparateur",prog:1,o:lvlN(12)},
  {id:"chenille",prog:1,o:lvlN(8)},

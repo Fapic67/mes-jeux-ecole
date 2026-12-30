@@ -142,7 +142,12 @@ function show(){missed=false;$("cnt").textContent=(idx+1)+" / "+song.n.length;$(
 $("pills").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||lock||b.disabled)return;var n=song.n[idx];
  if(b.dataset.l===n.l){lock=true;if(!missed)answer(true,n);b.classList.add("ok");play(freq(n),0,.6);msg("Bravo, c'est un "+NAME[n.l]+" !");var my=tk;
   setTimeout(function(){if(my!==tk)return;idx++;lock=false;if(idx<song.n.length){msg("Quelle est cette note ?");show()}else finish()},750)}
- else{errs++;if(!missed)answer(false,n);missed=true;b.classList.add("no");b.disabled=true;buzz();msg("Essaie encore !")}});
+ else{errs++;if(!missed)answer(false,n);missed=true;b.classList.add("no");b.disabled=true;buzz();hint(n)}});
+// aide après une erreur : le repère le plus proche (do, mi, sol, do aigu, fa du haut ; en clé de fa : sol, fa, do) en pâle à côté de la note, pour compter les marches
+function hint(n){var p=pos(n),M=cle==="fa"?[0,6,10]:[-2,0,2,5,8],m=null;M.forEach(function(q){if(q!==p&&(m===null||Math.abs(q-p)<Math.abs(m-p)))m=q});if(m===null)return msg("Essaie encore !");
+ var t=m+CLES[cle].base,r={l:ORDER[t%7],o:Math.floor(t/7)},from=Math.max(0,idx-WIN+1),x=X0+(idx-from)*STEP+10,hx=x+28>W-10?x-28:x+28;
+ var s=$("staff").querySelector("svg");if(s)s.insertAdjacentHTML("beforeend",'<g opacity=".5">'+noteSvg(r,hx,"var(--mu)",NAME[r.l])+"</g>");
+ msg("Voici le "+NAME[r.l]+" : compte les marches !")}
 function finish(){try{if(parent!==window)parent.postMessage({type:"roundEnd"},"*")}catch(e){}$("prog").style.width="100%";$("pills").hidden=true;$("end").hidden=false;$("title").textContent="🎶 "+song.t;
  msg(errs?"Tu as trouvé toutes les notes !":"Parfait, aucune erreur !");
  si=(si+1)%SONGS.length;ls("mus_i",si);ls("mus_order",JSON.stringify(order));

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eefaf9;--fg:#173b3a;--mut:#4f7a78;--card:#fff;--bd:#cdeae7;--mu:#13a8a8;--ok:#22a861;--bad:#e5484d;--ink:#173b3a;--hl:#ffd54a;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#10201f;--fg:#e8fbf9;--mut:#9cc7c3;--card:#1a2e2d;--bd:#2c4a48;--ink:#e8fbf9;--hl:#b38a00}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:"Fredoka",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+#wrap{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#inner{max-width:480px;min-height:100%;margin:0 auto;padding:12px 14px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;gap:14px}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:20px;gap:8px}
+#cnt{color:var(--mut);font-size:18px;white-space:nowrap}
+.bar{height:14px;background:var(--bd);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mu);transition:width .3s}
+.staff{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:6px 4px;position:relative}
+.staff svg{display:block;width:100%;height:auto;touch-action:none}
+#msg{min-height:30px;text-align:center;font-size:22px;font-weight:700}
+#msg .nm{padding:0 8px;border-radius:10px;color:#fff}
+#q{text-align:center;font-size:26px;font-weight:700}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pills.n2{grid-template-columns:repeat(2,1fr)}.pills.n3{grid-template-columns:repeat(3,1fr)}
+.pills button{height:68px;border:4px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);font-size:26px;font-weight:700;box-shadow:0 4px 0 var(--bd)}
+.pills button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd)}
+.pills button.col{border-color:var(--c);color:var(--c);box-shadow:0 4px 0 var(--c)}
+.pills button.ok{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:none}
+.pills button.no{border-color:var(--bad);color:var(--bad);opacity:.45;box-shadow:none;animation:sh .3s;text-decoration:line-through}
+.pills button:disabled{cursor:default}
+.pills.big button{height:96px;border-radius:24px;font-size:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.pills.big button b{font-size:40px}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.btn{min-height:64px;border:0;border-radius:18px;font-size:22px;font-weight:700;color:#fff;background:var(--mu);box-shadow:0 5px 0 #0c7d7d;padding:0 16px}
+.btn.alt{background:var(--card);color:var(--fg);border:3px solid var(--bd);box-shadow:none}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.hb{min-width:56px;height:56px;border:3px solid var(--bd);border-radius:16px;background:var(--card);color:var(--fg);font-size:24px;padding:0 8px;flex:none}
+#end{display:flex;flex-direction:column;gap:12px;text-align:center}
+#end .big{font-size:64px;line-height:1}
+#end .t{font-size:28px;font-weight:700;color:var(--mu)}
+#end .s{font-size:20px;color:var(--mut)}
+#lives{font-size:24px;letter-spacing:2px}
+#combo{font-size:20px;color:#d98a00;font-weight:700;min-width:48px;text-align:right}
+.tag{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--bd);font-size:18px;font-weight:700}
+#intro{display:flex;flex-direction:column;gap:12px;text-align:center}
+#intro .t{font-size:30px;font-weight:700}
+#intro .s{font-size:20px;color:var(--mut);min-height:52px}
+.pop{animation:pop .45s ease-out forwards}
+@keyframes pop{to{transform:scale(2.2);opacity:0}}
+.glow{animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.35}to{opacity:1}}
+.blink{animation:bl .5s ease-in-out 4 alternate}
+@keyframes bl{to{opacity:.15}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="inner">
+<header><span id="ttl"></span><span id="hdr"><span id="lives" hidden></span><span id="combo" hidden></span><span id="cnt"></span><button class="hb" id="rep" hidden aria-label="Réécouter">🔊</button></span></header>
+<div class="bar"><i id="prog"></i></div>
+<div id="intro" hidden>
+  <div class="t" id="it"></div>
+  <div class="staff" id="istaff"></div>
+  <div><span class="tag" id="itag"></span></div>
+  <div class="s" id="is"></div>
+  <div class="row"><button class="btn alt" id="iplay">🔊 Réécouter</button><button class="btn" id="inext">➜</button></div>
+</div>
+<div id="game">
+  <div id="q"></div>
+  <div class="staff" id="staff"></div>
+  <div id="msg"></div>
+  <div class="pills" id="pills"></div>
+</div>
+<div id="end" hidden>
+  <div class="big" id="eb"></div>
+  <div class="t" id="et"></div>
+  <div class="s" id="es"></div>
+  <button class="btn" id="again">↻ Encore</button>
+  <button class="btn alt" id="review" hidden>📖 Revoir les notes</button>
+</div>
+</div></div>
+<script>
+(function(){
+/* Musique : apprendre à lire les notes peu à peu (à la demande de l'utilisateur).
+   START 1 = Apprends les notes (étapes : une ou deux notes nouvelles à la fois, présentation puis exercice, couleurs, aide pour compter les marches)
+   START 2 = Aigu ou grave ? (l'oreille, puis la place des deux notes sur la portée)
+   START 3 = La course des notes (jeu rapide : nommer la note avant qu'elle n'arrive à la clé)
+   START 4 = Place la note (poser la note demandée sur la portée)
+   Clé de sol. pos = place sur la portée : 0 = mi (ligne du bas), 2 = sol (2e ligne), -2 = do (petit trait sous la portée). */
+var $=function(i){return document.getElementById(i)};
+var MODE=["","apprends","oreille","vitesse","placer"][window.START||1]||"apprends";
+var PK=window.PROFILE?"@"+window.PROFILE:"";
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,String(v))}catch(e){return null}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+var LET="CDEFGAB",NAME={C:"do",D:"ré",E:"mi",F:"fa",G:"sol",A:"la",B:"si"},SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+// une couleur par note (sans rouge : le rouge dit l'erreur)
+var COL={C:"#f08c2e",D:"#d9a400",E:"#3bb54a",F:"#16a2c4",G:"#3f6fe0",A:"#8a5cf0",B:"#e05aa8"};
+function L(p){return LET[((p+2)%7+7)%7]}            // pos -2 = do
+function oct(p){return 4+Math.floor((p+2)/7)}
+function nm(p){return NAME[L(p)]}
+function full(p){return nm(p)+(p>=5?" aigu":"")}
+function freq(p){var m=(oct(p)+1)*12+SEMI[L(p)];return 440*Math.pow(2,(m-69)/12)}
+function lvl(def,max){return Math.min(max,Math.max(1,parseInt(ls(MODE+"_lvl"+PK))||def))}
+
+/* son façon piano */
+var ac=null;function ctx(){if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==="suspended")ac.resume();return ac}
+function play(f,t,d){var a=ctx();if(!a)return;var s=a.currentTime+(t||0),g=a.createGain();d=d||.7;g.connect(a.destination);
+ g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.35,s+.01);g.gain.exponentialRampToValueAtTime(.12,s+.25);g.gain.exponentialRampToValueAtTime(.0001,s+Math.max(.4,d));
+ [[1,"triangle",1],[2,"sine",.35],[3,"sine",.12]].forEach(function(h){var o=a.createOscillator(),og=a.createGain();o.type=h[1];o.frequency.value=f*h[0];og.gain.value=h[2];o.connect(og);og.connect(g);o.start(s);o.stop(s+Math.max(.4,d)+.05)})}
+function pp(p,t,d){play(freq(p),t,d)}
+function buzz(){var a=ctx();if(!a)return;var o=a.createOscillator(),g=a.createGain(),s=a.currentTime;o.type="sawtooth";o.frequency.value=140;g.gain.setValueAtTime(.12,s);g.gain.exponentialRampToValueAtTime(.0001,s+.25);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+.3)}
+function fanfare(){[0,4,7,12].forEach(function(s,i){play(523.25*Math.pow(2,s/12),i*.12,.5)})}
+
+/* voix */
+function voiceFor(l){try{var v=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf(l)===0});return v.filter(function(x){return x.localService})[0]||v[0]||null}catch(e){return null}}
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";var v=voiceFor("fr");if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function afterSay(fn,ms){var t0=Date.now(),quiet=0,my=TK;(function w(){if(my!==TK)return;var s=window.speechSynthesis,busy=s&&(s.speaking||s.pending),now=Date.now();if(busy)quiet=0;else if(!quiet)quiet=now;if((now-t0>=ms&&quiet&&now-quiet>=250)||now-t0>15000)fn();else setTimeout(w,120)})()}
+var TK=0;function later(fn,ms){var my=TK;setTimeout(function(){if(my===TK)fn()},ms)}
+
+function send(m){try{if(parent!==window)parent.postMessage(m,"*")}catch(e){}}
+function answer(ok,p,diff,k){send({type:"answer",game:MODE,ok:ok,diff:diff,k:k||nm(p),item:full(p)})}
+function roundEnd(){send({type:"roundEnd"})}
+
+/* portée (même dessin que Trouve la note) */
+var W=360,H=150,G=12,BOT=96;
+function y(p){return BOT-p*G/2}
+var CLEF='<path transform="translate(0 11)" d="M31 112c-6 4-13 0-12-6 1-5 8-6 10-1M29 106 30 20c0-7 9-11 11-3 3 11-6 21-16 30C15 56 11 64 13 74c3 12 20 16 28 7 7-8 2-21-9-21-8 0-13 8-9 14" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
+// o : {hl:[pos des lignes/espaces à faire briller], w:largeur}
+function staffSvg(inner,o){o=o||{};var w=o.w||W,h='<svg viewBox="0 0 '+w+' '+H+'" role="img" aria-label="Portée">';
+ (o.hl||[]).forEach(function(p){if(p%2===0&&p>=0&&p<=8)h+='<rect class="glow" x="44" y="'+(y(p)-3.5)+'" width="'+(w-50)+'" height="7" rx="3.5" fill="var(--hl)"/>';
+  else h+='<rect class="glow" x="44" y="'+(y(p)-G/2+1.5)+'" width="'+(w-50)+'" height="'+(G-3)+'" rx="4" fill="var(--hl)" opacity=".7"/>'});
+ for(var l=0;l<5;l++)h+='<line x1="6" x2="'+(w-6)+'" y1="'+y(l*2)+'" y2="'+y(l*2)+'" stroke="var(--ink)" stroke-width="1.6" opacity=".75"/>';
+ return h+CLEF+inner+"</svg>"}
+// une note : p, x, couleur, étiquette, classe, opacité
+function noteSvg(p,x,col,label,cls,op){var cy=y(p),h='<g'+(cls?' class="'+cls+'"':"")+(op!=null?' opacity="'+op+'"':"")+' style="transform-origin:'+x+'px '+cy+'px">';
+ for(var lp=-2;lp>=p;lp-=2)h+='<line x1="'+(x-15)+'" x2="'+(x+15)+'" y1="'+y(lp)+'" y2="'+y(lp)+'" stroke="var(--ink)" stroke-width="2"/>';
+ for(lp=10;lp<=p;lp+=2)h+='<line x1="'+(x-15)+'" x2="'+(x+15)+'" y1="'+y(lp)+'" y2="'+y(lp)+'" stroke="var(--ink)" stroke-width="2"/>';
+ var up=p<4;h+='<line x1="'+(up?x+7.6:x-7.6)+'" x2="'+(up?x+7.6:x-7.6)+'" y1="'+cy+'" y2="'+(up?cy-38:cy+38)+'" stroke="'+col+'" stroke-width="2.6"/>';
+ h+='<ellipse cx="'+x+'" cy="'+cy+'" rx="8.6" ry="6.2" transform="rotate(-20 '+x+' '+cy+')" fill="'+col+'"/>';
+ if(label)h+='<text x="'+x+'" y="'+(H-4)+'" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="'+col+'">'+label+'</text>';
+ return h+"</g>"}
+function onLine(p){return p%2===0}
+function placeTxt(p){return onLine(p)?"Sur une ligne":"Entre deux lignes"}
+function hlOf(p){return onLine(p)?[p]:[p]}
+
+/* boutons de réponse : les noms de notes (couleurs si besoin) */
+function pills(letters,colors){var el=$("pills");el.className="pills"+(letters.length<=3?" n"+letters.length:"");
+ el.innerHTML=letters.map(function(l){return '<button data-l="'+l+'"'+(colors?' class="col" style="--c:'+COL[l]+'"':"")+">"+NAME[l]+"</button>"}).join("")}
+function lettersOf(ps){var s={};ps.forEach(function(p){s[L(p)]=1});return LET.split("").filter(function(l){return s[l]})}
+
+/* aide : compter les marches depuis un repère (do, mi, sol, do aigu, fa du haut) */
+var MARKS=[-2,0,2,5,8];
+function nearMark(p,marks){var best=null;(marks||MARKS).forEach(function(m){if(m===p)return;if(best===null||Math.abs(m-p)<Math.abs(best-p))best=m});return best}
+function markTxt(m){return {"-2":"Le do est sur le petit trait, sous la portée.","0":"Le mi est sur la ligne du bas.","2":"Le sol est sur la ligne où s'enroule la clé de sol.","5":"Le do aigu est juste au-dessus du si, la ligne du milieu.","8":"Le fa aigu est sur la ligne du haut."}[m]||("Voici le "+nm(m)+".")}
+
+/* fin de partie */
+function showEnd(big,t,s,review){$("game").hidden=true;$("intro").hidden=true;$("end").hidden=false;$("eb").textContent=big;$("et").textContent=t;$("es").textContent=s||"";$("review").hidden=!review;$("prog").style.width="100%"}
+function setProg(i,n){$("prog").style.width=(i/n*100)+"%";$("cnt").textContent=Math.min(i+1,n)+" / "+n}
+var N0=window.PATHN||0;
+
+/* ================= 1. Apprends les notes ================= */
+var STEPS=[null,
+ {n:[2,0]},{n:[-2]},{n:[3]},{n:[1]},{n:[-1]},{n:[4]},{n:[5]},{n:[6,7]},{n:[8,9]},{n:[],rev:1}];
+var INTRO={
+ "2":"Voici le sol. Il est sur la deuxième ligne, là où s'enroule la clé de sol. La clé de sol montre où est le sol !",
+ "0":"Voici le mi. Il est sur la ligne tout en bas de la portée.",
+ "-2":"Voici le do. Il est sous la portée, sur un petit trait rien qu'à lui.",
+ "3":"Voici le la. Il est juste au-dessus du sol, entre deux lignes.",
+ "1":"Voici le fa. Il est entre le mi et le sol, dans le premier espace.",
+ "-1":"Voici le ré. Il est collé sous la ligne du bas, entre le do et le mi.",
+ "4":"Voici le si. Il est sur la ligne du milieu.",
+ "5":"Voici le do aigu. Il est juste au-dessus du si. Do, ré, mi, fa, sol, la, si, do : la gamme recommence !",
+ "6":"Voici le ré aigu. Il est sur la quatrième ligne, juste au-dessus du do aigu.",
+ "7":"Voici le mi aigu. Il est dans le dernier espace, tout en haut.",
+ "8":"Voici le fa aigu. Il est sur la ligne tout en haut.",
+ "9":"Voici le sol aigu. Il est posé sur la ligne du haut."};
+var MAXS=10,st,known,news,quiz,qi,okN,miss,errs,lock,iList,iIdx,cur;
+function aDiff(){return st<=4?1:st<=7?1.25:1.5}
+function aColors(){return st<=6} // couleurs sur les notes jusqu'à l'étape 6, ensuite seulement sur les boutons ; révision sans couleurs
+function knownTo(s){var k=[];for(var i=1;i<=Math.min(s,9);i++)k=k.concat(STEPS[i].n);return k.sort(function(a,b){return a-b})}
+function aStart(review){TK++;st=lvl(1,MAXS);known=knownTo(st);news=STEPS[st].n;$("ttl").textContent="🎓 Étape "+st+(STEPS[st].rev?" · Révision":"");
+ $("end").hidden=true;
+ if(news.length&&(review||ls("apprends_seen"+PK)!==String(st))){iList=review?known.slice():news.slice();iIdx=0;showIntro()}else aQuiz()}
+function showIntro(){$("game").hidden=true;$("intro").hidden=false;$("end").hidden=true;$("rep").hidden=true;$("cnt").textContent="";
+ var p=iList[iIdx];cur=p;$("it").innerHTML='Le <span style="color:'+COL[L(p)]+'">'+full(p)+"</span>";
+ // les notes déjà connues en pâle, la nouvelle en grand et en couleur
+ var inner="",ks=known.filter(function(k){return k!==p});
+ inner+=noteSvg(p,200,COL[L(p)],full(p),"pop0");
+ $("istaff").innerHTML=staffSvg(inner,{hl:[p],w:300});
+ $("itag").textContent=(onLine(p)?"〰️ ":"⬜ ")+placeTxt(p);
+ var t=INTRO[String(p)]||("Voici le "+full(p)+".");$("is").textContent=t;
+ $("prog").style.width=(iIdx/iList.length*100)+"%";
+ say(t);afterSay(function(){pp(p,0,1)},400)}
+$("iplay").onclick=function(){say(INTRO[String(cur)]||full(cur));afterSay(function(){pp(cur,0,1)},300)};
+$("inext").onclick=function(){TK++;try{speechSynthesis.cancel()}catch(e){}iIdx++;if(iIdx<iList.length)showIntro();else{ls("apprends_seen"+PK,st);aQuiz()}};
+function aQuiz(){TK++;$("intro").hidden=true;$("game").hidden=false;$("end").hidden=true;$("rep").hidden=true;
+ var n=N0||10;quiz=[];var last=null;
+ for(var i=0;i<n;i++){var p,tries=0;do{p=(news.length&&Math.random()<.4)?rnd(news):rnd(known);tries++}while(p===last&&tries<10);quiz.push(p);last=p}
+ qi=0;okN=0;aShow()}
+function aShow(){miss=false;errs=0;lock=false;cur=quiz[qi];setProg(qi,quiz.length);
+ $("q").textContent="Quelle est cette note ?";$("msg").textContent="";
+ drawQ();pills(lettersOf(known),!STEPS[st].rev)}
+function drawQ(extra){$("staff").innerHTML=staffSvg(noteSvg(cur,200,aColors()&&!STEPS[st].rev?COL[L(cur)]:"var(--ink)","")+(extra||""),{w:300})}
+$("pills").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled||lock)return;ctx();
+ if(MODE==="apprends")aPick(b);else if(MODE==="vitesse")vPick(b)});
+function aPick(b){var p=cur;
+ if(b.dataset.l===L(p)){lock=true;b.classList.add("ok");if(!miss){answer(true,p,aDiff());okN++}pp(p,0,.7);
+  $("msg").innerHTML='Bravo, c\'est un <span class="nm" style="background:'+COL[L(p)]+'">'+full(p)+"</span> !";
+  drawQ();later(function(){qi++;if(qi<quiz.length)aShow();else aEnd()},900);return}
+ if(!miss)answer(false,p,aDiff());miss=true;errs++;b.classList.add("no");b.disabled=true;buzz();
+ // 1re erreur : le repère le plus proche ; 2e : on compte les marches jusqu'à la note
+ var km=MARKS.filter(function(q){return known.indexOf(q)>=0}),m=nearMark(p,km.length>1?km:known);if(m===null)m=nearMark(p);
+ if(errs===1){drawQ(noteSvg(m,120,COL[L(m)],nm(m),"",.55));$("msg").textContent="Regarde : voici le "+full(m)+". Compte les marches !";say("Voici le "+full(m)+". Compte les marches !")}
+ else countSteps(m,p)}
+// les marches du repère jusqu'à la note, une à une, avec leur nom et leur son
+function countSteps(m,p){lock=true;var d=p>m?1:-1,seq=[];for(var q=m;q!==p;q+=d)seq.push(q);var i=0,ex="",names=[];
+ (function nx(){if(i>=seq.length){drawQ(ex);lock=false;$("msg").textContent=names.concat([full(p)]).join(", ")+" !";pp(p,0,.8);return}
+  var q=seq[i],x=80+i*(110/Math.max(1,seq.length));ex+=noteSvg(q,x,COL[L(q)],nm(q),"",.5);names.push(nm(q));drawQ(ex);pp(q,0,.4);i++;later(nx,520)})();
+ say((p>m?"On monte : ":"On descend : ")+seq.map(nm).join(", ")+", et…")}
+function aEnd(){roundEnd();var n=quiz.length,ok=okN>=Math.ceil(n*.8);
+ if(ok){fanfare();var nx=Math.min(MAXS,st+1);if(st<MAXS){ls("apprends_lvl"+PK,nx);ls("apprends_best"+PK,Math.max(nx,parseInt(ls("apprends_best"+PK))||1))}
+  showEnd("🏆",st<MAXS?"Étape "+st+" réussie !":"Tu connais toutes les notes !",okN+" / "+n+" du premier coup");
+  $("again").textContent=st<MAXS?"➜ Étape "+nx:"↻ Encore";say(st<MAXS?"Bravo ! Tu as réussi l'étape "+st+" !":"Bravo ! Tu connais toutes les notes !")}
+ else{showEnd("💪","Encore un peu d'entraînement !",okN+" / "+n+" du premier coup · il en faut "+Math.ceil(n*.8),true);$("again").textContent="↻ Recommencer l'étape";say("Encore un peu d'entraînement, tu vas y arriver !")}}
+
+/* ================= 2. Aigu ou grave ? ================= */
+var oL,oQ,oI,oOk,oA,oB,oMiss,oLock,oErr;
+function oStart(){TK++;oL=lvl(1,3);$("ttl").textContent="👂 Aigu ou grave ?";$("end").hidden=true;$("game").hidden=false;$("rep").hidden=false;
+ var n=N0||10;oQ=[];for(var i=0;i<n;i++)oQ.push(oMake());oI=0;oOk=0;oShow()}
+function oMake(){var lo=-2,hi=9,a,b,gap;
+ if(oL===3&&Math.random()<.2){a=lo+Math.floor(Math.random()*(hi-lo+1));return[a,a]}
+ gap=oL===1?5+Math.floor(Math.random()*4):oL===2?2+Math.floor(Math.random()*3):1+Math.floor(Math.random()*2);
+ do{a=lo+Math.floor(Math.random()*(hi-lo+1));b=a+(Math.random()<.5?gap:-gap)}while(b<lo||b>hi);return[a,b]}
+function oKind(a,b){return b>a?"up":b<a?"down":"same"}
+var OK_TXT={up:"Ça monte : la deuxième note est plus aiguë, elle est plus haute sur la portée !",down:"Ça descend : la deuxième note est plus grave, elle est plus basse sur la portée !",same:"C'est pareil : c'est deux fois la même note, à la même place !"};
+var K_TXT={up:"Ça monte",down:"Ça descend",same:"Pareil"};
+function oShow(){oA=oQ[oI][0];oB=oQ[oI][1];oMiss=false;oLock=false;oErr=0;setProg(oI,oQ.length);
+ $("q").textContent="La deuxième note est-elle plus aiguë ou plus grave ?";$("msg").textContent="";
+ $("staff").innerHTML=staffSvg('<text x="190" y="80" text-anchor="middle" font-size="44">👂</text>',{w:300});
+ var el=$("pills");el.className="pills big "+(oL===3?"n3":"n2");
+ el.innerHTML='<button data-k="up"><b>🐦</b>Plus aiguë</button><button data-k="down"><b>🐘</b>Plus grave</button>'+(oL===3?'<button data-k="same"><b>🟰</b>Pareil</button>':"");
+ later(oPlay,500)}
+function oPlay(){ctx();pp(oA,0,.8);pp(oB,1,.8)}
+$("rep").onclick=function(){ctx();if(MODE==="oreille")oPlay();else if(MODE==="placer")say(plQ())};
+function oPick(b){var k=oKind(oA,oB);
+ if(b.dataset.k===k){oLock=true;b.classList.add("ok");if(!oMiss){answer(true,oA,[1,1.25,1.5][oL-1],K_TXT[k]);oOk++}oReveal(k);return}
+ if(!oMiss)answer(false,oA,[1,1.25,1.5][oL-1],K_TXT[k]);oMiss=true;oErr++;b.classList.add("no");b.disabled=true;buzz();
+ if(oErr>=(oL===3?2:1)){oLock=true;oReveal(k,true)}else{$("msg").textContent="Écoute encore !";later(oPlay,500)}}
+// on montre les deux notes sur la portée : plus aigu = plus haut
+function oReveal(k,shown){var x1=140,x2=230,y1=y(oA),y2=y(oB),ar="";
+ if(k!=="same")ar='<path d="M'+(x1+16)+" "+y1+" L"+(x2-18)+" "+y2+'" stroke="var(--mu)" stroke-width="3" stroke-dasharray="5 4" fill="none"/><text x="'+(x2+24)+'" y="'+(y2+8)+'" font-size="26">'+(k==="up"?"🐦":"🐘")+"</text>";
+ $("staff").innerHTML=staffSvg(noteSvg(oA,x1,"var(--mut)",nm(oA))+noteSvg(oB,x2,COL[L(oB)],nm(oB))+ar,{w:300});
+ if(shown){var bs=$("pills").querySelector('[data-k="'+k+'"]');if(bs)bs.classList.add("ok")}
+ $("msg").textContent=OK_TXT[k];pp(oA,0,.6);pp(oB,.8,.8);later(function(){say((shown?"":"Bravo ! ")+OK_TXT[k])},1500);
+ afterSay(function(){oI++;if(oI<oQ.length)oShow();else{roundEnd();fanfare();showEnd("👂","Bravo !",oOk+" / "+oQ.length+" du premier coup");$("again").textContent="↻ Encore"}},3800)}
+$("pills").addEventListener("click",function(e){if(MODE!=="oreille")return;var b=e.target.closest("button");if(!b||b.disabled||oLock)return;oPick(b)});
+
+/* ================= 3. La course des notes ================= */
+var vL,vRange,vN,vDone,vOk,vLife,vCombo,vSpeed,vNote,vX,vT0,vRaf,vMiss,vRec,vLast;
+var VCFG={1:{r:[-2,2],t:9},2:{r:[-2,5],t:7},3:{r:[-2,9],t:5.5}};
+function vStart(){TK++;vL=lvl(1,3);var c=VCFG[vL];vRange=[];for(var p=c.r[0];p<=c.r[1];p++)vRange.push(p);
+ $("ttl").textContent="🏃 La course des notes";$("end").hidden=true;$("game").hidden=false;$("lives").hidden=false;$("combo").hidden=false;
+ vN=N0||20;vDone=0;vOk=0;vLife=3;vCombo=0;vSpeed=c.t;vLast=null;vRec=parseInt(ls("vitesse_rec"+vL+PK))||0;
+ $("q").textContent="Trouve le nom de la note avant qu'elle arrive à la clé !";pills(lettersOf(vRange),vL===1);vHud();later(vNext,700)}
+function vHud(){$("lives").textContent="❤️".repeat(vLife)+"🤍".repeat(3-vLife);$("combo").textContent=vCombo>=3?"🔥"+vCombo:"";$("cnt").textContent=vDone+" / "+vN;$("prog").style.width=(vDone/vN*100)+"%"}
+function vNext(){if(vDone>=vN||vLife<=0)return vEnd();var p;do{p=rnd(vRange)}while(p===vLast&&vRange.length>1);vLast=p;vNote=p;vMiss=false;
+ [].forEach.call($("pills").children,function(b){b.disabled=false;b.classList.remove("ok","no")});$("msg").textContent="";
+ vT0=performance.now();var my=TK;cancelAnimationFrame(vRaf);(function fr(now){if(my!==TK||vNote===null)return;if(document.hidden){vT0+=16;vRaf=requestAnimationFrame(fr);return}
+  var k=Math.min(1,(now-vT0)/(vSpeed*1000));vX=W-22-k*(W-22-62);vDraw();if(k>=1)vLost();else vRaf=requestAnimationFrame(fr)})(vT0)}
+function vDraw(cls){var p=vNote;$("staff").innerHTML=staffSvg('<rect x="44" y="20" width="20" height="100" fill="var(--hl)" opacity=".25" rx="6"/>'+noteSvg(p,vX,vL===1?COL[L(p)]:"var(--ink)","",cls))}
+function vLost(){var p=vNote;vNote=null;if(!vMiss)answer(false,p,[1,1.25,1.5][vL-1]);vLife--;vCombo=0;vDone++;buzz();
+ $("staff").innerHTML=staffSvg(noteSvg(p,110,COL[L(p)],nm(p),"blink"));$("msg").textContent="Trop tard ! C'était un "+nm(p)+".";vHud();pp(p,.2,.6);
+ var b=$("pills").querySelector('[data-l="'+L(p)+'"]');if(b)b.classList.add("ok");later(vNext,1600)}
+function vPick(b){if(vNote===null)return;var p=vNote;
+ if(b.dataset.l===L(p)){vNote=null;cancelAnimationFrame(vRaf);b.classList.add("ok");pp(p,0,.5);if(!vMiss){answer(true,p,[1,1.25,1.5][vL-1]);vOk++;vCombo++;vSpeed=Math.max(2.6,vSpeed*.96)}
+  vDone++;vDraw("pop");vHud();if(vCombo===5||vCombo===10)$("msg").textContent=vCombo===5?"Super, 5 d'affilée !":"Incroyable, 10 d'affilée !";later(vNext,520);return}
+ if(!vMiss)answer(false,p,[1,1.25,1.5][vL-1]);vMiss=true;vCombo=0;b.classList.add("no");b.disabled=true;buzz();vHud()}
+function vEnd(){cancelAnimationFrame(vRaf);vNote=null;roundEnd();$("lives").hidden=true;$("combo").hidden=true;var rec=vOk>vRec;if(rec)ls("vitesse_rec"+vL+PK,vOk);
+ fanfare();showEnd(vLife>0?"🏁":"💥",vLife>0?"Arrivée !":"Plus de cœurs !",vOk+" note"+(vOk>1?"s":"")+" trouvée"+(vOk>1?"s":"")+(rec?" · nouveau record !":" · record : "+vRec));$("again").textContent="↻ Encore"}
+
+/* ================= 4. Place la note ================= */
+var plL,plQs,plI,plOk,plT,plMiss,plErr,plLock,plGhost=null;
+var PCFG={1:[-2,2],2:[-2,5],3:[-2,9]};
+function plStart(){TK++;plL=lvl(1,3);var r=PCFG[plL],ps=[];for(var p=r[0];p<=r[1];p++)ps.push(p);
+ $("ttl").textContent="✏️ Place la note";$("end").hidden=true;$("game").hidden=false;$("rep").hidden=false;$("pills").innerHTML="";$("pills").className="pills";
+ var n=N0||10,last=null;plQs=[];for(var i=0;i<n;i++){var p;do{p=rnd(ps)}while(p===last);plQs.push(p);last=p}plI=0;plOk=0;plShow()}
+function plQ(){return"Place le "+full(plT)+" sur la portée."}
+function plShow(){plT=plQs[plI];plMiss=false;plErr=0;plLock=false;plGhost=null;setProg(plI,plQs.length);
+ $("q").innerHTML='Place le <span style="color:'+(plL===1?COL[L(plT)]:"var(--mu)")+'">'+full(plT)+"</span>";$("msg").textContent="Touche la portée à la bonne place.";plDraw();say(plQ())}
+function plDraw(extra){var g=plGhost===null?"":noteSvg(plGhost,200,plL===1?COL[L(plGhost)]:"var(--mu)","",null,.85);
+ $("staff").innerHTML=staffSvg(g+(extra||""),{w:300})}
+function plPos(e){var r=$("staff").querySelector("svg").getBoundingClientRect(),yy=(e.clientY-r.top)/r.height*H;return Math.max(-3,Math.min(10,Math.round((BOT-yy)/(G/2))))}
+var plDown=false;
+$("staff").addEventListener("pointerdown",function(e){if(MODE!=="placer"||plLock)return;ctx();plDown=true;plGhost=plPos(e);plDraw()});
+$("staff").addEventListener("pointermove",function(e){if(MODE!=="placer"||!plDown||plLock)return;var p=plPos(e);if(p!==plGhost){plGhost=p;plDraw()}});
+window.addEventListener("pointerup",function(e){if(MODE!=="placer"||!plDown||plLock)return;plDown=false;var p=plPos(e);plGhost=p;plCheck(p)});
+function plCheck(p){var t=plT;
+ if(p===t){plLock=true;plGhost=null;if(!plMiss){answer(true,t,[1,1.25,1.5][plL-1]);plOk++}pp(t,0,.8);
+  plDraw(noteSvg(t,200,COL[L(t)],full(t)));$("msg").textContent="Bravo ! "+placeTxt(t)+".";say("Bravo ! Voici le "+full(t)+".");
+  afterSay(function(){plI++;if(plI<plQs.length)plShow();else{roundEnd();fanfare();showEnd("✏️","Bravo !",plOk+" / "+plQs.length+" du premier coup");$("again").textContent="↻ Encore"}},1100);return}
+ if(!plMiss)answer(false,t,[1,1.25,1.5][plL-1]);plMiss=true;plErr++;buzz();pp(p,0,.4);plGhost=null;
+ var m=nearMark(t);
+ if(plErr===1){plDraw(noteSvg(p,200,"var(--bad)",nm(p),"blink"));$("msg").textContent="Ça, c'est un "+full(p)+".";say("Ça, c'est un "+full(p)+".")}
+ else{plDraw(noteSvg(m,110,COL[L(m)],nm(m),"",.6)+noteSvg(t,200,COL[L(t)],"","blink",.5));$("msg").textContent=markTxt(m);say(markTxt(m)+" Compte les marches jusqu'au "+full(t)+".")}}
+
+/* boutons de fin */
+$("again").onclick=function(){start()};
+$("review").onclick=function(){aStart(true)};
+function start(){$("lives").hidden=true;$("combo").hidden=true;if(MODE==="apprends")aStart();else if(MODE==="oreille")oStart();else if(MODE==="vitesse")vStart();else plStart()}
+start();
+})();
+</script>
+</body>
+</html>
