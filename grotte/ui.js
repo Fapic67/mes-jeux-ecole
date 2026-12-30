@@ -7,7 +7,7 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 10;
+export const APPV = 11;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
@@ -81,16 +81,37 @@ function changed(r) {
   if (h.cfg && h.cfg.gid) { if (h.cfg.gid !== gid) start(h.cfg); else merge(); } else if (scr !== 'lobby' || !over.classList.contains('on')) lobby();
 }
 /* joueurs à gauche, cartes des personnages à faire défiler à droite. L'écran est construit une fois puis mis à jour, pour garder la carte affichée. */
-let raf = 0;
-/* pile de cartes : la suivante monte par-dessus, la précédente reste dessous (position:sticky), décalée en diagonale et assombrie */
-const pitch = () => $('.pcard').offsetHeight;
-function roll() {
-  raf = 0; const deck = $('.deck'); if (!deck) return; const at = deck.scrollTop / pitch();
-  deck.querySelectorAll('.pcard').forEach((c, i) => {
-    const t = i - at, k = Math.min(2, Math.max(0, -t)), n = Math.min(1, Math.max(0, t)), s = c.firstElementChild, on = Math.abs(t) < .5;
-    s.style.transform = `translate3d(${n * 14 - k * 11}px,${-k * 13}px,0) rotate(${(n * .9 - k * .7).toFixed(2)}deg)`; s.style.setProperty('--d', (n * .5 + Math.min(1, k) * .4 + Math.max(0, k - 1) * .15).toFixed(2));
-    c.style.visibility = t < -3 || t > 1.6 ? 'hidden' : ''; if (c.classList.contains('on') !== on) { c.classList.toggle('on', on); const l = c.querySelector('.live'); l && l.classList.toggle('walk', on); }
+/* pile de cartes sur une seule diagonale : le doigt entraîne la pile, un ressort amorti la pose. Tout passe par des transformations (aucun défilement natif) pour rester fluide. */
+let at = 0, vit = 0, aim = 0, grab = null, raf = 0, last = 0, moved = 0; const DIAG = .38; // décalage en x pour 1 en y
+const still = () => !grab && Math.abs(at - aim) < .002 && Math.abs(vit) < .02;
+function lay() {
+  const C = document.querySelectorAll('.pcard'), near = Math.round(aim), ready = !grab && Math.abs(at - aim) < .08; if (!C.length) return; const h = C[0].offsetHeight - 16;
+  C.forEach((c, i) => {
+    const t = i - at, k = Math.min(2.4, Math.max(0, -t)), n = Math.max(0, t), y = n * h - k * 10, see = t > -3 && t < 1.7;
+    if (see) { c.style.transform = `translate3d(${(y * DIAG).toFixed(2)}px,${y.toFixed(2)}px,0) scale(${(1 - k * .012).toFixed(4)})`; c.lastElementChild.style.opacity = Math.min(.72, Math.min(1, n) * .45 + Math.min(1, k) * .42 + Math.max(0, k - 1) * .16).toFixed(3); }
+    if (c._see !== see) c.style.visibility = (c._see = see) ? '' : 'hidden';
+    const on = i === near && ready; if (c.classList.contains('on') !== on && (on || ready)) { c.classList.toggle('on', on); }
   });
+}
+function step(now) {
+  const deck = $('.deck'); raf = 0; if (!deck) return; let dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now;
+  if (grab) { const p = at; at += (grab.to - at) * (1 - Math.exp(-dt * 38)); vit += ((at - p) / dt - vit) * .35; }
+  else for (; dt > 0; dt -= .004) { const q = Math.min(dt, .004), w = 13; vit += (w * w * (aim - at) - 2 * w * .92 * vit) * q; at += vit * q; }
+  if (still()) { at = aim; vit = 0; } lay(); deck.classList.toggle('mv', !still()); if (!still()) raf = requestAnimationFrame(step);
+}
+const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+const toCard = i => { aim = Math.max(0, Math.min(ids.length - 1, i)); go(); };
+function hold(deck) {
+  const end = e => { if (!grab || e.pointerId !== grab.id) return; const g = grab; grab = null; if (g.on) { moved = performance.now(); const r = Math.round(g.to + Math.max(-1, Math.min(1, vit * .16))); toCard(e.type === 'pointercancel' ? Math.round(at) : r); } else go(); };
+  deck.addEventListener('pointerdown', e => { if (!grab) grab = { id: e.pointerId, x: e.clientX, y: e.clientY, from: at, to: at, on: false, u: deck.clientHeight * .55 }; });
+  deck.addEventListener('pointermove', e => {
+    if (!grab || e.pointerId !== grab.id) return; const d = (grab.y - e.clientY + (grab.x - e.clientX) * DIAG) / (1 + DIAG * DIAG);
+    if (!grab.on) { if (Math.abs(d) < 7) return; grab.on = true; grab.from += d / grab.u; grab.x = e.clientX; grab.y = e.clientY; grab.from = at; deck.setPointerCapture(e.pointerId); go(); return; }
+    let to = grab.from + d / grab.u; const m = ids.length - 1; if (to < 0) to *= .3; if (to > m) to = m + (to - m) * .3; grab.to = to; go();
+  });
+  deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
+  deck.addEventListener('click', e => { if (performance.now() - moved < 90) { e.stopPropagation(); e.preventDefault(); } }, true);
+  let w = 0; deck.addEventListener('wheel', e => { e.preventDefault(); if (performance.now() - w < 170 || Math.abs(e.deltaY) < 4) return; w = performance.now(); toCard(aim + Math.sign(e.deltaY)); }, { passive: false });
 }
 function lobby() {
   const fresh = scr !== 'lobby' || !document.querySelector('.deck'); scr = 'lobby'; document.body.className = 'inmenu'; tgs.innerHTML = '';
@@ -98,8 +119,8 @@ function lobby() {
   if (fresh) {
     app.innerHTML = `<section class="lobby"><div class="col"><header><button class="ico glass" data-a="leave" aria-label="Retour">${svg('back')}</button>${room.local ? '<h2>L’équipe</h2>' : `<div class="rcode glass">${code}<button class="btn" data-a="share" aria-label="Inviter">${svg('share')}<span>Inviter</span></button></div>`}</header>
     <div class="players"></div><div class="seg"></div><button class="btn main" data-a="start"></button></div>
-    <div class="deck">${ids.map(id => `<article class="pcard" data-card="${id}" data-a="see" data-id="${id}">${sheet(id, null, `<button class="btn" data-a="pick" data-id="${id}"></button>`)}</article>`).join('')}${ids.map((_, i) => `<i class="snap" style="--i:${i}"></i>`).join('')}</div></section>`;
-    const deck = $('.deck'); deck.addEventListener('scroll', () => { raf = raf || requestAnimationFrame(roll); }, { passive: true }); roll();
+    <div class="deck">${ids.map(id => `<article class="pcard" data-card="${id}" data-a="see" data-id="${id}">${sheet(id, null, `<button class="btn" data-a="pick" data-id="${id}"></button>`)}<i class="shade"></i></article>`).join('')}</div></section>`;
+    const deck = $('.deck'); hold(deck); grab = null; vit = 0; at = aim; lay();
   }
   $('.players').innerHTML = Object.entries(room.docs).sort((a, b) => (b[0] === me) - (a[0] === me) || (a[0] < b[0] ? -1 : 1)).map(([u, d]) => { const l = ids.filter(id => P[id] && P[id].u === u); return `<div class="player glass ${room.online(u) ? '' : 'off'}"><h3>${esc(d.name)}</h3><div class="mine">${l.map(id => `<button data-a="see" data-id="${id}" style="--c:${WHO[id].c}">${portrait(id)}<span>${WHO[id].n}</span></button>`).join('')}</div></div>`; }).join('');
   for (const c of document.querySelectorAll('.pcard')) { const id = c.dataset.card, p = P[id], own = p && p.u === me, b = c.querySelector('[data-a=pick]'); c.classList.toggle('own', !!own); c.classList.toggle('oth', !!p && !own); b.disabled = !!p && !own; b.classList.toggle('main', !p); b.textContent = own ? 'Retirer' : p ? 'Pris par ' + (room.docs[p.u]?.name || '…') : 'Sélectionner'; }
@@ -230,7 +251,7 @@ const DO = {
   solo() { me = $('#nm').value.trim() || me; enter('LOCAL', { host: true }); }, resume() { me = $('#nm').value.trim() || me; enter(localStorage.gr_room, { resume: true }); },
   book, tab(b) { tab = b.dataset.id; book(); }, leave() { leave(true); }, quit() { leave(true); }, pause() { leave(false); },
   async share() { const url = location.origin + location.pathname + '?p=' + code; try { await navigator.share({ title: NAME, text: `Rejoins l’expédition : ${code}`, url }); } catch { try { await navigator.clipboard.writeText(url); toast('Lien copié'); } catch { toast(url); } } },
-  see(b) { if (b.classList.contains('on')) return; $('.deck').scrollTo({ top: ids.indexOf(b.dataset.id) * pitch(), behavior: 'smooth' }); A.sfx.tap(); },
+  see(b) { if (b.classList.contains('on')) return; toCard(ids.indexOf(b.dataset.id)); A.sfx.tap(); },
   pick(b) { const sel = b.dataset.id; const P = { ...(room.docs[room.uid].picks || {}) }; P[sel] = P[sel] ? 0 : Date.now(); A.sfx.good(); room.put({ picks: P }); lobby(); },
   diff(b) { room.put({ diff: b.dataset.id }); lobby(); }, start: launch,
   again() { close(); room.put({ cfg: null, ev: null }); gid = null; G = V = null; S.wander(true); showcase(); lobby(); },
@@ -243,7 +264,7 @@ const DO = {
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { const f = DO[b.dataset.a]; f && f(b); } else if (e.target === over && !over.dataset.lock) close(); });
 document.addEventListener('pointerdown', () => A.start(), { once: true });
 /* léger relief de la fiche animée : suit le doigt ou l'inclinaison du téléphone */
-const tilt = (x, y) => { const s = document.documentElement.style; s.setProperty('--px', Math.max(-1, Math.min(1, x)).toFixed(3)); s.setProperty('--py', Math.max(-1, Math.min(1, y)).toFixed(3)); };
+const tilt = (x, y) => { if (document.querySelector('.deck.mv')) return; const s = document.documentElement.style; s.setProperty('--px', Math.max(-1, Math.min(1, x)).toFixed(3)); s.setProperty('--py', Math.max(-1, Math.min(1, y)).toFixed(3)); };
 let flat = null; addEventListener('pointermove', e => tilt(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
 addEventListener('deviceorientation', e => { if (e.beta == null || !document.querySelector('.live')) return; flat ||= [e.beta, e.gamma]; flat[0] += (e.beta - flat[0]) * .01; flat[1] += (e.gamma - flat[1]) * .01; tilt((e.beta - flat[0]) / 14, (e.gamma - flat[1]) / 14); });
 /* bouton retour de l'appli Android : vrai = le jeu s'en est occupé */

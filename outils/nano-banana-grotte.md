@@ -223,3 +223,21 @@ LIGHT: soft cold teal-blue light from the upper left, tops slightly lighter, fac
 
 BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF) everywhere around and between the two blocks. No floor, no mist, no gradient. No magenta or pink on the rock. No bricks, no man-made wall. 2D digital painting, not a 3D render. No text, no character, no logo.
 ```
+
+## Personnages : règles en vigueur (à la demande de l'utilisateur, remplacent les descriptions plus haut)
+
+- Tous ne portent pas de casque. Une seule image par personnage : en pied, fond magenta, géologue joint comme référence de style. **Pas de décor à générer** (celui du géologue sert à tous) ; le portrait est recadré dans l'image.
+- Cheffe : jolie brune à queue de cheval, tenue militaire, sans casque.
+```
+The attached image is the STYLE REFERENCE only: copy its hand-painted brush strokes, light, line and level of finish. Create a completely new person, not this one.
+
+Vertical 2:3, one single character, FULL BODY from the top of the head to the boots, three-quarter front view facing right, nothing cropped, empty margin on all four sides.
+
+CHARACTER: the expedition leader, a beautiful woman of about 35, long dark brown hair in a high ponytail with a few loose strands, brown eyes, calm and determined look, small scar through one eyebrow. NO helmet, no hat, bare head. Military field outfit, worn and practical: olive-green combat jacket with rolled-up sleeves over a dark t-shirt, tactical vest with pouches, fingerless gloves, belt, cargo trousers with knee pads, muddy combat boots. A small lit flashlight clipped to the left shoulder strap of the vest, warm amber light. Walkie-talkie in one hand, the other hand relaxed at her side. No weapon, no flag, no badge, no insignia.
+
+POSE: standing upright, confident, weight on both feet, both arms slightly away from the body, the ponytail clearly visible behind the head.
+
+STYLE: hand-painted look inspired by the animated series Arcane. Visible, confident brush strokes on skin, cloth and metal; angular planes of colour sculpting the face; expressive, slightly stylised realistic proportions; strong cinematic light with teal-blue shadows and warm amber highlights; thin painted edge lines, no thick black outline; worn, scratched, lived-in equipment. A finished 2D digital painting, not a photo, not a smooth plastic 3D render. Original character, not anyone from the series.
+
+BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), no floor, no shadow, no mist, no gradient. No magenta or pink on the character, no light halo around her. No text, no logo.
+```

@@ -79,7 +79,7 @@ export function clear() { st = null; pawns = {}; horrors = {}; slots = []; ghost
 export function init(c, cb) {
   cv = c; g = cv.getContext('2d', { alpha: false }); dark = mk(8, 8); dg = dark.getContext('2d'); onFrame = cb.frame; onTap = cb.tap;
   size(); addEventListener('resize', size); for (let i = 0; i < 46; i++) dust.push([Math.random(), Math.random(), .4 + Math.random(), Math.random() * 7]);
-  gestures(cv); requestAnimationFrame(function loop(t) { requestAnimationFrame(loop); if (!document.hidden) tick(t); });
+  gestures(cv); requestAnimationFrame(function loop(t) { requestAnimationFrame(loop); if (!document.hidden && !document.querySelector('.deck')) tick(t); });  // décor figé derrière le choix des personnages : toute la puissance va aux cartes
 }
 function size() { W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, cap); cv.width = W * dpr; cv.height = H * dpr; dark.width = Math.ceil(W / 4); dark.height = Math.ceil(H / 4); }
 const spr = (i, x, y, w, h = w) => g.drawImage(i, x - w / 2, y - h / 2, w, h);
