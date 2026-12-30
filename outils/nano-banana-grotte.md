@@ -363,21 +363,23 @@ BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), also visible between
 
 ## Écran-titre (`titre-lampe.webp`, puis `titre-nuit.webp`)
 
-Fond provisoire monté à partir du décor du géologue. Joindre la maquette choisie, puis le décor du géologue. Une fois l'image 1 réussie, demander l'image 2 dans la même conversation : les deux sont superposées, la lampe s'éteint avec les lettres du titre.
+Choix de l'utilisateur : très sombre, silhouette lointaine à gauche, uniquement des teintes orangées, titre à droite. Fond provisoire monté à partir du décor du géologue. Joindre la maquette, puis le décor du géologue. Une fois l'image 1 réussie, demander l'image 2 dans la même conversation : les deux sont superposées, la lampe s'éteint avec les lettres du titre.
 ```
-Two images are attached. Image 1 is the COMPOSITION to follow: same framing, same position and size of the caver, same direction of the light. Image 2 is the STYLE REFERENCE: same hand-painted cave, same brush strokes.
+Two images are attached. Image 1 is the COMPOSITION and COLOUR reference: same framing, same position and size of the caver, same direction of the light, same orange palette. Ignore its text and button. Image 2 is only the BRUSHWORK reference: same hand-painted cave and brush strokes, but do NOT copy its colours.
 
-Very wide horizontal image, 21:9. Title screen of a dark survival game, no text at all. The image is VERY DARK: about 85 percent of it is almost black.
+Very wide horizontal image, 21:9. Title screen of a dark survival game, no text at all. The image is VERY DARK: about 80 percent of it is almost black.
 
-SCENE: a vast oppressive cave, crushing the only human in it. FAR AWAY, deep in the tunnel, right of the centre, a lone caver: a tiny pure black silhouette with a helmet, only one fifth of the image height, seen against a small patch of dim cold blue mist, the only light behind him. No face, no detail, no neon outline. His headlamp is a small warm point, its long thin amber beam crosses the whole cave down to the left, through dust, and dies on large broken rocks in the foreground at the lower left: a single small pool of light on sharp wet stone, cracks and claw marks. Huge black out-of-focus rock in the foreground on the right. Stalactites like teeth at the top.
+SCENE: a vast oppressive cave, crushing the only human in it. FAR AWAY, deep in the tunnel, on the LEFT third of the image, a lone caver: a tiny pure black silhouette with a helmet, only one fifth of the image height, backlit by a small patch of dim burnt-orange mist. No face, no detail, no neon outline. His headlamp is a small warm point, its long thin amber beam crosses the cave down to the RIGHT, through dust, and dies on large broken rocks in the foreground at the lower right: a single small pool of light on sharp wet stone, cracks and claw marks. A huge black out-of-focus rock fills the foreground at the lower left. Stalactites like teeth at the top.
+
+COLOURS: strictly monochrome orange. Only black, dark burnt brown, rust, deep orange, amber and a touch of pale cream at the brightest points. NO blue, no teal, no green, no grey, no purple anywhere, even in the shadows.
 
 MOOD: silence, danger, the feeling of being watched. Two or three thin shapes in the far mist could be rocks, or something standing still.
 
-COMPOSITION: the left third stays dark and calm above the lit rocks, room for a title. Nothing important near the edges.
+COMPOSITION: the upper right stays dark and calm above the lit rocks, room for a title. Nothing important near the edges.
 
-STYLE: hand-painted look inspired by the animated series Arcane, visible confident brush strokes, angular planes, very low key light, deep blacks, faint teal-blue shadows, one weak warm amber light. A finished 2D digital painting, not a photo, not a 3D render. No text, no logo, no border.
+STYLE: hand-painted look inspired by the animated series Arcane, visible confident brush strokes, angular planes, very low key light, deep blacks. A finished 2D digital painting, not a photo, not a 3D render. No text, no logo, no border.
 ```
 Image 2 :
 ```
-Edit the previous image. Keep absolutely everything identical: framing, caver, rocks, mist, position of every detail. Only one change: the headlamp is now OFF. Remove the beam, the glow on the helmet and all the warm light on the rocks. The foreground rocks are almost black, only touched by the cold blue mist. No text.
+Edit the previous image. Keep absolutely everything identical: framing, caver, rocks, mist, orange palette, position of every detail. Only one change: the headlamp is now OFF. Remove the beam, the glow on the helmet and the light on the foreground rocks, which become almost black. Only the dim orange mist behind the caver remains. No text.
 ```

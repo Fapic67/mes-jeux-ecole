@@ -33,10 +33,11 @@ border-radius:24px;box-shadow:0 16px 44px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3
 .home{position:fixed;inset:0;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:var(--t) calc(var(--r) + 14px) var(--b) calc(var(--l) + 22px);gap:20px}
 .home h1{font-size:clamp(56px,17.5vh,116px);letter-spacing:-.025em;line-height:.8;color:#f2f8fc;text-shadow:0 0 44px rgba(255,205,120,.35),0 4px 24px #000}
 .home h1 b{display:block;font-weight:600;color:var(--lamp);text-shadow:0 0 34px rgba(255,190,90,.75),0 0 90px rgba(255,170,60,.5)}
-.title{display:block;padding:0;background:#02060a;animation:fade .9s}.title.bye{opacity:0;transition:opacity .4s}
-.title>div:last-child{position:absolute;left:calc(var(--l) + 34px);top:50%;transform:translateY(-54%)}.title .go{margin-top:clamp(20px,8vh,40px);width:200px;min-height:54px;font:400 22px/1 Elite;letter-spacing:.02em}
-.tbg{position:absolute;inset:0;overflow:hidden;animation:tbg 26s infinite alternate ease-in-out}.tbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}.tbg .on{animation:lamp 11s 1.5s infinite}
-@keyframes tbg{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.2%,-.8%)}}
+.title{display:block;padding:0;background:#050200;animation:fade .9s}.title.bye{opacity:0;transition:opacity .4s}
+.title>div:last-child{position:absolute;right:calc(var(--r) + 40px);top:50%;transform:translateY(-54%)}.title .go{margin-top:clamp(20px,8vh,40px);width:200px;min-height:54px;font:400 22px/1 Elite;letter-spacing:.02em}
+.title h1{color:#ffeed6}.title .go{color:#ffe9c8;background:linear-gradient(180deg,rgba(255,190,110,.26),rgba(150,70,20,.16));box-shadow:inset 0 1px 1px rgba(255,235,200,.7),inset 0 0 0 1px rgba(255,200,130,.24),inset 0 -8px 16px rgba(20,6,0,.35),0 10px 30px rgba(0,0,0,.6)}
+.tbg{position:absolute;inset:0;overflow:hidden;animation:tbg 26s infinite alternate ease-in-out}.tbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 60%}.tbg .on{animation:lamp 11s 1.5s infinite}
+@keyframes tbg{from{transform:scale(1.02)}to{transform:scale(1.1) translate(1.2%,-.8%)}}
 @keyframes lamp{0%,12%,14%,38%,64%{opacity:1}13%{opacity:.72}39%{opacity:.8}40%{opacity:1}65%{opacity:.35}66%{opacity:.9}69%,82%{opacity:0}83%{opacity:.8}84%{opacity:.2}86%,100%{opacity:1}}
 /* les lettres de « Dark » s'éteignent une à une, puis se rallument */
 .home h1 i{font-style:normal;animation:out0 11s 1.5s infinite}.home h1 i:nth-child(2){animation-name:out1}.home h1 i:nth-child(3){animation-name:out2}.home h1 i:nth-child(4){animation-name:out3}
