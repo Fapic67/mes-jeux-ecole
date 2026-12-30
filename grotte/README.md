@@ -13,3 +13,6 @@ Jeu coopératif d'exploration de grotte, d'après les règles de Sub Terra. Appl
 
 ## Écran « L'équipe » (à la demande de l'utilisateur)
 Joueurs à gauche (leurs personnages sous leur nom ; toucher un personnage affiche sa carte), cartes des personnages à droite, à faire défiler de bas en haut. Bouton « Sélectionner » / « Retirer » sur la carte ; grisée avec « Pris par … » pour les autres. L'écran est construit une fois puis mis à jour, pour ne pas perdre la carte affichée quand un autre joueur choisit. Les cartes forment une pile sur une seule diagonale (à la demande de l'utilisateur) : la suivante arrive d'en bas à droite par-dessus, les précédentes restent dessous, décalées en haut à gauche et assombries. Pas de défilement natif (il saccadait) : position `at` entraînée par le doigt puis posée par un ressort amorti (`lay`, `step`, `hold` dans `ui.js`), transformations seulement, décor du plateau figé pendant cet écran.
+
+## Son
+Sons générés mais **préparés à l'avance** (`audio.js`, OfflineAudioContext, écho compris) puis relus : l'ancien écho calculé en direct grésillait sur téléphone (signalé par l'utilisateur). Rien sous 90 Hz, attaques et fins à zéro, limiteur en sortie.
