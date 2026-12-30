@@ -43,7 +43,7 @@ function figure(g, w, h, c, pose, ic) {
   part(() => g.arc(X, 58, 20, 0, 7), '#8199a8'); part(() => { g.arc(X, 52, 25, Math.PI, 0); g.closePath(); }, c); g.fillStyle = '#0a1218'; g.fillRect(X - 29, 50, 58, 7); g.fillStyle = '#fffbe0'; g.beginPath(); g.arc(X, 41, 8, 0, 7); g.fill();
   drawIcon(g, ic, X, 118, 30, c, 2.4);
 }
-const pic = (id, pose) => ART.img['pawn-' + id + (pose ? '-' + pose : '')] || (pose !== 'down' && ART.img['pawn-' + id]) || made('p' + id + (pose === 'act' ? 'act' : ''), 160, 240, (c, w, h) => figure(c, w, h, WHO[id].c, pose, WHO[id].ic));
+const pic = (id, pose) => ART.img['pawn-' + id + (pose ? '-' + pose : '')] || ART.img['pawn-' + id] || made('p' + id + (pose === 'act' ? 'act' : ''), 160, 240, (c, w, h) => figure(c, w, h, WHO[id].c, pose, WHO[id].ic));
 const beast = () => ART.img['pawn-horror'] || made('beast', 200, 260, (c, w, h) => {
   const f = c.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#3a151c'); f.addColorStop(1, '#050305'); c.fillStyle = f; c.strokeStyle = 'rgba(255,100,90,.75)'; c.lineWidth = 3; c.beginPath();
   c.moveTo(100, 14); c.bezierCurveTo(132, 22, 134, 62, 126, 84); c.lineTo(168, 116); c.lineTo(190, 196); c.lineTo(160, 160); c.lineTo(146, 140); c.lineTo(142, 190); c.lineTo(160, 250); c.lineTo(126, 236); c.lineTo(102, 206); c.lineTo(76, 238); c.lineTo(38, 250); c.lineTo(58, 190); c.lineTo(54, 140); c.lineTo(38, 164); c.lineTo(10, 200); c.lineTo(32, 116); c.lineTo(74, 84); c.bezierCurveTo(66, 60, 68, 22, 100, 14); c.fill(); c.stroke();
@@ -93,7 +93,7 @@ function tick(t) {
       if (t.type === 'exit') lit.push([t.x, t.y, 1.5, .95, '255,226,165']); if (t.type === 'horror') lit.push([t.x, t.y, .7, .3 + Math.sin(s * 1.7 + t.y) * .12, '255,45,40']); if (t.type === 'gas' && st.gas) lit.push([t.x, t.y, .85, .62 + Math.sin(s * 1.3 + t.x) * .12, '125,230,95']); if (t.flooded) lit.push([t.x, t.y, .8, .32, '70,190,255']); }
     if (ghost) { const i = tileTex(ghost), b = .985 + Math.sin(s * 3) * .012; g.shadowColor = 'rgba(150,220,255,.75)'; g.shadowBlur = 26; spr(i, sx(ghost.x), sy(ghost.y), u * b); g.shadowBlur = 0; lit.push([ghost.x, ghost.y, 1.1, .9, '190,230,255']); }
   }
-  for (const id in pawns) { const p = pawns[id], on = p.c.i === act; mix(p.p, p.to, k * 1.3); if (p.c.hp) lit.push([p.p[0], p.p[1] - .35, on ? 1.5 : 1.05, on ? 1 : .7, '255,206,140']); }
+  for (const id in pawns) { const p = pawns[id], on = p.c.i === act; p.go = Math.min(1, Math.hypot(p.to[0] - p.p[0], p.to[1] - p.p[1]) * 5); if (Math.abs(p.to[0] - p.p[0]) > .08) p.flip = p.to[0] < p.p[0]; mix(p.p, p.to, k * 1.3); if (p.c.hp) lit.push([p.p[0], p.p[1] - .35, on ? 1.5 : 1.05, on ? 1 : .7, '255,206,140']); }
   for (const h of Object.values(horrors)) { mix(h.p, h.to, k * .8); h.k += (1 - h.k) * k * .7; lit.push([h.p[0], h.p[1] - .1, 1, .8, '255,50,36']); }
   // obscurité percée par les lampes
   dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalCompositeOperation = 'source-over'; dg.clearRect(0, 0, dark.width, dark.height); dg.fillStyle = st && st.out ? 'rgba(0,2,5,.86)' : drift ? 'rgba(2,7,14,.2)' : 'rgba(2,7,14,.36)'; dg.fillRect(0, 0, dark.width, dark.height); dg.globalCompositeOperation = 'destination-out';
@@ -116,8 +116,8 @@ function man(p, u, s) {
   g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.ellipse(x, y, r * 1.25, r * .62, 0, 0, 7); g.fill();
   if (on) { g.globalAlpha = .5 + Math.sin(s * 3) * .2; spr(glow(rgbOf(col)), x, y, r * 6, r * 3.4); g.globalAlpha = 1; }
   g.strokeStyle = col; g.lineWidth = Math.max(2, u * .018); g.beginPath(); g.ellipse(x, y, r, r * .48, 0, 0, 7); g.stroke();
-  const acting = up && p.act > performance.now(), i = pic(c.id, up ? (acting ? 'act' : '') : 'down'), h = u * .47, w = h * i.width / i.height; g.globalAlpha = c.hidden ? .4 : up ? 1 : .8;
-  if (up) g.drawImage(i, x - w / 2, y - h + 2, w, h); else if (ART.img['pawn-' + c.id + '-down']) g.drawImage(i, x - w / 2, y - h * .7, w, h); else { g.save(); g.translate(x, y - r * .5); g.rotate(Math.PI / 2); g.drawImage(i, -w / 2, -h / 2, w, h); g.restore(); }
+  const acting = up && p.act > performance.now(), i = pic(c.id, up ? (acting ? 'act' : '') : 'down'), own = ART.img['pawn-' + c.id], h = u * (own ? .58 : .47), w = h * i.width / i.height; g.globalAlpha = c.hidden ? .4 : up ? 1 : .8;
+  if (up) { const hop = Math.abs(Math.sin(s * 10)) * h * .06 * (p.go || 0), tl = Math.sin(s * 10) * .06 * (p.go || 0), br = 1 + Math.sin(s * 1.9 + c.i * 1.7) * .008; g.save(); g.translate(x, y + 2 - hop); g.rotate(tl); g.scale(p.flip ? -1 : 1, br); g.drawImage(i, -w / 2, -h, w, h); if (own) { g.globalCompositeOperation = 'lighter'; spr(glow('255,225,160'), w * .1, -h * .955, u * .17); } g.restore(); } else if (ART.img['pawn-' + c.id + '-down']) g.drawImage(i, x - w / 2, y - h * .7, w, h); else { g.save(); g.translate(x, y - r * .5); g.rotate(Math.PI / 2); g.drawImage(i, -w / 2, -h / 2, w, h); g.restore(); }
   g.globalAlpha = 1; if (up && !ART.img['pawn-' + c.id]) { g.globalCompositeOperation = 'lighter'; spr(glow('255,225,160'), x, y - h * .83, u * .2); g.globalCompositeOperation = 'source-over'; }
 }
 function gestures(el) {

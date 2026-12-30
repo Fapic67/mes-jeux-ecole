@@ -46,6 +46,12 @@ const GEAR = {
   garde: '<path d="M39 60q11 9 22 0v5q-11 8-22 0z" fill="#20160f"/>',
   leader: '<path d="M22 100V62h5v38M20 62h9v14h-9z" fill="#0f1c14" stroke="C" stroke-width="1.5"/>',
 };
+/* Fiche animée : décor (bg-<id>) et personnage détouré (cut-<id>). LAMP = place de la lampe dans l'image détourée, en %. */
+const LAMP = { geologue: [60, 4.4] };
+export function live(id, walk) {
+  const c = ART.url('cut-' + id), b = ART.url('bg-' + id); if (!c || !b) return portrait(id, '', true); const l = LAMP[id] || [55, 5];
+  return `<div class="live ${walk ? 'walk' : ''}"><div class="lbg"><img src="${b}" alt=""><i class="fog"></i></div><div class="lpar"><div class="lin"><div class="lst"><div class="lid"><img src="${c}" alt=""><i class="lbeam" style="left:${l[0]}%;top:${l[1]}%"></i></div></div></div></div><i class="fog f2"></i></div>`;
+}
 export function portrait(id, cls = '', full = false) {
   const w = WHO[id], u = (full && ART.url('full-' + id)) || ART.url('portrait-' + id);
   if (u) return `<img class="pt ${cls}" src="${u}" alt="">`;

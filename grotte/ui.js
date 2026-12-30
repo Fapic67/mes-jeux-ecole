@@ -1,5 +1,5 @@
 import { newGame, apply, legal, cur, sortEvents, CAVERS, DX, DY, opp, tileOf } from './engine.js';
-import { WHO, TILE, CARD, ACT, WHY, HURT, MEDAL, DIFF, NAME, portrait } from './data.js';
+import { WHO, TILE, CARD, ACT, WHY, HURT, MEDAL, DIFF, NAME, portrait, live } from './data.js';
 import { svg, die, TINT, TYPE_ICON } from './icons.js';
 import { ART } from './art.js';
 import { thumb } from './shape.js';
@@ -7,7 +7,7 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 5;
+export const APPV = 6;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
@@ -36,7 +36,8 @@ function lenses() { if (LENS) document.querySelectorAll('.lens').forEach(lens); 
 
 /* ---- composants ---- */
 const hearts = (hp, max) => `<div class="hp" role="img" aria-label="${hp} points de vie sur ${max}">${Array.from({ length: max }, (_, i) => svg('heart').replace('<svg', `<svg class="${i < hp ? '' : 'no'}"`)).join('')}</div>`;
-function sheet(id, c) { const w = WHO[id], k = CAVERS[id]; return `<div class="sheet glass" style="--c:${w.c}"><div class="por">${portrait(id, '', true)}<span class="rk">${k.rank}</span></div><div class="inf"><h2>${w.n}</h2>${hearts(c ? c.hp : k.hp, k.hp)}<div class="ab"><i>${svg(w.ic)}</i><div><b>${w.act[0]} ${pips(w.act[1])}</b><p>${w.act[2]}</p></div></div><div class="ab"><i>${svg('shield')}</i><div><b>${w.pas[0]}</b><p>${w.pas[1]}</p></div></div></div></div>`; }
+let shown = '';
+function sheet(id, c) { const walk = !!c || shown !== id; shown = c ? '' : id; const w = WHO[id], k = CAVERS[id]; return `<div class="sheet glass" style="--c:${w.c}"><div class="por">${live(id, walk)}<span class="rk">${k.rank}</span></div><div class="inf"><h2>${w.n}</h2>${hearts(c ? c.hp : k.hp, k.hp)}<div class="ab"><i>${svg(w.ic)}</i><div><b>${w.act[0]} ${pips(w.act[1])}</b><p>${w.act[2]}</p></div></div><div class="ab"><i>${svg('shield')}</i><div><b>${w.pas[0]}</b><p>${w.pas[1]}</p></div></div></div></div>`; }
 const DEMO = { start: 'X', exit: 'X', plain: 'T', flood: 'T', gas: 'L', cave: 'T', horror: 'U', squeeze: 'I', ledge: 'I', slide: 'I', rough: 'X' }, BASE = { X: [1, 1, 1, 1], T: [1, 1, 0, 1], I: [1, 0, 1, 0], L: [1, 1, 0, 0], U: [0, 0, 1, 0] };
 const badge = (type, dice) => type === 'plain' || type === 'start' ? '' : `<span class="bdg" style="color:${TINT[TYPE_ICON[type]]}">${svg(TYPE_ICON[type], 2)}${(dice || []).map(die).join('')}</span>`;
 const tileCard = (t, r = 0, px = 132, cls = '', at = '') => `<div class="tile ${cls}" ${at}><img alt="" src="${thumb(t, r, px)}">${badge(t.type, t.dice)}</div>`;
@@ -225,6 +226,10 @@ const DO = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { const f = DO[b.dataset.a]; f && f(b); } else if (e.target === over && !over.dataset.lock) close(); });
 document.addEventListener('pointerdown', () => A.start(), { once: true });
+/* léger relief de la fiche animée : suit le doigt ou l'inclinaison du téléphone */
+const tilt = (x, y) => { const s = document.documentElement.style; s.setProperty('--px', Math.max(-1, Math.min(1, x)).toFixed(3)); s.setProperty('--py', Math.max(-1, Math.min(1, y)).toFixed(3)); };
+let flat = null; addEventListener('pointermove', e => tilt(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
+addEventListener('deviceorientation', e => { if (e.beta == null || !document.querySelector('.live')) return; flat ||= [e.beta, e.gamma]; flat[0] += (e.beta - flat[0]) * .01; flat[1] += (e.gamma - flat[1]) * .01; tilt((e.beta - flat[0]) / 14, (e.gamma - flat[1]) / 14); });
 /* bouton retour de l'appli Android : vrai = le jeu s'en est occupé */
 window.grBack = () => { if (over.classList.contains('on')) { if (!over.dataset.lock) close(); return true; } if (scr === 'home') return false; scr === 'lobby' ? DO.leave() : DO.menu(); return true; };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !over.dataset.lock) close(); if (e.key === 'Enter' && e.target.id === 'cd') DO.join(); });
