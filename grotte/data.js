@@ -46,13 +46,13 @@ const GEAR = {
   garde: '<path d="M39 60q11 9 22 0v5q-11 8-22 0z" fill="#20160f"/>',
   leader: '<path d="M22 100V62h5v38M20 62h9v14h-9z" fill="#0f1c14" stroke="C" stroke-width="1.5"/>',
 };
-/* Fiche animée : décor (celui du géologue pour tous, à la demande de l'utilisateur) et personnage détouré (cut-<id>). LAMP = place de la lampe dans l'image détourée, en %, puis taille du halo (à remplir pour chacun, casque ou non). */
-export const LAMP = { geologue: [60, 4.4], leader: [62.5, 22, 46], eclaireur: [71, 8], garde: [61, 24.7, 40] };
+/* Fiche animée : décor (celui du géologue pour tous, à la demande de l'utilisateur) et personnage détouré (cut-<id>). LAMP = place de la lampe dans l'image détourée, en %, puis taille du halo, puis place d'une 2e lampe (à remplir pour chacun, casque ou non). */
+export const LAMP = { geologue: [60, 4.4], leader: [62.5, 22, 46], eclaireur: [71, 8], garde: [61, 24.7, 40], medecin: [42.3, 5.1, 52, 73.7, 6] };
 /* cadrage particulier (accroupie, fusil qui dépasse) : haut et hauteur sur la fiche (en %), taille du pion par rapport aux autres */
 export const POSE = { eclaireur: [30, 65, .68], garde: [6, 116, 1.03] };
 export function live(id, show) {
   const c = ART.url('cut-' + id), b = ART.url('bg-' + id) || ART.url('bg-geologue'); if (!c || !b) return portrait(id, '', true); const l = LAMP[id] || [55, 5];
-  return `<div class="live ${show ? 'show' : ''}"><div class="lbg"><img src="${b}" alt=""><i class="fog"></i></div><div class="lpar"${POSE[id] ? ` style="top:${POSE[id][0]}%;height:${POSE[id][1]}%"` : ''}><div class="lid"><img class="sil" src="${c}" alt=""><img class="pic" src="${c}" alt=""><i class="lbeam" style="left:${l[0]}%;top:${l[1]}%;width:${l[2] || 78}%"></i></div></div><i class="fog f2"></i></div>`;
+  return `<div class="live ${show ? 'show' : ''}"><div class="lbg"><img src="${b}" alt=""><i class="fog"></i></div><div class="lpar"${POSE[id] ? ` style="top:${POSE[id][0]}%;height:${POSE[id][1]}%"` : ''}><div class="lid"><img class="sil" src="${c}" alt=""><img class="pic" src="${c}" alt="">${[l, l[3] && [l[3], l[4], l[2]]].filter(Boolean).map(q => `<i class="lbeam" style="left:${q[0]}%;top:${q[1]}%;width:${q[2] || 78}%"></i>`).join('')}</div></div><i class="fog f2"></i></div>`;
 }
 export function portrait(id, cls = '', full = false) {
   const w = WHO[id], u = (full && ART.url('full-' + id)) || ART.url('portrait-' + id);
