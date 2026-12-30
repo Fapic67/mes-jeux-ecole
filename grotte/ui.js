@@ -7,7 +7,7 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 2;
+export const APPV = 3;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
@@ -49,7 +49,7 @@ function home() {
   app.innerHTML = `<section class="home"><div><h1>${a}<b>${b || ''}</b></h1><p class="tag">Quelque part sous la roche, une sortie. Trouvez-la avant que les lampes s’éteignent.</p></div>
   <div class="card glass lens"><label class="field">${svg('user')}<input id="nm" maxlength="14" placeholder="Ton prénom" value="${esc(me)}" autocomplete="off"></label>
   ${last ? `<button class="btn main" data-a="resume">Reprendre la partie</button><button class="btn" data-a="create">Créer une partie</button>` : `<button class="btn main" data-a="create">Créer une partie</button>`}
-  <label class="field code"><input id="cd" maxlength="7" placeholder="Code de la partie" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="join">Rejoindre</button></label>
+  <label class="field code"><input id="cd" maxlength="7" placeholder="Code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="join">Rejoindre</button></label>
   <div class="row"><button class="btn sp" data-a="solo">Seul</button><button class="ico btn" data-a="book" aria-label="Règles">${svg('book')}</button><button class="ico btn" data-a="snd" aria-label="Son">${svg(A.on ? 'sound' : 'mute')}</button></div></div></section>`;
   const q = new URLSearchParams(location.search).get('p'); if (q) $('#cd').value = N.cleanCode(q);
   lenses();

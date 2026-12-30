@@ -14,7 +14,7 @@ export const WHO = {
 export const TILE = {
   start: ['Gouffre', 1, 'Le point de chute. Aucun danger particulier.'],
   exit: ['Sortie', 1, 'Cachée dans les six dernières tuiles. On y est en sécurité.'],
-  plain: ['Galerie', 16, 'Rien à signaler. Profites-en.'],
+  plain: ['Galerie', 16, 'Rien à signaler.'],
   flood: ['Inondable', 8, 'Inondation : 1 blessure. Ensuite il faut nager pour y entrer.'],
   gas: ['Émanations', 8, 'Gaz : 2 blessures, et autant en y entrant jusqu’au prochain danger.'],
   cave: ['Éboulement', 12, 'S’effondre si le dé tombe sur l’un de ses deux chiffres : 3 blessures.'],
