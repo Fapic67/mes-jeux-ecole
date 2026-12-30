@@ -169,3 +169,12 @@ Now the alpha mask of exactly this image: same size, same framing, same position
 ```
 Now the empty background for his card, vertical 3:4, same illustration style: a gloomy bluish cavern with layered brown-grey rock strata and a few pale crystals in the walls, wet floor, thin mist, very dark edges, a slightly lighter empty area in the centre where the character will stand. No person, no equipment, no text, no logo, no frame.
 ```
+
+## Style choisi par l'utilisateur : peint à la main, façon série « Arcane » (League of Legends)
+
+Remplace le style gouache. **Ne plus joindre l'image du plongeur** (ancien style) ; la première image réussie dans ce style devient la référence. Bloc STYLE à mettre dans chaque prompt :
+
+```
+STYLE: hand-painted look inspired by the animated series Arcane. Visible, confident brush strokes on skin, cloth and metal; angular planes of colour sculpting the face; expressive, slightly stylised realistic proportions; strong cinematic light with teal-blue shadows and warm amber highlights; thin painted edge lines, no thick black outline; worn, scratched, lived-in equipment. A finished 2D digital painting, not a photo, not a smooth plastic 3D render.
+```
+Personnage original : ne représenter aucun personnage de la série. Fond magenta, masque et décor : comme pour le géologue détouré ci-dessus.
