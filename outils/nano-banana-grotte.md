@@ -307,3 +307,20 @@ STYLE: hand-painted look inspired by the animated series Arcane. Visible, confid
 
 BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), also visible between the hand and the dynamite. No floor, no shadow, no mist, no gradient. No magenta or pink on the character, no glow around the lamp. No text, no logo.
 ```
+
+- Plongeur : combinaison baissée à la taille, torse nu musclé, cheveux mouillés plaqués, yeux bleus, il tient une bouteille de plongée. Pas de casque, lampe de plongée sur la sangle.
+```
+The attached image is the STYLE REFERENCE only: copy its hand-painted brush strokes, light, line and level of finish. Create a completely new person, not this one.
+
+Vertical 2:3, one single character, FULL BODY from the top of the hair to the boots, three-quarter front view facing right, nothing cropped, empty margin on all four sides.
+
+CHARACTER: the diver of a cave expedition, an adult man of about 35, athletic and muscular swimmer's build, broad shoulders, light stubble, striking blue eyes, calm confident look. Dark hair, wet and slicked back flat against the head. NO helmet, no hood, bare head. He has just come out of the water: wet skin with a few drops and highlights, a couple of old scars.
+
+OUTFIT: dark blue-grey neoprene wetsuit pulled down to the waist, bare chest, the empty sleeves hanging at the hips, worn yellow bands on the suit. Wide diving belt with lead weights and a small knife in its sheath, diving mask with a yellow strap hanging around the neck, one diagonal webbing strap across the chest, diving watch, neoprene boots. A small lit diving flashlight clipped to the chest strap near the left shoulder, warm amber light.
+
+ACTION: he holds a scratched yellow steel diving cylinder by its valve in one hand, hanging along his leg, complete with its valve, regulator and a short coiled black hose. The other arm is relaxed, slightly away from the body. Correct anatomy, hand clearly gripping the valve, the whole cylinder visible and not hidden by the leg.
+
+STYLE: hand-painted look inspired by the animated series Arcane. Visible, confident brush strokes on skin, cloth and metal; angular planes of colour sculpting the face and muscles; expressive, slightly stylised realistic proportions; strong cinematic light with teal-blue shadows and warm amber highlights; cool rim light so the dark suit stays readable; thin painted edge lines, no thick black outline; worn, scratched, lived-in equipment. A finished 2D digital painting, not a photo, not a smooth plastic 3D render. Original character, not anyone from a series, film or game.
+
+BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), also visible between the arms, the hose and the body. No water, no puddle, no floor, no shadow, no mist, no gradient. No magenta or pink reflection on the wet skin or on the metal, no glow around the lamp. No text, no logo.
+```
