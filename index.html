@@ -1919,15 +1919,26 @@ function renderSettings(){renderPage()}
 /* ---------- Mise à jour forcée ---------- */
 function installedVersion(){if(!window.caches)return Promise.resolve("");return caches.keys().then(function(k){return k.filter(function(x){return x.indexOf("jeux-ecole-")===0}).map(function(x){return x.slice(11)}).join(", ")}).catch(function(){return ""})}
 function showVersion(){try{famMenu()}catch(e){}installedVersion().then(function(v){$("s-ver").textContent=v||"(pas encore installée hors-ligne)"})}
+function hardUpdate(){var jobs=[];if(window.caches)jobs.push(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf("jeux-ecole-")===0}).map(function(x){return caches.delete(x)}))}));
+ if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){return !/\/(haiku|grotte)\//.test(r.scope)}).map(function(r){return r.unregister()}))}));
+ // rafraîchit aussi le cache HTTP du navigateur (GitHub Pages : 10 min) pour les scripts chargés par la page
+ ["index.html","sync.js","jeux/allemand-mots.js","jeux/clavier.js"].forEach(function(f){jobs.push(fetch(f,{cache:"reload"}).catch(function(){}))});
+ try{saveP()}catch(e){}
+ return Promise.all(jobs).then(function(){location.replace(location.pathname+"?maj="+Date.now())})}
+function onlineVersion(){return fetch("sw.js?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var m=t.match(/VERSION = "([^"]+)"/);if(!m)throw 0;return m[1]})}
 $("s-upd").onclick=function(){var b=this,st=$("s-updst");b.disabled=true;st.textContent="Vérification…";
- fetch("sw.js?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
-  var m=t.match(/VERSION = "([^"]+)"/),online=m?m[1]:"?";st.textContent="Version en ligne : "+online+". Mise à jour…";
-  var jobs=[];if(window.caches)jobs.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));
-  if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
-  // rafraîchit aussi le cache HTTP du navigateur (GitHub Pages : 10 min) pour les scripts chargés par la page
-  ["index.html","sync.js","jeux/allemand-mots.js","jeux/clavier.js"].forEach(function(f){jobs.push(fetch(f,{cache:"reload"}).catch(function(){}))});
-  return Promise.all(jobs).then(function(){location.replace(location.pathname+"?maj="+Date.now())})
+ onlineVersion().then(function(online){st.textContent="Version en ligne : "+online+". Mise à jour…";return hardUpdate()
  }).catch(function(){b.disabled=false;st.textContent="⚠️ Pas de connexion internet : réessaie quand tu es en ligne."})};
+/* Mise à jour automatique (à la demande de l'utilisateur) : à l'ouverture et au retour dans l'appli (hors partie),
+   si la version en ligne n'est pas celle installée, mise à jour complète tout de suite (une tentative par version et par 5 min). */
+var AUPD=false;
+function autoUpdate(){if(AUPD||!window.caches||!navigator.onLine)return;if(GAMES[cur]||OV.length)return;AUPD=true;
+ Promise.all([onlineVersion(),installedVersion()]).then(function(a){var on=a[0],inst=a[1];
+  if(!inst||inst.split(", ").indexOf(on)>=0)return;
+  var t=(ls("upd_try")||"").split("|");if(t[0]===on&&Date.now()-(+t[1]||0)<300000)return;
+  if(GAMES[cur]||OV.length)return;
+  ls("upd_try",on+"|"+Date.now());$("updov").hidden=false;return hardUpdate()
+ }).catch(function(){}).then(function(){AUPD=false})}
 function openSettings(already){PG=[];renderPage();if(!already)openOv("settings")}
 $("gear").onclick=$("gear2").onclick=function(){var p=prof();if(p.admin&&ADM_OK===p.id&&$("v-profil").classList.contains("on")===false){openSettings();return}checkCode(openSettings)};
 $("sclose").onclick=function(){var i=OV.indexOf("settings");if(i<0)return;var n=OV.length-i;
@@ -2004,8 +2015,10 @@ if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",function(){if(!hadSW||reloaded)return;reloaded=true;
   if(GAMES[cur])pendingReload=true;else location.reload()});
  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){r.update()}).catch(function(){})});
- document.addEventListener("visibilitychange",function(){if(!document.hidden)navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()})})}
+ document.addEventListener("visibilitychange",function(){if(!document.hidden){navigator.serviceWorker.getRegistration().then(function(r){r&&r.update()});setTimeout(autoUpdate,300)}})}
+setTimeout(autoUpdate,300);
 </script>
+<div id="updov" hidden style="position:fixed;inset:0;z-index:9999;background:#121a3a;color:#f7e3a1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:600 24px Fredoka,system-ui,sans-serif"><div style="font-size:64px">🔄</div>Mise à jour de Ludea…</div>
 <script src="sync.js"></script>
 <script>// après chaque synchronisation : redessiner l'écran affiché (profils ajoutés, étoiles, réglages venus d'un autre téléphone)
 bonusMigrate();pendRestore();if(!(window.SYNC&&SYNC.fam))econX1();

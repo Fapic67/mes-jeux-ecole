@@ -102,6 +102,7 @@ Paramètres → 📱 Application → 💾 Sauvegarde (rangée dans Application �
 
 ## Mise à jour
 - `sw.js` installe les fichiers avec `cache:"reload"` (sinon le cache HTTP de GitHub Pages, `max-age=600`, pouvait mélanger nouvel `index.html` et ancien `sync.js` pendant 10 min). La restauration automatique de l'APK (`FRESH`) est ignorée si `sync_join` est posé.
+**Mise à jour automatique** (à la demande de l'utilisateur, `autoUpdate`) : à l'ouverture et à chaque retour dans l'appli, hors partie et sans fenêtre ouverte, la version en ligne (`sw.js` sans cache) est comparée au cache installé `jeux-ecole-vXX` ; différente → écran « 🔄 Mise à jour de Ludea… » (`#updov`) et mise à jour complète `hardUpdate` (caches de Ludea vidés, service worker désinscrit — pas ceux de Haïku/grotte —, rechargement en `?maj=`) ; une tentative par version et par 5 min (`upd_try`).
 Paramètres → carte « Application » : affiche la version en cache (`jeux-ecole-vXX`) et un bouton « Mettre à jour maintenant » qui vérifie la connexion (fetch `sw.js` no-store), supprime les caches, désinscrit le service worker puis recharge. Le localStorage (étoiles, réglages) est conservé.
 
 ## Design system tactile
