@@ -144,3 +144,28 @@ Same illustration style, same framing, same cavern, same light and same line as 
 - médecin : `an expedition medic, woman about 40, East Asian, calm and kind. White helmet with a small red cross and a lit headlamp, dark caving suit with worn white bands, first aid bag across the shoulder, a roll of bandage in one hand.`
 - garde du corps : `a bodyguard, man about 45, very broad shoulders, shaved head, scar on one cheek. Red helmet with a lit headlamp, reinforced dark caving suit with worn red bands, thick shoulder and forearm pads, heavy metal bar in one hand, protective stance, stern look.`
 - leader : `an expedition leader, woman about 55, silver hair tied back, weathered face. Green helmet with a lit headlamp, dark caving suit with worn green bands, walkie-talkie in one hand, folded map in the belt, upright posture, determined look.`
+
+## Personnage détouré, animé par-dessus sa carte (demande de l'utilisateur, essai avec le géologue)
+
+Nano Banana ne livre pas de vraie transparence : fond magenta uni, retiré ensuite par nous. Trois messages dans la même conversation, avec l'image du plongeur jointe au premier. Pour le grimpeur (casque rose), remplacer le magenta par un vert pur (#00FF00).
+
+1. Personnage :
+```
+Use the attached image as the exact style reference (same line, same brushwork, same palette, same light), but draw a completely new person.
+
+Vertical 2:3 image. One single character, FULL BODY from helmet to boots, three-quarter front view, standing in a relaxed pose, both arms slightly away from the body. The whole figure is visible, nothing cropped, with empty margin on all four sides.
+
+CHARACTER: a geologist, man about 60, short grey beard, round glasses, curious look. Sand-coloured helmet with a lit headlamp, brown-grey caving suit with worn sand-coloured bands, sturdy boots, rock hammer in one hand, a small pale crystal in the other.
+
+CUT-OUT: the character is isolated on a perfectly flat, uniform pure magenta background (#FF00FF), ready for an alpha mask. Crisp, clean, closed outline. No scenery, no ground, no shadow on the background, no mist, no glow, no light beam from the headlamp, no gradient. No magenta or pink anywhere on the character, and no magenta reflections. The gaps between arms and body show the same flat magenta.
+
+Flat 2D illustration, not a 3D render, not a photo. No text, no logo, no frame. Original character design.
+```
+2. Masque alpha :
+```
+Now the alpha mask of exactly this image: same size, same framing, same position, same silhouette. The character is a solid pure white shape, everything else is solid pure black, including the gaps between arms and body. No grey, no shading, no inner details, no outline.
+```
+3. Décor vide de la carte :
+```
+Now the empty background for his card, vertical 3:4, same illustration style: a gloomy bluish cavern with layered brown-grey rock strata and a few pale crystals in the walls, wet floor, thin mist, very dark edges, a slightly lighter empty area in the centre where the character will stand. No person, no equipment, no text, no logo, no frame.
+```

@@ -7,7 +7,7 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 4;
+export const APPV = 5;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
@@ -71,7 +71,7 @@ async function enter(c, opt = {}) {
   busyOpen = false;
 }
 async function leave(wipe) { const r = room; room = null; G = V = null; gid = null; Q = []; if (wipe) { delete localStorage.gr_room; history.replaceState(null, '', location.pathname); } r && r.leave(false); close(); home(); }
-async function landscape() { if (matchMedia('(pointer:coarse)').matches) try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); await screen.orientation.lock('landscape'); } catch {} }
+async function landscape() { if (window.Capacitor) return; if (matchMedia('(pointer:coarse)').matches) try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); await screen.orientation.lock('landscape'); } catch {} }
 
 /* ---- salon ---- */
 const host = () => Object.entries(room.docs).filter(([, d]) => d.host).sort((a, b) => a[0] < b[0] ? -1 : 1)[0] || [];
@@ -225,6 +225,8 @@ const DO = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) { const f = DO[b.dataset.a]; f && f(b); } else if (e.target === over && !over.dataset.lock) close(); });
 document.addEventListener('pointerdown', () => A.start(), { once: true });
+/* bouton retour de l'appli Android : vrai = le jeu s'en est occupé */
+window.grBack = () => { if (over.classList.contains('on')) { if (!over.dataset.lock) close(); return true; } if (scr === 'home') return false; scr === 'lobby' ? DO.leave() : DO.menu(); return true; };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !over.dataset.lock) close(); if (e.key === 'Enter' && e.target.id === 'cd') DO.join(); });
 addEventListener('resize', () => { if (scr === 'game') { S.insets(70, Math.min(276, innerWidth * .34)); hud(); } else lenses(); });
 function tapTile(x, y) { if (scr !== 'game' || !V || over.classList.contains('on')) return; const t = V.tiles[x + ',' + y]; if (t) info(t); }
