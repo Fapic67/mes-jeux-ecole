@@ -178,3 +178,12 @@ Remplace le style gouache. **Ne plus joindre l'image du plongeur** (ancien style
 STYLE: hand-painted look inspired by the animated series Arcane. Visible, confident brush strokes on skin, cloth and metal; angular planes of colour sculpting the face; expressive, slightly stylised realistic proportions; strong cinematic light with teal-blue shadows and warm amber highlights; thin painted edge lines, no thick black outline; worn, scratched, lived-in equipment. A finished 2D digital painting, not a photo, not a smooth plastic 3D render.
 ```
 Personnage original : ne représenter aucun personnage de la série. Fond magenta, masque et décor : comme pour le géologue détouré ci-dessus.
+
+### Prompt court, une fois le géologue joint comme référence
+```
+Use the attached image as the exact style reference: same hand-painted brush strokes, same light, same line, same proportions, same scale and same framing. Draw a completely new person.
+Vertical 2:3, one single character, FULL BODY from helmet to boots, three-quarter front view facing right, nothing cropped, empty margin on all four sides.
+CUT-OUT: perfectly flat, uniform pure magenta background (#FF00FF). Crisp closed silhouette. No scenery, no ground, no shadow, no mist, no light beam, no glow. No magenta or pink on the character. No text, no logo, no frame.
+CHARACTER: …
+```
+Le masque alpha n'est plus nécessaire. Ensuite : décor 3:4 et portrait 1:1, comme pour le géologue.
