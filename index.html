@@ -507,7 +507,6 @@ body.rw-shop #purse{display:none!important}
   <div class="mid">
     <button class="game" data-play="apprends"><span class="ic" data-e="🎓">🎓</span><span>Apprends les notes<small>Une note après l'autre, étape par étape</small></span></button>
     <button class="game" data-play="oreille"><span class="ic" data-e="👂">👂</span><span>Aigu ou grave ?<small>Écoute deux notes : ça monte ou ça descend ?</small></span></button>
-    <button class="game" data-play="placer"><span class="ic" data-e="✏️">✏️</span><span>Place la note<small>Pose la note à la bonne place sur la portée</small></span></button>
     <button class="game" data-play="vitesse"><span class="ic" data-e="🏃">🏃</span><span>La course des notes<small>Trouve la note avant qu'elle arrive à la clé !</small></span></button>
     <button class="game" data-play="note"><span class="ic icimg" data-e="🎼"><img src="icons/menu/note.webp" alt="" draggable="false"></span><span>Trouve la note<small>Lis les notes et découvre le morceau</small></span></button>
   </div>
@@ -879,7 +878,7 @@ var GAMES={
  reparateur:{t:"Le robot réparateur",app:"robot",start:3,subj:"logique",eco:"reparateur"},
  apprends:{t:"Apprends les notes",app:"notes",start:1,subj:"musique",eco:"apprends"},
  oreille:{t:"Aigu ou grave ?",app:"notes",start:2,subj:"musique",eco:"oreille"},
- placer:{t:"Place la note",app:"notes",start:4,subj:"musique",eco:"placer"},
+ placer:{t:"Place la note",app:"notes",start:4,subj:"musique",eco:"placer",old:1}, // retiré du menu pour le moment (à la demande de l'utilisateur)
  vitesse:{t:"La course des notes",app:"notes",start:3,subj:"musique",eco:"vitesse"},
  note:{t:"Trouve la note",app:"musique",subj:"musique",eco:"note"},
  heure:{t:"Quelle heure est-il ?",app:"heure",subj:"maths",eco:"heure"},
@@ -1352,7 +1351,7 @@ var LVLS=[
  {id:"jours",o:FDM},{id:"femplu",o:FDM},{id:"formes",o:FDM},{id:"puzzle",o:FDM},{id:"position",o:FDM},{id:"corps",o:FDM},{id:"drapeau",o:FDM},
  {id:"code",o:FDM,set:function(pid,v){ls("code_lvl",String(v))}},
  {id:"apprends",prog:1,o:[[1,"Étape 1"],[2,"Étape 2"],[3,"Étape 3"],[4,"Étape 4"],[5,"Étape 5"],[6,"Étape 6"],[7,"Étape 7"],[8,"Étape 8"],[9,"Étape 9"],[10,"Révision"]]},
- {id:"oreille",o:FDM},{id:"placer",o:[[1,"Do à sol"],[2,"Do à do aigu"],[3,"Do à sol aigu"]]},{id:"vitesse",o:[[1,"Do à sol"],[2,"Do à do aigu"],[3,"Do à sol aigu"]]},
+ {id:"oreille",o:FDM},{id:"vitesse",o:[[1,"Do à sol"],[2,"Do à do aigu"],[3,"Do à sol aigu"]]},
  {id:"note",o:[["facile","Facile"],["moyen","Moyen"]],set:function(pid,v){ls("mus_niv",v)}},
  {id:"robot",prog:1,o:lvlN(12)},{id:"boucles",prog:1,o:lvlN(12)},{id:"reparateur",prog:1,o:lvlN(12)},
  {id:"chenille",prog:1,o:lvlN(8)},
