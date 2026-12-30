@@ -241,3 +241,20 @@ STYLE: hand-painted look inspired by the animated series Arcane. Visible, confid
 
 BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), no floor, no shadow, no mist, no gradient. No magenta or pink on the character, no light halo around her. No text, no logo.
 ```
+
+- Éclaireuse : jolie jeune femme, accroupie, casquette à l'envers, tenue noire (à l'intégration : personnage accroupi, réduire sa taille sur la fiche et le plateau).
+```
+The attached image is the STYLE REFERENCE only: copy its hand-painted brush strokes, light, line and level of finish. Create a completely new person, not this one.
+
+Square 1:1, one single character, FULL BODY, three-quarter front view facing right, nothing cropped, empty margin on all four sides.
+
+CHARACTER: the scout of a cave expedition, a pretty young woman of about 25, slim and athletic, short dark hair with a few strands falling on her face, lively alert eyes, slight smirk. Black baseball cap worn BACKWARDS, no helmet. All-black practical caving outfit: fitted black jacket zipped up, black cargo trousers, black knee pads, black climbing shoes, fingerless gloves, slim black backpack. Small worn violet details only: straps, laces, one armband. A small lit headlamp on an elastic strap over the cap, warm amber light. A compass in one hand.
+
+POSE: crouching low and ready to spring, one knee almost touching the ground, one hand resting on the ground with fingertips, the other holding the compass, head up, looking ahead to the right. Both feet clearly visible.
+
+IMPORTANT: the black clothes must stay readable on a dark background: visible folds, cool teal-blue rim light along the edges, dark grey highlights, never a flat black shape.
+
+STYLE: hand-painted look inspired by the animated series Arcane. Visible, confident brush strokes on skin, cloth and metal; angular planes of colour sculpting the face; expressive, slightly stylised realistic proportions; strong cinematic light with teal-blue shadows and warm amber highlights; thin painted edge lines, no thick black outline; worn, scratched, lived-in equipment. A finished 2D digital painting, not a photo, not a smooth plastic 3D render. Original character, not anyone from the series.
+
+BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), no floor, no shadow, no mist, no gradient. No magenta or pink on the character, no glow around the lamp. No text, no logo.
+```
