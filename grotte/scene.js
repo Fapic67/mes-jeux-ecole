@@ -3,7 +3,7 @@
 import { DX, DY, edge } from './engine.js';
 import { iso, RISE } from './shape.js';
 import { TINT, TYPE_ICON, drawIcon, drawDie } from './icons.js';
-import { WHO, LAMP, POSE, TOSS, toss } from './data.js';
+import { WHO, LAMP, POSE } from './data.js';
 import { ART } from './art.js';
 
 let cv, g, W, H, dpr, dark, dg, st = null, act = -1, ghost = null, slots = [], fl = [], falls = {}, pawns = {}, horrors = {}, tex = {}, dust = [];
@@ -123,7 +123,7 @@ function man(p, u, s) {
   if (on) { g.globalAlpha = .5 + Math.sin(s * 3) * .2; spr(glow(rgbOf(col)), x, y, r * 6, r * 3.4); g.globalAlpha = 1; }
   g.strokeStyle = col; g.lineWidth = Math.max(2, u * .018); g.beginPath(); g.ellipse(x, y, r, r * .48, 0, 0, 7); g.stroke();
   const acting = up && p.act > performance.now(), i = pic(c.id, up ? (acting ? 'act' : '') : 'down'), own = ART.img['pawn-' + c.id], h = u * (own ? .72 * (POSE[c.id] && up ? POSE[c.id][2] : 1) : .62), w = h * i.width / i.height; g.globalAlpha = c.hidden ? .4 : up ? 1 : .8;
-  if (up) { const hop = Math.abs(Math.sin(s * 10)) * h * .06 * (p.go || 0), tl = Math.sin(s * 10) * .06 * (p.go || 0), br = 1 + Math.sin(s * 1.9 + c.i * 1.7) * .008; g.save(); g.translate(x, y + 2 - hop); g.rotate(tl); g.scale(p.flip ? -1 : 1, br); g.drawImage(i, -w / 2, -h, w, h); const ob = TOSS[c.id] && ART.img['prop-' + c.id]; if (ob) { const [z, n] = toss(s), T = TOSS[c.id], m = w * T[3] / 100; g.save(); g.translate(w * (T[0] / 100 - .5), -h * (1 - (T[1] + (T[2] - T[1]) * z) / 100)); g.rotate(1.08 + n * 2 * Math.PI); g.drawImage(ob, -m / 2, -m * ob.height / ob.width / 2, m, m * ob.height / ob.width); g.restore(); } if (own) { g.globalCompositeOperation = 'lighter'; const l = LAMP[c.id] || [55, 5]; for (const q of l[3] ? [l, [l[3], l[4]]] : [l]) spr(glow('255,225,160'), w * (q[0] / 100 - .5), -h * (1 - q[1] / 100), u * (l[3] ? .13 : .17)); } g.restore(); } else if (ART.img['pawn-' + c.id + '-down']) g.drawImage(i, x - w / 2, y - h * .7, w, h); else { g.save(); g.translate(x, y - r * .5); g.rotate(Math.PI / 2); g.drawImage(i, -w / 2, -h / 2, w, h); g.restore(); }
+  if (up) { const hop = Math.abs(Math.sin(s * 10)) * h * .06 * (p.go || 0), tl = Math.sin(s * 10) * .06 * (p.go || 0), br = 1 + Math.sin(s * 1.9 + c.i * 1.7) * .008; g.save(); g.translate(x, y + 2 - hop); g.rotate(tl); g.scale(p.flip ? -1 : 1, br); g.drawImage(i, -w / 2, -h, w, h); if (own) { g.globalCompositeOperation = 'lighter'; const l = LAMP[c.id] || [55, 5]; for (const q of l[3] ? [l, [l[3], l[4]]] : [l]) spr(glow('255,225,160'), w * (q[0] / 100 - .5), -h * (1 - q[1] / 100), u * (l[3] ? .13 : .17)); } g.restore(); } else if (ART.img['pawn-' + c.id + '-down']) g.drawImage(i, x - w / 2, y - h * .7, w, h); else { g.save(); g.translate(x, y - r * .5); g.rotate(Math.PI / 2); g.drawImage(i, -w / 2, -h / 2, w, h); g.restore(); }
   g.globalAlpha = 1; if (up && !ART.img['pawn-' + c.id]) { g.globalCompositeOperation = 'lighter'; spr(glow('255,225,160'), x, y - h * .83, u * .2); g.globalCompositeOperation = 'source-over'; }
 }
 function gestures(el) {

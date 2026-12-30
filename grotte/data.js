@@ -50,9 +50,6 @@ const GEAR = {
 export const LAMP = { geologue: [60, 4.4], leader: [62.5, 22, 46], eclaireur: [71, 8], garde: [61, 24.7, 40], medecin: [42.3, 5.1, 52, 73.7, 6], ingenieur: [61.3, 23.5, 42], plongeur: [74.1, 26.9, 46], grimpeur: [66.9, 23.8, 44] };
 /* gouttes d'eau qui se forment et tombent : [x, y] en % */
 const DROPS = { plongeur: [[45.5, 13.6], [92, 58.6], [8.5, 66.8]] };
-/* objet lancé en l'air (prop-<id>) : x, y dans la main, y en haut, largeur, en % de l'image détourée ; toss(s) = [hauteur 0..1, tours] */
-export const TOSS = { ingenieur: [90.5, 17.5, -3, 19.3] }, TOSST = 1.7;
-export function toss(s) { const p = (s / TOSST % 1 - .12) / .76; return p <= 0 || p >= 1 ? [0, 0] : [4 * p * (1 - p), p * 2]; }
 /* cadrage particulier (accroupie, fusil qui dépasse) : haut et hauteur sur la fiche (en %), taille du pion par rapport aux autres, centre en x sur la fiche */
 export const POSE = { eclaireur: [30, 65, .68], garde: [6, 116, 1.03], ingenieur: [10, 108, 1, 40] };
 /* visage sur l'image détourée, en % : centre x, centre y, hauteur de la tête ; sert au zoom lent de la fiche */
@@ -60,7 +57,7 @@ const FACE = { garde: [46, 10, 16], leader: [47, 8.5, 16], plongeur: [58, 7.5, 1
 function zoom(id) { const [x, y, h] = FACE[id] || [50, 9, 17], [top, H] = POSE[id] || [8, 116]; return `transform-origin:${x}% ${y}%;--zx:${50 - x}%;--zy:${((38 - top) / H * 100 - y).toFixed(1)}%;--zk:${(3800 / h / H).toFixed(2)}`; }
 export function live(id, show) {
   const c = ART.url('cut-' + id), b = ART.url('bg-' + id) || ART.url('bg-geologue'); if (!c || !b) return portrait(id, '', true); const l = LAMP[id] || [55, 5];
-  return `<div class="live ${show ? 'show' : ''}"><div class="lbg"><img src="${b}" alt=""><i class="fog"></i></div><div class="lpar"${POSE[id] ? ` style="top:${POSE[id][0]}%;height:${POSE[id][1]}%;left:${POSE[id][3] || 47}%"` : ''}><div class="zoom" style="${zoom(id)}"><div class="lid"><img class="sil" src="${ART.url('sil-' + id) || c}" alt=""><img class="pic" src="${c}" alt="">${[l, l[3] && [l[3], l[4], l[2]]].filter(Boolean).map(q => `<i class="lbeam" style="left:${q[0]}%;top:${q[1]}%;width:${q[2] || 78}%"></i>`).join('')}${TOSS[id] ? `<div class="lprop" style="left:${TOSS[id][0]}%;top:${TOSS[id][1]}%;width:${TOSS[id][3]}%;height:100%;--up:${TOSS[id][2] - TOSS[id][1]}%"><img src="${ART.url('prop-' + id)}" alt=""></div>` : ''}${(DROPS[id] || []).map(([x, y], i) => `<i class="drop" style="left:${x}%;top:${y}%;animation-delay:${.7 + i * 1.15}s;animation-duration:${2.9 + i * .8}s"></i>`).join('')}</div></div></div><i class="fog f2"></i></div>`;
+  return `<div class="live ${show ? 'show' : ''}"><div class="lbg"><img src="${b}" alt=""><i class="fog"></i></div><div class="lpar"${POSE[id] ? ` style="top:${POSE[id][0]}%;height:${POSE[id][1]}%;left:${POSE[id][3] || 47}%"` : ''}><div class="zoom" style="${zoom(id)}"><div class="lid"><img class="sil" src="${ART.url('sil-' + id) || c}" alt=""><img class="pic" src="${c}" alt="">${[l, l[3] && [l[3], l[4], l[2]]].filter(Boolean).map(q => `<i class="lbeam" style="left:${q[0]}%;top:${q[1]}%;width:${q[2] || 78}%"></i>`).join('')}${(DROPS[id] || []).map(([x, y], i) => `<i class="drop" style="left:${x}%;top:${y}%;animation-delay:${.7 + i * 1.15}s;animation-duration:${2.9 + i * .8}s"></i>`).join('')}</div></div></div><i class="fog f2"></i></div>`;
 }
 export function portrait(id, cls = '', full = false) {
   const w = WHO[id], u = (full && ART.url('full-' + id)) || ART.url('portrait-' + id);
