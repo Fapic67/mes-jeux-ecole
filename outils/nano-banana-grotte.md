@@ -324,3 +324,22 @@ STYLE: hand-painted look inspired by the animated series Arcane. Visible, confid
 
 BACKGROUND: perfectly flat, uniform pure magenta (#FF00FF), also visible between the arms, the hose and the body. No water, no puddle, no floor, no shadow, no mist, no gradient. No magenta or pink reflection on the wet skin or on the metal, no glow around the lamp. No text, no logo.
 ```
+
+- Grimpeuse : femme asiatique, séduisante, veste ouverte sur un débardeur échancré, cordes en bandoulière, grappin à la ceinture, gants d'escalade, pouce levé. **Fond vert** (sa couleur est le rose).
+```
+The attached image is the STYLE REFERENCE only: copy its hand-painted brush strokes, light, line and level of finish. Create a completely new person, not this one. Do NOT copy its background colour.
+
+Vertical 2:3, one single character, FULL BODY from the top of the hair to the shoes, three-quarter front view facing right, nothing cropped, empty margin on all four sides.
+
+CHARACTER: the climber of a cave expedition, an attractive East Asian woman of about 30, athletic climber's build with toned arms and shoulders, black hair in a loose messy bun with strands falling around the face, dark eyes, playful confident smile, looking towards the viewer. NO helmet, bare head.
+
+OUTFIT: worn dark grey climbing jacket, open, with rolled-up sleeves, over a fitted black scoop-neck tank top with an open neckline, small pendant on a cord. Slim dark climbing trousers with worn magenta-pink side bands, knee pads, climbing harness with carabiners and a chalk bag, climbing shoes. Magenta-pink details also on the straps and one armband. Fingerless leather climbing gloves with reinforced palms. A small lit flashlight clipped to the left shoulder strap, warm amber light.
+
+EQUIPMENT: two coils of climbing rope worn diagonally across the chest and shoulder, one beige, one pink. A steel three-pronged grappling hook hanging from her belt at the hip, complete and clearly visible.
+
+POSE: relaxed and self-assured, weight on one leg, one hand resting on the belt, the other hand raised at chest height in front of her to the right, giving a clear THUMBS UP. Correct anatomy: exactly five fingers, four folded fingers and the thumb pointing up.
+
+STYLE: hand-painted look inspired by the animated series Arcane. Visible, confident brush strokes on skin, cloth and metal; angular planes of colour sculpting the face; expressive, slightly stylised realistic proportions; strong cinematic light with teal-blue shadows and warm amber highlights; cool rim light so the dark clothes stay readable; thin painted edge lines, no thick black outline; worn, scratched, lived-in equipment. A finished 2D digital painting, not a photo, not a smooth plastic 3D render. Original character, not anyone from a series, film or game.
+
+BACKGROUND: perfectly flat, uniform pure GREEN (#00FF00), also visible between the arms, the ropes and the body. No floor, no shadow, no mist, no gradient. No green on the character, no green reflection, no glow around the lamp. No text, no logo.
+```
