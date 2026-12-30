@@ -7,7 +7,7 @@ import * as S from './scene.js';
 import * as N from './net.js';
 import * as A from './audio.js';
 
-export const APPV = 3;
+export const APPV = 4;
 const $ = q => document.querySelector(q), app = $('#app'), over = $('#over'), tgs = $('#targets');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const wait = ms => new Promise(r => { hurry = r; setTimeout(r, ms); }); let hurry = null;
@@ -119,7 +119,7 @@ function act(e) {
 }
 
 /* ---- effets, un par un ---- */
-const cn = (s, i) => WHO[s.cavers[i].id].n;
+const cn = (s, i) => WHO[s.cavers[i].id].n, fe = (s, i) => WHO[s.cavers[i].id].f ? 'e' : '';
 function say(t) { log.push(t); log = log.slice(-3); }
 function layer(h) { const d = document.createElement('div'); d.className = 'fxl'; d.innerHTML = h; d.onclick = () => hurry && hurry(); document.body.append(d); return d; }
 async function play() {
@@ -132,11 +132,11 @@ async function play() {
       case 'move': A.sfx.step(); S.focus(c.x, c.y); ms = 330; break;
       case 'dice': A.sfx.dice(); say(`${cn(V, f.who)} · ${WHY[f.why]} : ${f.v}${f.bonus ? ' + 1' : ''}, ${f.ok ? 'réussi' : 'raté'}`); el = layer(`<div class="dice ${f.ok ? 'ok' : 'ko'}"><div class="d glass">${die(f.v)}</div><p>${cn(V, f.who)} · ${WHY[f.why]}${f.bonus ? ' (+1)' : ''}</p></div>`); setTimeout(() => f.ok ? A.sfx.good() : A.sfx.bad(), 560); ms = 1350; break;
       case 'card': { const x2 = f.k.endsWith('2'), k = x2 ? f.k.slice(0, -1) : f.k, d = CARD[k], u = ART.url('card-' + k); A.sfx.card(); A.buzz([30, 40, 60]); S.fit(V); say(`Danger : ${d[0]}${x2 ? ' ×2' : ''}`); el = layer(`<div class="hcard glass" style="--c:${TINT[d[1]] || '#ffd58a'}">${u ? `<img src="${u}" alt="">` : svg(d[1], 1.4)}<h2>${d[0]}${x2 ? ' <b>×2</b>' : ''}</h2><p>${d[2]}</p></div>`); if (k === 'tremor') { S.rumble(3); A.sfx.rumble(); } document.body.classList.toggle('dark', k === 'out' || V.out); ms = 2300; break; }
-      case 'hurt': A.sfx.hurt(); A.buzz(90); S.focus(c.x, c.y); S.flash(c.x, c.y, 0xff3a2a); S.rumble(1.2); say(c.hp ? `${cn(V, f.who)} perd ${f.n} (${HURT[f.why]})` : `${cn(V, f.who)} tombe, inconscient`); el = document.createElement('div'); el.className = 'hurtv'; document.body.append(el); ms = 850; break;
-      case 'guard': say(`${cn(V, f.who)} est protégé par le garde du corps`); ms = 500; break;
+      case 'hurt': A.sfx.hurt(); A.buzz(90); S.focus(c.x, c.y); S.flash(c.x, c.y, 0xff3a2a); S.rumble(1.2); say(c.hp ? `${cn(V, f.who)} perd ${f.n} (${HURT[f.why]})` : `${cn(V, f.who)} tombe, inconscient${fe(V, f.who)}`); el = document.createElement('div'); el.className = 'hurtv'; document.body.append(el); ms = 850; break;
+      case 'guard': say(`${cn(V, f.who)} est protégé${fe(V, f.who)} par le garde du corps`); ms = 500; break;
       case 'heal': A.sfx.good(); S.flash(c.x, c.y, 0x8fffc0); say(`${cn(V, f.by)} soigne ${f.by === f.who ? 'ses plaies' : cn(V, f.who)}`); ms = 600; break;
       case 'dig': A.sfx.stone(); say('Éboulis dégagé'); ms = 500; break; case 'rope': A.sfx.good(); say('Corde posée'); ms = 500; break;
-      case 'hide': say(`${cn(V, f.who)} est bien caché`); ms = 400; break; case 'repel': A.sfx.horror(); S.flash(f.x, f.y, 0xff6050); say('L’horreur est repoussée'); ms = 700; break;
+      case 'hide': say(`${cn(V, f.who)} est bien caché${fe(V, f.who)}`); ms = 400; break; case 'repel': A.sfx.horror(); S.flash(f.x, f.y, 0xff6050); say('L’horreur est repoussée'); ms = 700; break;
       case 'dive': case 'surface': A.sfx.water(); say(f.t === 'dive' ? 'Le plongeur disparaît sous l’eau' : 'Le plongeur refait surface'); S.focus(c.x, c.y); ms = 600; break;
       case 'blast': A.sfx.boom(); A.buzz(200); S.rumble(4); S.flash(f.x + DX[f.d] / 2, f.y + DY[f.d] / 2, 0xffb060); say('Paroi ouverte à la dynamite'); ms = 900; break;
       case 'lead': say(`${cn(V, f.by)} donne un ordre à ${cn(V, f.who)}`); S.focus(c.x, c.y); ms = 450; break;
@@ -202,7 +202,7 @@ function book() {
   const B = { tour: `<div class="steps"><div><h3>Le but</h3>Trouver la sortie, cachée dans les six dernières tuiles, et y amener tout le monde avant la dernière lampe. Aucun abandonné : or. Un : argent. Deux : bronze. Trois : c’est perdu.</div><div><h3>Ton tour</h3>Deux points d’action.${li(['reveal', 1], ['explore', 1], ['move', 1], ['run', 2], ['heal', 2], ['swim', 2], ['squeeze', 2], ['dig', 2], ['rope', 2], ['hide', 2])}</div><div><h3>Effort</h3>Un troisième point, puis un jet à la fin du tour. Raté : une blessure.</div><div><h3>Jet de dé</h3>4 ou plus : réussi. Il en faut un pour la corde et pour se cacher.</div><div><h3>Fin de manche</h3>Les horreurs avancent d’une tuile vers la proie la plus proche, puis une carte Danger tombe. Chaque carte est une lampe de moins.</div><div><h3>À terre</h3>Sans point de vie, tu es inconscient. Un autre doit venir te soigner.</div></div>`,
     tuiles: `<div class="tgrid">${Object.entries(TILE).map(([k, [n, q, d]]) => `<div class="ti">${tileCard(demo(k))}<div><h3>${n}<small>×${q}</small></h3><p>${d}</p></div></div>`).join('')}</div>`,
     dangers: `<div class="tgrid">${Object.values(CARD).map(([n, i, d]) => `<div class="ti"><i style="color:${TINT[i] || '#ffd58a'}">${svg(i)}</i><div><h3>${n}</h3><p>${d}</p></div></div>`).join('')}</div>`,
-    icones: `<div class="tgrid">${[['rope', 'Corde', 'Rend une crevasse ou un toboggan franchissable, pour toujours. Six en tout.'], ['dynamite', 'Dynamite', 'Une paroi ouverte par l’ingénieur. Trois en tout.'], ['cave', 'Éboulis', 'Jeton plein : tuile bloquée. Il faut la dégager.'], ['water', 'Eau', 'Jeton plein : inondée. Il faut nager.'], ['gas', 'Gaz', 'Jeton plein : le gaz est actif jusqu’au prochain danger.'], ['lamp', 'Lampes', 'Manches restantes avant le noir complet.'], ['tiles', 'Pioche', 'Tuiles restantes, sortie comprise.']].map(([i, n, d]) => `<div class="ti"><i style="color:${TINT[i] || '#ffd58a'}">${svg(i)}</i><div><h3>${n}</h3><p>${d}</p></div></div>`).join('')}</div>` };
+    icones: `<div class="tgrid">${[['rope', 'Corde', 'Rend une crevasse ou un toboggan franchissable, pour toujours. Six en tout.'], ['dynamite', 'Dynamite', 'Une paroi ouverte par l’ingénieure. Trois en tout.'], ['cave', 'Éboulis', 'Jeton plein : tuile bloquée. Il faut la dégager.'], ['water', 'Eau', 'Jeton plein : inondée. Il faut nager.'], ['gas', 'Gaz', 'Jeton plein : le gaz est actif jusqu’au prochain danger.'], ['lamp', 'Lampes', 'Manches restantes avant le noir complet.'], ['tiles', 'Pioche', 'Tuiles restantes, sortie comprise.']].map(([i, n, d]) => `<div class="ti"><i style="color:${TINT[i] || '#ffd58a'}">${svg(i)}</i><div><h3>${n}</h3><p>${d}</p></div></div>`).join('')}</div>` };
   open(`<div class="modal glass book"><div class="seg">${[['tour', 'Règles'], ['tuiles', 'Tuiles'], ['dangers', 'Dangers'], ['icones', 'Icônes']].map(([k, n]) => `<button data-a="tab" data-id="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</div><div class="in">${B[tab]}</div></div>`);
 }
 

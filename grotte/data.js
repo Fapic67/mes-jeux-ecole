@@ -3,13 +3,13 @@ import { ART } from "./art.js";
 export const NAME = 'Last Lamp';
 export const WHO = {
   plongeur: { n: 'Plongeur', c: '#e6d34a', ic: 'dive', act: ['Plonger', 2, 'Disparais sous une tuile inondable. À ton prochain tour, ressors sur n’importe quelle autre.'], pas: ['Amphibie', 'Les inondations ne te blessent pas. Tu entres dans l’eau en marchant.'] },
-  eclaireur: { n: 'Éclaireur', c: '#b48cf0', ic: 'eye', act: ['Guide', 0, 'Trois fois par partie, défausse la tuile piochée et prends la suivante.'], pas: ['Furtivité', 'Les horreurs ne te voient pas et ne te blessent pas.'] },
+  eclaireur: { n: 'Éclaireuse', f: 1, c: '#b48cf0', ic: 'eye', act: ['Guide', 0, 'Trois fois par partie, défausse la tuile piochée et prends la suivante.'], pas: ['Furtivité', 'Les horreurs ne te voient pas et ne te blessent pas.'] },
   geologue: { n: 'Géologue', c: '#c8a27a', ic: 'dig', act: ['Excaver', 1, 'Dégage un éboulis sur ta tuile ou une tuile voisine.'], pas: ['Intuition', 'Une tuile d’avance : choisis toujours laquelle des deux poser.'] },
-  ingenieur: { n: 'Ingénieur', c: '#5b9cf2', ic: 'dynamite', act: ['Démolition', 2, 'Trois fois par partie, ouvre une paroi. L’explosion provoque un éboulement.'], pas: ['Prudent', 'Un éboulement ne te coûte qu’un point de vie.'] },
+  ingenieur: { n: 'Ingénieure', f: 1, c: '#5b9cf2', ic: 'dynamite', act: ['Démolition', 2, 'Trois fois par partie, ouvre une paroi. L’explosion provoque un éboulement.'], pas: ['Prudente', 'Un éboulement ne te coûte qu’un point de vie.'] },
   grimpeur: { n: 'Grimpeur', c: '#d07ad6', ic: 'rope', act: ['S’assurer', 1, 'Pose une corde sur ta corniche ou ta chute, sans jet.'], pas: ['Agilité', 'Tu passes boyaux et éboulis en marchant.'] },
-  medecin: { n: 'Médecin', c: '#e4f1ee', ic: 'heal', act: ['Soigner · Sprinter', 1, 'Rends un point de vie à un autre, ou déplace-toi de deux tuiles.'], pas: ['Toujours prêt', 'Ses deux capacités ne coûtent qu’un point d’action.'] },
+  medecin: { n: 'Médecin', f: 1, c: '#e4f1ee', ic: 'heal', act: ['Soigner · Sprinter', 1, 'Rends un point de vie à un autre, ou déplace-toi de deux tuiles.'], pas: ['Toujours prête', 'Ses deux capacités ne coûtent qu’un point d’action.'] },
   garde: { n: 'Garde du corps', c: '#f0604f', ic: 'shield', act: ['Repousser', 1, 'Élimine une horreur sur une tuile voisine.'], pas: ['Protéger', 'Cinq points de vie. Ceux qui partagent ta tuile sont à l’abri des dangers.'] },
-  leader: { n: 'Leader', c: '#6fcf7c', ic: 'lead', act: ['Diriger', 1, 'Une fois par tour, un autre joue aussitôt une action à 1 point.'], pas: ['Expérimenté', '+1 à tous tes jets de dé.'] },
+  leader: { n: 'Cheffe', f: 1, c: '#6fcf7c', ic: 'lead', act: ['Diriger', 1, 'Une fois par tour, un autre joue aussitôt une action à 1 point.'], pas: ['Expérimentée', '+1 à tous tes jets de dé.'] },
 };
 export const TILE = {
   start: ['Gouffre', 1, 'Le point de chute. Aucun danger particulier.'],
