@@ -1,9 +1,7 @@
-/* Hors-ligne. Même numéro N ici, dans ui.js (APPV) et dans version.json à chaque mise à jour. */
-const VERSION = 'grotte-v29';
-const FILES = ['./', 'index.html', 'style.css', 'ui.js', 'engine.js', 'scene.js', 'shape.js', 'icons.js', 'data.js', 'art.js', 'audio.js', 'net.js', 'vendor/firebase.js', 'art/art.json', 'art/titre-nuit.webp', 'art/titre-lampe.webp', 'art/floor-plain.webp', 'art/side-l.webp', 'art/side-r.webp', 'art/cut-geologue.webp', 'art/cut-eclaireur.webp', 'art/pawn-eclaireur.webp', 'art/portrait-eclaireur.webp', 'art/cut-garde.webp', 'art/pawn-garde.webp', 'art/portrait-garde.webp', 'art/cut-medecin.webp', 'art/pawn-medecin.webp', 'art/portrait-medecin.webp', 'art/cut-ingenieur.webp', 'art/pawn-ingenieur.webp', 'art/portrait-ingenieur.webp', 'art/sil-medecin.webp', 'art/sil-eclaireur.webp', 'art/sil-ingenieur.webp', 'art/sil-garde.webp', 'art/sil-geologue.webp', 'art/sil-leader.webp', 'art/cut-plongeur.webp', 'art/sil-plongeur.webp', 'art/pawn-plongeur.webp', 'art/portrait-plongeur.webp', 'art/cut-grimpeur.webp', 'art/sil-grimpeur.webp', 'art/pawn-grimpeur.webp', 'art/portrait-grimpeur.webp', 'art/cut-leader.webp', 'art/pawn-leader.webp', 'art/portrait-leader.webp', 'art/bg-geologue.webp', 'art/pawn-geologue.webp', 'art/portrait-geologue.webp', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'fonts/special-elite-latin-400-normal.woff2', 'fonts/courier-prime-latin-400-normal.woff2', 'fonts/courier-prime-latin-700-normal.woff2'];
-self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => Promise.all(FILES.map(f => fetch(f + '?v=' + VERSION, { cache: 'reload' }).then(r => { if (!r.ok) throw new Error(f); return c.put(f, r); })))).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('grotte-') && x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));
-self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('version.json')) return;
-  e.respondWith(caches.open(VERSION).then(c => c.match(e.request.mode === 'navigate' ? './' : e.request, { ignoreSearch: true }).then(m => m || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }))));
-});
+/* Le jeu a déménagé dans le dépôt « jeux » : ce service worker vide l'ancien cache, se retire et envoie vers la nouvelle adresse. */
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith('grotte-')) await caches.delete(k);
+  await self.clients.claim(); const all = await self.clients.matchAll({ type: 'window' }); await self.registration.unregister();
+  for (const c of all) { const u = new URL(c.url); if (u.pathname.includes('/grotte/')) c.navigate(new URL('../../jeux/until-dark/' + u.search, self.location).href).catch(() => {}); }
+})()));

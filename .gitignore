@@ -11,5 +11,4 @@ android-natif/android/.gradle/
 android-natif/android/local.properties
 !telechargement/mes-jeux-ecole.apk
 !telechargement/haiku.apk
-android-grotte/node_modules/
 !telechargement/until-dark.apk
